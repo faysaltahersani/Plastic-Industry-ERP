@@ -1,0 +1,38 @@
+"use client";
+
+import { useEffect, useState, type ReactNode } from "react";
+import { Sidebar } from "@/components/dashboard/sidebar";
+import { TopBar } from "@/components/dashboard/top-bar";
+
+export type Notify = (message: string) => void;
+
+interface AppShellProps {
+  children: (notify: Notify) => ReactNode;
+}
+
+export function AppShell({ children }: AppShellProps) {
+  const [mobileNavigationOpen, setMobileNavigationOpen] = useState(false);
+  const [toast, setToast] = useState("");
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(""), 2600);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  return (
+    <div className="app-frame">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+      <Sidebar
+        mobileOpen={mobileNavigationOpen}
+        onClose={() => setMobileNavigationOpen(false)}
+        onAction={setToast}
+      />
+      <div className="app-column">
+        <TopBar onOpenMenu={() => setMobileNavigationOpen(true)} onAction={setToast} />
+        {children(setToast)}
+      </div>
+      <div className={`toast ${toast ? "is-visible" : ""}`} role="status" aria-live="polite">{toast}</div>
+    </div>
+  );
+}

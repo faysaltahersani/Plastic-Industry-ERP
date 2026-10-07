@@ -1,0 +1,19 @@
+# dependencies
+/node_modules
+
+# Next.js build output
+/.next
+/out
+
+# local environment files
+.env*
+!.env.example
+
+# local tooling output
+*.log
+qa-*.png
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
