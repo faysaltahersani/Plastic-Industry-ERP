@@ -13,6 +13,8 @@ export interface Branch {
   status: CompanyStatus;
 }
 
+export const addedBranchesKey = "plasticpro-added-branches";
+
 export const initialBranches: Branch[] = [
   { id: 1, initials: "HO", name: "Head Office", organization: "Delta Polymer Industries", company: "Delta Polymer Industries Ltd.", code: "BR-001", location: "Dhaka", type: "Corporate", staff: 48, status: "Active" },
   { id: 2, initials: "GP", name: "Gazipur Plant Office", organization: "Delta Polymer Industries", company: "Delta Polymer Industries Ltd.", code: "BR-002", location: "Gazipur", type: "Factory office", staff: 172, status: "Active" },

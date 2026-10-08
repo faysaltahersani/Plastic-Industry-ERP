@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { Icon } from "@/components/icons";
 import type { Notify } from "@/components/layout/app-shell";
 import type { Branch } from "./branches-data";
@@ -76,14 +77,14 @@ export function BranchesTable({ branches, notify, onDeactivate }: { branches: Br
           <tbody>
             {visibleBranches.length ? visibleBranches.map((branch) => (
               <tr key={branch.id}>
-                <td data-label="Branch"><div className="company-identity branch-identity"><span>{branch.initials}</span><div><strong>{branch.name}</strong><small>{branch.organization}</small></div></div></td>
+                <td data-label="Branch"><Link href={`/branches/${encodeURIComponent(branch.code)}`} className="company-identity branch-identity company-profile-link"><span>{branch.initials}</span><div><strong>{branch.name}</strong><small>{branch.organization}</small></div></Link></td>
                 <td data-label="Code"><strong className="company-code">{branch.code}</strong></td>
                 <td data-label="Company"><span className="branch-company-name" title={branch.company}>{branch.company}</span></td>
                 <td data-label="Location">{branch.location}</td>
                 <td data-label="Type">{branch.type}</td>
                 <td data-label="Staff">{branch.staff}</td>
                 <td data-label="Status"><BranchStatus status={branch.status} /></td>
-                <td data-label="Actions"><div className="company-actions"><button type="button" className="row-more-button" aria-label={`Actions for ${branch.name}`} aria-expanded={openMenu === branch.id} onClick={() => setOpenMenu((current) => current === branch.id ? null : branch.id)}><Icon name="more" size={18} /></button>{openMenu === branch.id && <div className="row-action-menu"><button type="button" onClick={() => { notify(`${branch.name} opened`); setOpenMenu(null); }}>View branch</button><button type="button" onClick={() => { notify(`${branch.name} edit selected`); setOpenMenu(null); }}>Edit branch</button><button type="button" disabled={branch.status === "Inactive"} onClick={() => { onDeactivate(branch.id); setOpenMenu(null); }}>Deactivate</button></div>}</div></td>
+                <td data-label="Actions"><div className="company-actions"><button type="button" className="row-more-button" aria-label={`Actions for ${branch.name}`} aria-expanded={openMenu === branch.id} onClick={() => setOpenMenu((current) => current === branch.id ? null : branch.id)}><Icon name="more" size={18} /></button>{openMenu === branch.id && <div className="row-action-menu"><Link href={`/branches/${encodeURIComponent(branch.code)}`} onClick={() => setOpenMenu(null)}>View branch</Link><button type="button" onClick={() => { notify(`${branch.name} edit selected`); setOpenMenu(null); }}>Edit branch</button><button type="button" disabled={branch.status === "Inactive"} onClick={() => { onDeactivate(branch.id); setOpenMenu(null); }}>Deactivate</button></div>}</div></td>
               </tr>
             )) : <tr className="company-empty-row"><td colSpan={8}><Icon name="search" size={24} /><strong>No branches found</strong><span>Try changing the search or filters.</span></td></tr>}
           </tbody>

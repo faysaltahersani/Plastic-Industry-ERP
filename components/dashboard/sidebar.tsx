@@ -26,7 +26,10 @@ export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
   const pathname = usePathname();
   const isCompaniesPage = pathname.startsWith("/companies");
   const isBranchesPage = pathname.startsWith("/branches");
-  const isOrganizationReferencePage = isCompaniesPage || isBranchesPage;
+  const isFactoriesPage = pathname.startsWith("/factories");
+  const isDepartmentsPage = pathname.startsWith("/departments");
+  const isDesignationsPage = pathname.startsWith("/designations");
+  const isOrganizationReferencePage = isCompaniesPage || isBranchesPage || isFactoriesPage || isDepartmentsPage || isDesignationsPage;
   const [expandedGroup, setExpandedGroup] = useState<string | null>("Organization");
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
   const referenceGroups = [
@@ -47,6 +50,12 @@ export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
     "Raw Materials": "Raw Material Management",
     Procurement: "Supplier & Procurement",
     Production: "Production Management",
+  };
+  const referenceChildLabels: Record<string, string> = {
+    "Fiscal Years": "Fiscal years",
+    "Financial Periods": "Financial periods",
+    "System Configuration": "System settings",
+    "Audit Logs": "Audit log",
   };
 
   const handleNavigation = (group: string, label?: string) => {
@@ -108,15 +117,25 @@ export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
                   <div className="nav-submenu" id={submenuId}>
                     {children.map((label) => {
                       const path = `${group.label} / ${label}`;
+                      const childLabel = isOrganizationReferencePage ? (referenceChildLabels[label] ?? label) : label;
                       const isSelected = selectedPath === path
                         || (isCompaniesPage && label === "Companies")
-                        || (isBranchesPage && label === "Branches");
+                        || (isBranchesPage && label === "Branches")
+                        || (isFactoriesPage && label === "Factories")
+                        || (isDepartmentsPage && label === "Departments")
+                        || (isDesignationsPage && label === "Designations");
                       const href = group.label === "Organization" && label === "Overview"
                         ? "/"
                         : group.label === "Organization" && label === "Companies"
                           ? "/companies"
                           : group.label === "Organization" && label === "Branches"
                             ? "/branches"
+                            : group.label === "Organization" && label === "Factories"
+                              ? "/factories"
+                              : group.label === "Organization" && label === "Departments"
+                                ? "/departments"
+                                : group.label === "Organization" && label === "Designations"
+                                  ? "/designations"
                             : null;
 
                       if (href) {
@@ -129,7 +148,7 @@ export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
                             onClick={onClose}
                           >
                             <span className="nav-dot" aria-hidden="true" />
-                            <span>{label}</span>
+                            <span>{childLabel}</span>
                           </Link>
                         );
                       }
@@ -143,7 +162,7 @@ export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
                           onClick={() => handleNavigation(group.label, label)}
                         >
                           <span className="nav-dot" aria-hidden="true" />
-                          <span>{label}</span>
+                          <span>{childLabel}</span>
                         </button>
                       );
                     })}

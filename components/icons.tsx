@@ -18,6 +18,7 @@ export type IconName =
   | "filter"
   | "gear"
   | "hierarchy"
+  | "id-card"
   | "menu"
   | "more"
   | "people"
@@ -81,6 +82,8 @@ export function Icon({ name, size = 20, ...props }: IconProps) {
       return <svg {...shared}><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></svg>;
     case "hierarchy":
       return <svg {...shared}><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v8M8 5h5a3 3 0 0 1 3 3v7"/></svg>;
+    case "id-card":
+      return <svg {...shared}><rect x="4" y="2.5" width="16" height="19" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M8 16c.8-1.7 2.1-2.5 4-2.5s3.2.8 4 2.5M9 19h6"/></svg>;
     case "menu":
       return <svg {...shared}><path d="M4 6h16M4 12h16M4 18h16"/></svg>;
     case "more":

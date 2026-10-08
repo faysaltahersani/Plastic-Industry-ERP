@@ -2843,17 +2843,32 @@ td:last-child { width: 70px; text-align: center; }
   box-shadow: var(--shadow);
 }
 
-.company-edit-guidance-card {
+.company-edit-guidance-card,
+.branch-create-guidance-card {
   min-height: 248px;
 }
 
-.company-edit-guidance-card > p {
+.company-guidance-card.company-edit-guidance-card > p,
+.company-guidance-card.branch-create-guidance-card > p {
   padding-bottom: 15px;
 }
 
-.company-edit-guidance-card ul {
+.company-guidance-card.company-edit-guidance-card ul {
   gap: 10px;
   margin-top: 17px;
+}
+
+.company-guidance-card.branch-create-guidance-card ul {
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.branch-create-main .company-form-section-heading {
+  margin-bottom: 21px;
+}
+
+.branch-create-main .location-section {
+  padding-top: 21px;
 }
 
 .company-edit-main .company-field-grid input[readonly] {
@@ -3490,6 +3505,7 @@ td:last-child { width: 70px; text-align: center; }
 
   .company-profile-copy {
     flex: 1;
+    min-width: calc(100% - 63px);
   }
 
   .company-profile-hero > .company-status {
@@ -3571,6 +3587,130 @@ td:last-child { width: 70px; text-align: center; }
   max-width: 140px;
 }
 
+.add-factory-button {
+  min-width: 117px;
+}
+
+.factory-identity > span {
+  color: #aa5bd0;
+  background: #f2e6f8;
+}
+
+.factory-table th {
+  height: 41px;
+}
+
+.factory-table td {
+  height: 58.5px;
+}
+
+.factories-main .company-view-controls select {
+  max-width: 140px;
+}
+
+.factory-utilization {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.factory-utilization > span {
+  min-width: 25px;
+}
+
+.factory-utilization > i {
+  display: block;
+  width: 45px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e6eafa;
+}
+
+.factory-utilization b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #6061dc;
+}
+
+.status-operational {
+  color: #18966c;
+  background: #e5f7ef;
+}
+
+.status-maintenance {
+  color: #d38a20;
+  background: #fff1dc;
+}
+
+.factory-modal {
+  width: min(620px, calc(100vw - 28px));
+}
+
+.add-department-button {
+  min-width: 145px;
+}
+
+.department-identity > span {
+  color: #159aa0;
+  background: #e0f6f5;
+}
+
+.department-table th {
+  height: 41px;
+}
+
+.department-table td {
+  height: 58.5px;
+}
+
+.department-table td:nth-child(3) {
+  overflow: hidden;
+}
+
+.department-truncate {
+  display: block;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.departments-main .company-view-controls select {
+  max-width: 140px;
+}
+
+.department-modal {
+  width: min(620px, calc(100vw - 28px));
+}
+
+.add-designation-button {
+  min-width: 145px;
+}
+
+.designation-identity > span {
+  color: #a659cf;
+  background: #f1e5f8;
+}
+
+.designation-table th {
+  height: 41px;
+}
+
+.designation-table td {
+  height: 58.5px;
+}
+
+.designations-main .company-view-controls select {
+  max-width: 140px;
+}
+
+.designation-modal {
+  width: min(620px, calc(100vw - 28px));
+}
+
 @media (max-width: 720px) {
   .branches-main .company-heading-actions {
     width: 100%;
@@ -3583,5 +3723,192 @@ td:last-child { width: 70px; text-align: center; }
 
   .branches-main .company-view-controls select {
     max-width: none;
+  }
+
+  .factories-main .company-heading-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .add-factory-button {
+    width: 100%;
+  }
+
+  .factories-main .company-view-controls select {
+    max-width: none;
+  }
+
+  .departments-main .company-heading-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .add-department-button {
+    width: 100%;
+  }
+
+  .departments-main .company-view-controls select {
+    max-width: none;
+  }
+
+  .designations-main .company-heading-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .add-designation-button {
+    width: 100%;
+  }
+
+  .designations-main .company-view-controls select {
+    max-width: none;
+  }
+}
+
+.branch-profile-avatar {
+  color: #16989d;
+  background: #dff5f4;
+}
+
+.branch-location-card {
+  grid-column: span 4;
+  min-height: 278px;
+  padding: 20px 18px 15px;
+}
+
+.branch-location-map {
+  display: flex;
+  height: 101px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 12px;
+  border-radius: 7px;
+  color: #6672dc;
+  background: linear-gradient(135deg, #eef7fb, #e8edfb);
+  flex-direction: column;
+}
+
+.branch-location-map strong {
+  margin-top: 5px;
+  color: #4e68a3;
+  font-size: 9.5px;
+}
+
+.branch-location-map span {
+  color: #7187ac;
+  font-size: 8px;
+}
+
+.branch-location-address {
+  display: flex;
+  min-height: 31px;
+  align-items: center;
+  margin: 0;
+  border-bottom: 1px solid #e4ebf4;
+  color: #5e7aa6;
+  font-size: 9.5px;
+}
+
+.branch-location-card .profile-verification {
+  margin-top: 10px;
+}
+
+.factory-profile-avatar {
+  color: #a35bc8;
+  background: #f1e5f8;
+}
+
+.factory-production-card {
+  grid-column: span 4;
+  min-height: 278px;
+  padding: 20px 18px 15px;
+}
+
+.factory-production-card header > p {
+  margin: 4px 0 0;
+  color: #6e89b3;
+  font-size: 10px;
+}
+
+.factory-production-progress {
+  display: flex;
+  height: 95px;
+  margin-top: 12px;
+  padding: 14px 13px 11px;
+  border-radius: 8px;
+  background: #f5f7fb;
+  flex-direction: column;
+}
+
+.factory-production-progress strong {
+  color: #17396d;
+  font-size: 25px;
+  line-height: 1.1;
+}
+
+.factory-production-progress strong small {
+  color: #7186aa;
+  font-size: 8.5px;
+  font-weight: 700;
+}
+
+.factory-production-progress > span {
+  margin-top: 6px;
+  color: #7388ab;
+  font-size: 8.5px;
+}
+
+.factory-production-progress > i {
+  height: 6px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e5e9f0;
+}
+
+.factory-production-progress > i b {
+  display: block;
+  width: 92%;
+  height: 100%;
+  border-radius: inherit;
+  background: #6061dc;
+}
+
+.factory-production-card dl {
+  margin: 13px 0 0;
+}
+
+.factory-production-card dl > div {
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e4ebf4;
+}
+
+.factory-production-card dt {
+  color: #8499b9;
+  font-size: 8.5px;
+}
+
+.factory-production-card dd {
+  margin: 0;
+  color: #123569;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+@media (max-width: 1150px) {
+  .branch-location-card,
+  .factory-production-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .branch-location-card,
+  .factory-production-card {
+    min-height: auto;
   }
 }
