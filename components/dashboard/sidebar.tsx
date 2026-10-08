@@ -25,7 +25,9 @@ const userAccessChildPaths: Record<string, string> = {
 const productChildPaths: Record<string, string> = {
   Overview: "/product-master",
   Products: "/products",
-  "Categories & Brands": "/product-categories",
+  Categories: "/product-categories",
+  "Sub-categories": "/sub-categories",
+  Brands: "/brands",
   "Variants & SKUs": "/product-variants",
   "Attributes & Specs": "/product-attributes",
   "Packaging & Codes": "/packaging",
@@ -37,7 +39,9 @@ const productChildPaths: Record<string, string> = {
 const productRouteGroups: Record<string, string[]> = {
   Overview: ["/product-master"],
   Products: ["/products"],
-  "Categories & Brands": ["/product-categories", "/sub-categories", "/brands"],
+  Categories: ["/product-categories"],
+  "Sub-categories": ["/sub-categories"],
+  Brands: ["/brands"],
   "Variants & SKUs": ["/product-variants", "/skus"],
   "Attributes & Specs": ["/units", "/product-attributes", "/product-grades", "/product-colors", "/product-sizes", "/product-specification"],
   "Packaging & Codes": ["/packaging", "/barcodes", "/qr-codes"],
