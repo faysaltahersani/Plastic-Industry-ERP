@@ -94,6 +94,27 @@ input:focus-visible {
   flex-direction: column;
 }
 
+@media (min-width: 900px) {
+  .app-frame {
+    height: calc(100vh - 20px);
+    min-height: 0;
+  }
+
+  .app-column {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  .sidebar {
+    height: 100%;
+    min-height: 100%;
+    max-height: 100%;
+  }
+}
+
 .sidebar {
   position: relative;
   z-index: 30;
@@ -1721,6 +1742,11 @@ td:last-child { width: 70px; text-align: center; }
 }
 
 @media (max-width: 380px) {
+  html,
+  body {
+    min-width: 0;
+  }
+
   .main-content {
     padding-inline: 11px;
   }
@@ -3711,6 +3737,452 @@ td:last-child { width: 70px; text-align: center; }
   width: min(620px, calc(100vw - 28px));
 }
 
+.add-fiscal-year-button {
+  min-width: 134px;
+}
+
+.fiscal-year-summary-value {
+  gap: 10px;
+}
+
+.fiscal-year-summary-value strong {
+  white-space: nowrap;
+}
+
+.fiscal-year-summary-card:first-child .fiscal-year-summary-value {
+  align-items: flex-start;
+  gap: 5px;
+  flex-direction: column;
+}
+
+.fiscal-years-main .page-filters .menu-anchor:first-child .filter-button {
+  width: 138px;
+}
+
+.fiscal-years-main .page-filters .menu-anchor:last-child .filter-button {
+  width: 134px;
+}
+
+.fiscal-calendar-panel,
+.fiscal-history-panel {
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid #cfdeee;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.fiscal-calendar-panel {
+  padding: 16px 18px 0;
+}
+
+.fiscal-calendar-panel > header,
+.fiscal-history-panel > header > div:first-child {
+  min-width: 0;
+}
+
+.fiscal-calendar-panel > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.fiscal-calendar-panel h2,
+.fiscal-history-panel h2 {
+  margin: 0;
+  color: #08265c;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.fiscal-calendar-panel header p,
+.fiscal-history-panel header p {
+  margin: 5px 0 0;
+  color: #6785b4;
+  font-size: 10px;
+}
+
+.fiscal-calendar-panel header > span {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border: 1px solid #c9def0;
+  border-radius: 8px;
+  color: #0870e4;
+  background: #e8f4ff;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.fiscal-month-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 13px;
+}
+
+.fiscal-month {
+  display: flex;
+  height: 65px;
+  min-width: 0;
+  padding: 11px 7px;
+  border: 1px solid #dce5ef;
+  border-radius: 7px;
+  color: #49678e;
+  text-align: left;
+  background: #f5f7fb;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.fiscal-month:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgb(23 72 125 / 10%);
+}
+
+.fiscal-month strong {
+  font-size: 9.5px;
+}
+
+.fiscal-month small {
+  overflow: hidden;
+  font-size: 7px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fiscal-month-closed {
+  color: #23926f;
+  border-color: #bfe6d8;
+  background: #e7f7f1;
+}
+
+.fiscal-month-closing {
+  color: #d27624;
+  border-color: #f1cfaa;
+  background: #fff0e1;
+}
+
+.fiscal-month-current {
+  color: #5a58d8;
+  border-color: #d9d7f8;
+  background: #eeeefe;
+}
+
+.fiscal-month-upcoming small {
+  color: #9aacc6;
+}
+
+.fiscal-calendar-panel > footer {
+  display: flex;
+  min-height: 47px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  border-top: 1px solid #e2eaf3;
+}
+
+.fiscal-calendar-panel footer p {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #8096b8;
+  font-size: 9.5px;
+}
+
+.fiscal-calendar-panel footer p svg {
+  flex: 0 0 auto;
+}
+
+.fiscal-calendar-panel footer button,
+.fiscal-insight-action {
+  padding: 0;
+  border: 0;
+  color: #0068e2;
+  background: transparent;
+  font-size: 9.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.fiscal-history-panel > header {
+  display: flex;
+  min-height: 124px;
+  padding: 18px 14px 10px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 13px;
+}
+
+.fiscal-history-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.fiscal-history-controls select {
+  width: 122px;
+  height: 38px;
+  min-width: 122px;
+  padding: 0 31px 0 11px;
+  border: 1px solid #d3dfed;
+  border-radius: 6px;
+  color: #214879;
+  background: #fff;
+  font-size: 10.5px;
+}
+
+.fiscal-year-table {
+  min-width: 850px;
+}
+
+.fiscal-year-table th,
+.fiscal-year-table td {
+  height: 48px;
+}
+
+.fiscal-year-table th:first-child,
+.fiscal-year-table td:first-child { width: 23%; }
+.fiscal-year-table th:nth-child(2) { width: 15%; }
+.fiscal-year-table th:nth-child(3) { width: 15%; }
+.fiscal-year-table th:nth-child(4) { width: 15%; }
+.fiscal-year-table th:nth-child(5) { width: 15%; }
+.fiscal-year-table th:nth-child(6) { width: 14%; }
+
+.fiscal-year-insights {
+  margin-top: 12px;
+}
+
+.fiscal-year-modal {
+  width: min(620px, calc(100vw - 28px));
+}
+
+.create-period-button {
+  min-width: 128px;
+}
+
+.financial-period-summary-value {
+  gap: 10px;
+}
+
+.financial-period-summary-value strong {
+  white-space: nowrap;
+}
+
+.financial-period-summary-card:nth-child(-n + 2) .financial-period-summary-value {
+  align-items: flex-start;
+  gap: 5px;
+  flex-direction: column;
+}
+
+.financial-periods-main .page-filters .menu-anchor:first-child .filter-button {
+  width: 138px;
+}
+
+.financial-periods-main .page-filters .menu-anchor:last-child .filter-button {
+  width: 134px;
+}
+
+.period-controls-panel {
+  margin-top: 12px;
+  overflow: visible;
+  padding: 16px 18px 0;
+  border: 1px solid #cfdeee;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.period-controls-panel > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.period-controls-panel h2 {
+  margin: 0;
+  color: #08265c;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.period-controls-panel header p {
+  margin: 5px 0 0;
+  color: #6785b4;
+  font-size: 10px;
+}
+
+.period-controls-panel header > span {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border: 1px solid #c9def0;
+  border-radius: 8px;
+  color: #0870e4;
+  background: #e8f4ff;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.period-control-list {
+  margin-top: 13px;
+  border: 1px solid #d8e3ef;
+  border-radius: 8px;
+}
+
+.period-control-row {
+  position: relative;
+  display: grid;
+  min-height: 45px;
+  align-items: center;
+  grid-template-columns: 44px 200px minmax(180px, 1fr) 116px 88px 30px;
+  gap: 11px;
+  padding: 0 9px 0 12px;
+  border-top: 1px solid #e4ebf4;
+}
+
+.period-control-row:first-child {
+  border-top: 0;
+}
+
+.period-number {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 6px;
+  color: #8197b7;
+  background: #f0f2f8;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.period-identity {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.period-identity strong {
+  color: #0b3269;
+  font-size: 10px;
+}
+
+.period-identity small {
+  margin-top: 3px;
+  color: #8da1bf;
+  font-size: 8px;
+}
+
+.period-progress {
+  min-width: 0;
+}
+
+.period-progress > i {
+  display: block;
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e7ebf2;
+}
+
+.period-progress b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #6263df;
+}
+
+.period-entry-count {
+  color: #42618b;
+  font-size: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.period-status {
+  display: inline-flex;
+  height: 24px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 0 9px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.period-status i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.period-status-closed { color: #8798b1; background: #eef1f6; }
+.period-status-closing { color: #d0871c; background: #fff0dc; }
+.period-status-open { color: #18976a; background: #e4f7ee; }
+.period-status-upcoming { color: #587bd6; background: #eaf1ff; }
+
+.period-action-menu {
+  top: 27px;
+}
+
+.period-controls-panel > footer {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #8197b7;
+  font-size: 9px;
+}
+
+.period-controls-panel footer button {
+  padding: 0;
+  border: 0;
+  color: #0068e2;
+  background: transparent;
+  font-size: 9.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.period-close-note {
+  display: flex;
+  min-height: 47px;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 1px solid #d2dcf4;
+  border-radius: 8px;
+  color: #607eb4;
+  background: #edf1ff;
+  font-size: 9px;
+}
+
+.period-close-note svg {
+  flex: 0 0 auto;
+}
+
+.financial-period-insights {
+  margin-top: 0;
+}
+
+.period-create-modal {
+  width: min(620px, calc(100vw - 28px));
+}
+
 @media (max-width: 720px) {
   .branches-main .company-heading-actions {
     width: 100%;
@@ -3762,6 +4234,193 @@ td:last-child { width: 70px; text-align: center; }
 
   .designations-main .company-view-controls select {
     max-width: none;
+  }
+
+  .fiscal-years-main .company-heading-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .add-fiscal-year-button {
+    width: 100%;
+  }
+
+  .fiscal-years-main .page-filters {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fiscal-years-main .page-filters .menu-anchor,
+  .fiscal-years-main .page-filters .filter-button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .financial-periods-main .company-heading-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .create-period-button {
+    width: 100%;
+  }
+
+  .financial-periods-main .page-filters {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .financial-periods-main .page-filters .menu-anchor,
+  .financial-periods-main .page-filters .filter-button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 1300px) {
+  .fiscal-month-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .period-control-row {
+    grid-template-columns: 38px 130px minmax(70px, 1fr) 84px 76px 28px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 899px) {
+  .fiscal-month-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .period-control-row {
+    grid-template-columns: 40px 145px minmax(120px, 1fr) 96px 82px 28px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 720px) {
+  .fiscal-calendar-panel {
+    padding-inline: 13px;
+  }
+
+  .fiscal-calendar-panel > footer,
+  .fiscal-history-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .fiscal-calendar-panel > footer {
+    padding-block: 12px;
+  }
+
+  .fiscal-calendar-panel footer button {
+    align-self: flex-end;
+  }
+
+  .fiscal-history-panel > header {
+    min-height: 0;
+  }
+
+  .fiscal-history-controls .company-search,
+  .fiscal-history-controls label,
+  .fiscal-history-controls select {
+    width: 100%;
+  }
+
+  .period-controls-panel {
+    padding-inline: 13px;
+  }
+
+  .period-control-list {
+    display: grid;
+    gap: 9px;
+    border: 0;
+  }
+
+  .period-control-row {
+    min-height: 118px;
+    padding: 10px;
+    border: 1px solid #d8e3ef;
+    border-radius: 8px;
+    grid-template-columns: 38px minmax(0, 1fr) auto 28px;
+    gap: 8px;
+  }
+
+  .period-control-row:first-child {
+    border-top: 1px solid #d8e3ef;
+  }
+
+  .period-progress {
+    grid-column: 1 / -1;
+  }
+
+  .period-entry-count {
+    grid-column: 2 / 3;
+  }
+
+  .period-status {
+    grid-column: 3 / 4;
+  }
+
+  .period-control-row > .company-actions {
+    grid-column: 4 / 5;
+    grid-row: 1;
+  }
+
+  .period-action-menu {
+    top: 29px;
+    bottom: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .fiscal-year-summary-card:first-child .fiscal-year-summary-value span {
+    margin-left: 0;
+  }
+
+  .financial-period-summary-value {
+    align-items: flex-start;
+    gap: 5px;
+    flex-direction: column;
+  }
+
+  .financial-period-summary-card .financial-period-summary-value span {
+    margin-left: 0;
+  }
+
+  .fiscal-calendar-panel > header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .fiscal-calendar-panel header > span {
+    align-self: flex-start;
+  }
+
+  .fiscal-month-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fiscal-month {
+    height: 60px;
+  }
+
+  .period-controls-panel > header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .period-controls-panel header > span {
+    align-self: flex-start;
+  }
+
+  .period-controls-panel > footer {
+    align-items: flex-start;
+    padding-block: 11px;
+    flex-direction: column;
   }
 }
 
@@ -3911,4 +4570,1122 @@ td:last-child { width: 70px; text-align: center; }
   .factory-production-card {
     min-height: auto;
   }
+}
+
+/* System configuration */
+.system-settings-main .page-filters .menu-anchor:first-child .filter-button {
+  width: 138px;
+}
+
+.system-settings-main .page-filters .menu-anchor:last-child .filter-button {
+  width: 134px;
+}
+
+.save-settings-button {
+  min-width: 126px;
+}
+
+.system-settings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(330px, 2fr);
+  grid-template-areas:
+    "defaults security"
+    "numbering note";
+  align-items: start;
+  gap: 12px 16px;
+}
+
+.system-settings-panel {
+  min-width: 0;
+  border: 1px solid #cfdeee;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.system-settings-panel > header h2,
+.configuration-note-panel h2 {
+  margin: 0;
+  color: #092d64;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.system-settings-panel > header p,
+.configuration-note-panel > p {
+  margin: 5px 0 0;
+  color: #718bb4;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.organization-defaults-panel {
+  grid-area: defaults;
+  min-height: 309px;
+  padding: 20px 18px 17px;
+}
+
+.organization-defaults-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 12px;
+  margin-top: 14px;
+}
+
+.settings-field {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.settings-field > span:first-child {
+  color: #345177;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.settings-field b {
+  color: #ed6476;
+}
+
+.settings-select-wrap {
+  position: relative;
+  display: block;
+}
+
+.settings-select-wrap select {
+  width: 100%;
+  height: 41px;
+  padding: 0 36px 0 10px;
+  appearance: none;
+  border: 1px solid #cbd9ec;
+  border-radius: 6px;
+  outline: 0;
+  color: #58749e;
+  background: #fbfdff;
+  font: inherit;
+  font-size: 11px;
+}
+
+.settings-select-wrap select:focus-visible {
+  border-color: #1784f5;
+  box-shadow: 0 0 0 3px rgb(23 132 245 / 12%);
+}
+
+.settings-select-wrap svg {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  color: #6580a8;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.security-workflow-panel {
+  grid-area: security;
+  min-height: 303px;
+  padding: 20px 18px 14px;
+}
+
+.security-toggle-list {
+  margin-top: 14px;
+}
+
+.security-toggle-row {
+  display: flex;
+  min-height: 53px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #e2eaf3;
+}
+
+.security-toggle-row:last-child {
+  border-bottom: 0;
+}
+
+.security-toggle-row > div {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.security-toggle-row strong {
+  color: #123768;
+  font-size: 10px;
+}
+
+.security-toggle-row span {
+  color: #8a9dbb;
+  font-size: 8px;
+}
+
+.settings-switch {
+  position: relative;
+  width: 27px;
+  height: 16px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #cfd8e7;
+  cursor: pointer;
+  transition: background .18s ease;
+}
+
+.settings-switch > span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(19 50 87 / 20%);
+  transition: transform .18s ease;
+}
+
+.settings-switch.is-on {
+  background: #5d61dc;
+}
+
+.settings-switch.is-on > span {
+  transform: translateX(11px);
+}
+
+.settings-switch:focus-visible {
+  outline: 3px solid rgb(19 126 241 / 25%);
+  outline-offset: 2px;
+}
+
+.document-numbering-panel {
+  grid-area: numbering;
+  min-height: 208px;
+  padding: 20px 18px 17px;
+}
+
+.document-numbering-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 13px;
+}
+
+.document-numbering-grid button {
+  min-width: 0;
+  height: 54px;
+  padding: 8px 9px;
+  text-align: left;
+  border: 1px solid #d7e2ef;
+  border-radius: 7px;
+  color: #12396e;
+  background: #fff;
+  cursor: pointer;
+}
+
+.document-numbering-grid button:hover,
+.document-numbering-grid button:focus-visible {
+  border-color: #80bafa;
+  background: #f8fbff;
+}
+
+.document-numbering-grid button > span {
+  display: block;
+  margin-bottom: 4px;
+  color: #899dbb;
+  font-size: 8px;
+}
+
+.document-numbering-grid strong {
+  color: #12376a;
+  font-size: 10px;
+}
+
+.document-numbering-grid small {
+  margin-left: 4px;
+  color: #899dbb;
+  font-size: 7.5px;
+}
+
+.document-numbering-grid small b {
+  font-weight: 500;
+}
+
+.configuration-note-panel {
+  grid-area: note;
+  min-height: 206px;
+  padding: 17px 17px 15px;
+  background: #f3faff;
+}
+
+.configuration-note-icon {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  color: #087cf0;
+  background: #dceeff;
+}
+
+.configuration-note-panel > p {
+  margin-top: 9px;
+}
+
+.configuration-note-panel ul {
+  display: grid;
+  gap: 8px;
+  margin: 11px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid #e0eaf3;
+  list-style: none;
+}
+
+.configuration-note-panel li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #59769e;
+  font-size: 10px;
+}
+
+.configuration-note-panel li svg {
+  color: #20b587;
+}
+
+.system-settings-insights {
+  margin-top: 12px;
+}
+
+@media (max-width: 1150px) {
+  .system-settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "defaults"
+      "security"
+      "numbering"
+      "note";
+  }
+
+  .organization-defaults-panel,
+  .security-workflow-panel,
+  .document-numbering-panel,
+  .configuration-note-panel {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .system-settings-main .company-heading-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .system-settings-main .page-filters {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .system-settings-main .page-filters .menu-anchor,
+  .system-settings-main .page-filters .filter-button,
+  .save-settings-button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .organization-defaults-grid,
+  .document-numbering-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .organization-defaults-panel,
+  .security-workflow-panel,
+  .document-numbering-panel,
+  .configuration-note-panel {
+    padding-inline: 13px;
+  }
+}
+
+/* Audit log */
+.audit-heading-export-button {
+  display: inline-flex;
+  min-width: 110px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #006edc;
+  font-weight: 800;
+}
+
+.audit-summary-grid .company-summary-value strong {
+  white-space: nowrap;
+}
+
+.audit-directory-panel {
+  overflow: hidden;
+}
+
+.audit-log-main .company-view-controls select {
+  min-width: 98px;
+}
+
+.audit-directory-note {
+  display: flex;
+  height: 35px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 15px;
+  border-top: 1px solid #e5edf6;
+  color: #8097ba;
+  background: #f8faff;
+  font-size: 8.5px;
+}
+
+.audit-directory-note svg {
+  color: #7890b4;
+}
+
+.audit-log-table {
+  min-width: 1000px;
+}
+
+.audit-log-table th,
+.audit-log-table td {
+  padding-inline: 14px;
+}
+
+.audit-log-table th {
+  height: 42px;
+}
+
+.audit-log-table td {
+  height: 49px;
+}
+
+.audit-log-table th:first-child,
+.audit-log-table td:first-child {
+  width: 20.5%;
+}
+
+.audit-log-table th:nth-child(2),
+.audit-log-table td:nth-child(2) { width: 14.5%; }
+.audit-log-table th:nth-child(3),
+.audit-log-table td:nth-child(3) { width: 14.5%; }
+.audit-log-table th:nth-child(4),
+.audit-log-table td:nth-child(4) { width: 14.5%; }
+.audit-log-table th:nth-child(5),
+.audit-log-table td:nth-child(5) { width: 14.5%; }
+.audit-log-table th:nth-child(6),
+.audit-log-table td:nth-child(6) { width: 14.5%; }
+.audit-log-table th:last-child,
+.audit-log-table td:last-child {
+  width: 84px;
+  padding-inline: 8px;
+  text-align: left;
+}
+
+.status-success {
+  color: #18966c;
+  background: #e5f7ef;
+}
+
+.status-blocked {
+  color: #e26479;
+  background: #ffe8ed;
+}
+
+.audit-log-insights {
+  margin-top: 12px;
+}
+
+@media (max-width: 720px) {
+  .audit-heading-export-button {
+    width: 100%;
+  }
+
+  .audit-directory-note {
+    height: auto;
+    min-height: 38px;
+    padding-block: 8px;
+    line-height: 1.4;
+  }
+
+  .audit-log-table {
+    min-width: 0;
+  }
+
+  .audit-log-table td,
+  .audit-log-table td:first-child,
+  .audit-log-table td:nth-child(2),
+  .audit-log-table td:nth-child(3),
+  .audit-log-table td:nth-child(4),
+  .audit-log-table td:nth-child(5),
+  .audit-log-table td:nth-child(6),
+  .audit-log-table td:last-child {
+    width: auto;
+    padding: 7px 4px;
+  }
+
+  .audit-log-table td:first-child {
+    color: #07326c;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .audit-log-table td:last-child {
+    justify-content: space-between;
+    text-align: right;
+  }
+
+  .audit-log-table td:last-child::before {
+    display: block;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .audit-log-main .company-view-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* User, role and permission overview */
+.user-access-main .page-heading-row {
+  min-height: 88px;
+}
+
+.user-access-main .page-filters .menu-anchor:first-child .filter-button {
+  width: 138px;
+}
+
+.user-access-main .page-filters .menu-anchor:last-child .filter-button {
+  width: 134px;
+}
+
+.user-access-overview-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1.25fr .97fr;
+  gap: 11px;
+  margin-top: 12px;
+}
+
+.user-access-overview-grid > .panel {
+  height: 332px;
+}
+
+.user-login-card,
+.user-role-card,
+.user-access-quick-card {
+  min-width: 0;
+  padding: 16px 14px 0;
+  overflow: hidden;
+}
+
+.login-chart-wrap {
+  display: grid;
+  height: 227px;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.login-y-axis {
+  display: flex;
+  height: 194px;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 0 1px;
+  color: #7893bd;
+  font-size: 8px;
+  flex-direction: column;
+}
+
+.login-chart {
+  position: relative;
+  min-width: 0;
+  height: 216px;
+}
+
+.login-grid-lines {
+  position: absolute;
+  inset: 0 0 22px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+}
+
+.login-grid-lines i {
+  display: block;
+  height: 1px;
+  background: #dbe7f4;
+}
+
+.login-chart svg {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 194px;
+  overflow: visible;
+}
+
+.login-area {
+  fill: url("#login-area-gradient");
+  fill: rgb(37 145 241 / 16%);
+}
+
+.login-line {
+  fill: none;
+  stroke: #087bea;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.login-chart circle {
+  fill: #fff;
+  stroke: #087bea;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.login-x-axis {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  height: 22px;
+  align-items: flex-end;
+  justify-content: space-between;
+  color: #153c74;
+  font-size: 8.5px;
+  font-weight: 700;
+}
+
+.login-chart-footer,
+.role-policy-note {
+  display: flex;
+  height: 35px;
+  align-items: center;
+  border-top: 1px solid #dce7f3;
+  color: #6f88af;
+  font-size: 8px;
+}
+
+.login-chart-footer {
+  justify-content: space-between;
+  margin: -2px 0 0;
+}
+
+.login-chart-footer > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #386397;
+}
+
+.login-chart-footer i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2694f3;
+}
+
+.login-chart-footer strong {
+  color: #00a878;
+}
+
+.role-distribution-content {
+  display: flex;
+  height: 226px;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.role-donut {
+  position: relative;
+  display: grid;
+  width: 176px;
+  height: 176px;
+  flex: 0 1 176px;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(#2992f1 0 44.19%, #27c4a5 44.19% 66.28%, #7955e5 66.28% 80.23%, #ff9e43 80.23% 100%);
+}
+
+.role-donut::after {
+  position: absolute;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+}
+
+.role-donut > div {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.role-donut strong {
+  color: #092d65;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.role-donut span {
+  margin-top: 5px;
+  color: #5f7ca9;
+  font-size: 8.5px;
+}
+
+.role-policy-note {
+  gap: 7px;
+  color: #168b74;
+}
+
+.role-policy-note svg {
+  color: #00aa82;
+}
+
+.user-access-quick-card {
+  padding-bottom: 13px;
+}
+
+.user-access-quick-card .quick-grid {
+  margin-top: 13px;
+}
+
+.recent-user-activity-card {
+  margin-top: 15px;
+  overflow: hidden;
+}
+
+.recent-user-activity-card > header {
+  display: flex;
+  min-height: 71px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 16px;
+}
+
+.recent-user-activity-card h2 {
+  margin: 0;
+  color: #07265e;
+  font-size: 15.5px;
+}
+
+.recent-user-activity-card header p {
+  margin: 5px 0 0;
+  color: #6984b1;
+  font-size: 10px;
+}
+
+.recent-user-table-wrap {
+  overflow-x: auto;
+}
+
+.recent-user-table {
+  min-width: 850px;
+  table-layout: fixed;
+}
+
+.recent-user-table th {
+  height: 38px;
+}
+
+.recent-user-table td {
+  height: 49px;
+}
+
+.recent-user-table th:first-child,
+.recent-user-table td:first-child {
+  width: 27%;
+  padding-left: 16px;
+}
+
+.recent-user-table th:nth-child(2) { width: 22%; }
+.recent-user-table th:nth-child(3) { width: 22%; }
+.recent-user-table th:nth-child(4) { width: 22%; }
+.recent-user-table th:last-child,
+.recent-user-table td:last-child {
+  width: 90px;
+  text-align: left;
+}
+
+.recent-user-identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+}
+
+.recent-user-identity > span {
+  display: inline-grid;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: #5468d3;
+  background: #e2e6ff;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.recent-user-identity > div {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.recent-user-identity strong {
+  overflow: hidden;
+  color: #07326c;
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-user-identity small {
+  overflow: hidden;
+  color: #7894bd;
+  font-size: 7.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1300px) {
+  .user-access-overview-grid {
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+  .user-access-quick-card {
+    height: auto !important;
+    grid-column: 1 / -1;
+  }
+
+  .user-access-quick-card .quick-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1050px) {
+  .role-distribution-content {
+    gap: 10px;
+  }
+
+  .role-donut {
+    width: 145px;
+    height: 145px;
+    flex-basis: 145px;
+  }
+
+  .role-donut::after {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+@media (max-width: 720px) {
+  .user-access-main .page-heading-row {
+    min-height: 0;
+  }
+
+  .user-access-main .page-filters {
+    display: grid;
+    margin-bottom: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .user-access-main .page-filters .menu-anchor,
+  .user-access-main .page-filters .filter-button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .user-access-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .user-access-overview-grid > .panel,
+  .user-access-quick-card {
+    height: 332px !important;
+    grid-column: auto;
+  }
+
+  .user-access-quick-card {
+    height: auto !important;
+  }
+
+  .user-access-quick-card .quick-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .recent-user-activity-card > header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .recent-user-activity-card .primary-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .user-access-quick-card .quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .role-distribution-content {
+    gap: 18px;
+  }
+
+  .recent-user-activity-card {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .recent-user-activity-card > header {
+    padding-inline: 0;
+  }
+
+  .recent-user-table-wrap {
+    overflow: visible;
+  }
+
+  .recent-user-table,
+  .recent-user-table tbody,
+  .recent-user-table tr,
+  .recent-user-table td {
+    width: 100%;
+  }
+
+  .recent-user-table {
+    min-width: 0;
+  }
+
+  .recent-user-table tbody tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .recent-user-table td,
+  .recent-user-table td:first-child,
+  .recent-user-table td:last-child {
+    display: flex;
+    width: auto;
+    min-height: 44px;
+    justify-content: space-between;
+    padding: 7px 4px;
+    text-align: right;
+  }
+
+  .recent-user-table td:first-child {
+    display: flex;
+    grid-column: 1 / -1;
+    border-top: 0;
+    text-align: left;
+  }
+
+  .recent-user-table td:first-child::before {
+    display: none;
+  }
+
+  .recent-user-table td:nth-child(2) {
+    grid-column: auto;
+    border-top: 1px solid #edf2f8;
+  }
+
+  .recent-user-table td:nth-child(2)::before {
+    display: block;
+  }
+}
+
+/* User access: users, roles, permissions and security */
+.access-module-main .page-heading-row { min-height: 100px; }
+.access-module-main .page-filters .menu-anchor:first-child .filter-button { width: 138px; }
+.access-module-main .page-filters .menu-anchor:last-child .filter-button { width: 134px; }
+.access-heading-button { display: inline-flex; min-width: 114px; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+.access-heading-button.secondary-button { color: #0873df; font-weight: 800; }
+.access-summary-grid { margin-top: 0; }
+.company-summary-rose { background: #ffeaf0; }
+.company-summary-rose .company-summary-icon { color: #f33f68; background: #ffd5e1; }
+.access-directory-table { min-width: 1050px; }
+.access-directory-table th:first-child, .access-directory-table td:first-child { width: 23%; }
+.access-directory-table th:nth-child(2), .access-directory-table td:nth-child(2) { width: 15%; }
+.access-directory-table th:nth-child(3), .access-directory-table td:nth-child(3) { width: 15%; }
+.access-directory-table th:nth-child(4), .access-directory-table td:nth-child(4) { width: 15%; }
+.access-directory-table th:nth-child(5), .access-directory-table td:nth-child(5) { width: 15%; }
+.access-directory-table th:nth-child(6), .access-directory-table td:nth-child(6) { width: 13%; }
+.access-directory-table th:last-child, .access-directory-table td:last-child { width: 42px; }
+.access-avatar { display: inline-grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 50%; font-size: 8px; font-weight: 850; }
+.access-avatar-blue { color: #5468d3; background: #e0e5ff; }
+.access-avatar-mint { color: #139f88; background: #dcf6ef; }
+.access-avatar-violet { color: #8a51ce; background: #efe3ff; }
+.access-avatar-orange { color: #d78b2d; background: #fff0dc; }
+.status-invited, .status-pending { color: #d18a28; background: #fff1dc; }
+.status-suspended, .status-blocked { color: #e05770; background: #ffe7ec; }
+.status-system-role { color: #5672d2; background: #e9efff; }
+.status-expired { color: #8b9bb3; background: #edf1f6; }
+.status-success, .status-approved { color: #18966c; background: #e5f7ef; }
+.access-form-aside { grid-template-columns: 1fr; }
+.access-guidance-card { min-height: 245px; }
+.access-policy-card { min-height: 128px; padding: 15px; border-radius: 8px; color: #fff; background: linear-gradient(135deg, #087ff0, #2b9ed7); box-shadow: 0 6px 15px rgb(3 114 222 / 16%); }
+.access-policy-card header { display: flex; align-items: center; gap: 9px; font-size: 11px; }
+.access-policy-card p { margin: 15px 0 11px; color: #fff; font-size: 9px; line-height: 1.6; }
+.access-policy-card footer { display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid rgb(255 255 255 / 30%); font-size: 8px; }
+.access-policy-card footer strong { font-size: 8px; }
+.access-profile-hero { margin-bottom: 12px; }
+.access-user-avatar { width: 55px; height: 55px; border-radius: 50%; }
+.access-role-avatar { width: 55px; height: 55px; border-radius: 50%; color: #7448e8; background: #e6d9ff; }
+.access-detail-tabs { margin-top: 0; }
+.access-detail-grid, .access-role-detail-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 12px 16px; padding-top: 12px; }
+.access-info-card { padding: 20px 18px 14px; }
+.access-info-card header > p { margin: 4px 0 0; color: #6e89b3; font-size: 10px; }
+.access-profile-information { grid-column: span 6; min-height: 278px; }
+.access-summary-card { grid-column: span 4; min-height: 278px; }
+.access-activity-card, .access-sessions-card { grid-column: span 5; min-height: 186px; }
+.access-detail-list { margin-top: 12px; }
+.access-role-list, .access-session-list, .role-module-card ul, .role-assigned-users ul, .role-selector-card ul { margin: 12px 0 0; padding: 0; list-style: none; }
+.access-role-list li { display: flex; min-height: 46px; align-items: center; justify-content: space-between; border-bottom: 1px solid #e3ebf4; color: #244c7d; font-size: 10px; }
+.access-role-list li span { display: flex; align-items: center; gap: 8px; }
+.access-role-list li svg { color: #087df4; }
+.access-role-list b { padding: 5px 9px; border-radius: 6px; color: #5974d8; background: #e8eeff; font-size: 9px; }
+.access-role-list b.delegated { color: #d28a28; background: #fff0db; }
+.access-mfa-note { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; padding: 10px; border-radius: 7px; color: #169b76; background: #e6f7f0; }
+.access-mfa-note span { display: grid; gap: 3px; }
+.access-mfa-note strong { font-size: 10px; }
+.access-mfa-note small { font-size: 8px; }
+.access-session-list { margin-top: 8px; }
+.access-session-list li { display: flex; min-height: 47px; align-items: center; gap: 10px; border-top: 1px solid #e3ebf4; color: #0878e8; }
+.access-session-list li > span { display: grid; min-width: 0; gap: 2px; }
+.access-session-list li strong { color: #173d73; font-size: 9.5px; }
+.access-session-list li small { color: #7891b6; font-size: 8px; }
+.access-session-list .company-status { margin-left: auto; }
+.role-module-card { grid-column: span 6; min-height: 258px; }
+.role-governance-card { grid-column: span 4; min-height: 258px; }
+.role-module-card li { display: flex; min-height: 43px; align-items: center; justify-content: space-between; border-bottom: 1px solid #e3ebf4; }
+.role-module-card li > span { display: flex; align-items: center; gap: 10px; color: #087bf0; }
+.role-module-card li strong { color: #163d74; font-size: 10px; }
+.role-module-card li b { color: #13976c; font-size: 9px; }
+.role-governance-card .access-detail-list > div { height: 52px; }
+.role-assigned-users { position: relative; grid-column: 1 / -1; min-height: 220px; }
+.role-assigned-users > a { position: absolute; top: 18px; right: 18px; color: #0877e7; font-size: 9px; font-weight: 800; text-decoration: none; }
+.role-assigned-users ul { margin-top: 10px; }
+.role-assigned-users li { display: flex; min-height: 54px; align-items: center; gap: 10px; border-bottom: 1px solid #e3ebf4; }
+.role-assigned-users li > span:nth-child(2) { display: grid; gap: 3px; }
+.role-assigned-users li strong { color: #12386d; font-size: 10px; }
+.role-assigned-users li small { color: #7792bb; font-size: 7.5px; }
+.role-assigned-users li em { margin-left: auto; color: #6782aa; font-size: 9px; font-style: normal; }
+.permission-matrix-panel { overflow: hidden; }
+.matrix-toolbar { display: flex; min-height: 60px; align-items: center; justify-content: space-between; gap: 15px; padding: 10px 14px; }
+.matrix-toolbar > div { display: flex; gap: 9px; }
+.matrix-toolbar select { height: 37px; min-width: 120px; padding: 0 33px 0 10px; border: 1px solid #cedceb; border-radius: 6px; color: #345b8b; background: #fff; font: inherit; }
+.matrix-legend { display: flex; min-height: 49px; align-items: center; gap: 19px; padding: 9px 16px; border-top: 1px solid #e5edf5; background: #f8fbff; }
+.matrix-legend > span { display: flex; align-items: center; gap: 8px; color: #5d78a2; font-size: 9px; }
+.matrix-badge { display: inline-grid; width: 26px; height: 26px; place-items: center; border-radius: 6px; font-size: 10px; font-weight: 800; }
+.matrix-f { color: #0878e8; background: #dceeff; }
+.matrix-m { color: #009e77; background: #d8f5eb; }
+.matrix-e { color: #7a4bdd; background: #e9ddff; }
+.matrix-v { color: #cb7e16; background: #fff0d8; }
+.matrix-none { color: #8296b3; background: #edf2f7; }
+.permission-matrix-scroll { overflow-x: auto; }
+.permission-matrix-table { width: 100%; min-width: 1000px; border-collapse: collapse; table-layout: fixed; }
+.permission-matrix-table th, .permission-matrix-table td { height: 48px; padding: 0 12px; border-bottom: 1px solid #e4ebf4; text-align: center; color: #143d75; font-size: 9.5px; }
+.permission-matrix-table th { height: 41px; color: #07356d; background: #eaf3fd; font-size: 9px; text-transform: uppercase; }
+.permission-matrix-table th:first-child, .permission-matrix-table td:first-child { width: 29%; text-align: left; }
+.matrix-note { display: flex; min-height: 43px; align-items: center; gap: 9px; padding: 9px 16px; color: #5576a6; background: #f2f8ff; font-size: 8.5px; }
+.module-permissions-layout { display: grid; grid-template-columns: 308px minmax(0, 1fr); align-items: start; gap: 12px; margin-top: 12px; }
+.role-selector-card { min-height: 368px; }
+.selected-role-button { display: flex; width: 100%; height: 54px; align-items: center; gap: 10px; margin-top: 13px; padding: 8px 10px; border: 1px solid #b9d8f5; border-radius: 7px; color: #0873df; background: #edf7ff; text-align: left; }
+.selected-role-button > span { display: grid; flex: 1; gap: 3px; }
+.selected-role-button strong { color: #153a70; font-size: 10px; }
+.selected-role-button small { color: #6f88ae; font-size: 8px; }
+.role-selector-card li button { display: flex; width: 100%; height: 39px; align-items: center; justify-content: space-between; padding: 0 8px; border: 0; border-bottom: 1px solid #e4ebf4; color: #395f8e; background: transparent; font-size: 9.5px; cursor: pointer; }
+.role-selector-card li.is-active button { color: #0872df; background: #edf6ff; font-weight: 800; }
+.role-selector-card li span { color: #8ca0bd; font-size: 8px; }
+.role-selector-card > p { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; padding: 12px 10px; border-radius: 7px; color: #6f89b1; background: #f4f8fd; font-size: 8.5px; }
+.module-permissions-content { display: grid; gap: 12px; }
+.permission-actions-card { position: relative; min-height: 245px; }
+.enabled-tag { position: absolute; top: 16px; right: 16px; padding: 5px 8px; border-radius: 5px; color: #0876e3; background: #e1f1ff; font-size: 8px; font-weight: 800; }
+.permission-actions-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; margin-top: 12px; }
+.permission-action { display: flex; min-height: 51px; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #e1e9f2; }
+.permission-action > span { display: grid; gap: 3px; }
+.permission-action strong { color: #163c71; font-size: 9.5px; }
+.permission-action small { color: #8399b9; font-size: 8px; }
+.permission-data-card { min-height: 205px; }
+.permission-data-card dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 13px 0 0; }
+.permission-data-card dl > div { min-height: 54px; padding: 10px; border-radius: 6px; background: #f4f7fb; }
+.permission-data-card dt { margin-bottom: 5px; color: #7691b8; font-size: 8px; }
+.permission-data-card dd { margin: 0; color: #12386d; font-size: 9.5px; font-weight: 800; }
+.access-security-table { min-width: 1050px; }
+.access-security-table th, .access-security-table td { padding-inline: 14px; }
+.access-security-table th:first-child, .access-security-table td:first-child { width: 19%; }
+.access-security-table th:nth-child(2), .access-security-table td:nth-child(2) { width: 15%; }
+.access-security-table th:nth-child(3), .access-security-table td:nth-child(3) { width: 15%; }
+.access-security-table th:nth-child(4), .access-security-table td:nth-child(4) { width: 15%; }
+.access-security-table th:nth-child(5), .access-security-table td:nth-child(5) { width: 15%; }
+.access-security-table th:nth-child(6), .access-security-table td:nth-child(6) { width: 15%; }
+.access-security-table th:last-child, .access-security-table td:last-child { width: 100px; }
+.access-security-table td:first-child strong { color: #11396e; }
+
+@media (max-width: 1100px) {
+  .access-detail-grid, .access-role-detail-grid { gap: 12px; }
+  .module-permissions-layout { grid-template-columns: 250px minmax(0, 1fr); }
+}
+
+@media (max-width: 899px) {
+  .access-detail-grid, .access-role-detail-grid { grid-template-columns: 1fr; }
+  .access-profile-information, .access-summary-card, .access-activity-card, .access-sessions-card, .role-module-card, .role-governance-card, .role-assigned-users { grid-column: 1; min-height: auto; }
+  .module-permissions-layout { grid-template-columns: 1fr; }
+  .role-selector-card { min-height: auto; }
+}
+
+@media (max-width: 720px) {
+  .access-module-main .page-heading-row { min-height: 0; }
+  .access-module-main .company-heading-actions, .access-heading-button { width: 100%; }
+  .access-module-main .page-filters { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .access-module-main .page-filters .menu-anchor, .access-module-main .page-filters .filter-button { width: 100%; min-width: 0; }
+  .access-directory-table, .access-security-table { min-width: 0; }
+  .access-directory-table td, .access-directory-table td:first-child, .access-directory-table td:last-child, .access-security-table td, .access-security-table td:first-child, .access-security-table td:last-child { width: auto; }
+  .access-directory-table td:first-child, .access-security-table td:first-child { display: flex; }
+  .access-directory-table td:first-child::before, .access-security-table td:first-child::before { display: none; }
+  .matrix-toolbar { align-items: stretch; flex-direction: column; }
+  .matrix-toolbar .company-search { width: 100%; }
+  .matrix-toolbar > div { display: grid; grid-template-columns: 1fr 1fr; }
+  .matrix-toolbar select { width: 100%; min-width: 0; }
+  .matrix-legend { flex-wrap: wrap; gap: 10px 15px; }
+  .permission-actions-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .access-summary-grid .company-summary-card { overflow: hidden; }
+  .access-summary-grid .company-summary-value { display: grid; gap: 5px; }
+  .access-summary-grid .company-summary-value span { margin-left: 0; white-space: normal; }
+  .access-profile-hero { align-items: flex-start; flex-wrap: wrap; }
+  .access-profile-hero > .company-status { margin-left: 0; }
+  .access-detail-tabs { gap: 14px; overflow-x: auto; }
+  .access-detail-list, .permission-data-card dl { grid-template-columns: 1fr; }
+  .access-info-card { padding-inline: 13px; }
+  .role-module-card li { align-items: flex-start; gap: 7px; padding: 10px 0; flex-direction: column; }
+  .role-assigned-users li { align-items: flex-start; flex-wrap: wrap; padding: 9px 0; }
+  .role-assigned-users li em { width: calc(100% - 42px); margin-left: 42px; }
+  .role-assigned-users li .company-status { margin-left: auto; }
+  .permission-data-card dl > div { min-height: 50px; }
+  .access-security-table td:first-child { color: #12396e; font-weight: 800; }
 }

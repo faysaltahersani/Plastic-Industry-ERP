@@ -44,8 +44,8 @@ export const navigationGroups: NavigationGroup[] = [
   },
   {
     label: "Users & Access",
-    icon: "people",
-    children: ["Users", "Roles", "Permissions", "Permission Matrix", "Login History", "User Activity"],
+    icon: "lock",
+    children: ["Users", "Roles", "Permission Matrix", "Module Permissions", "Session History", "Activity Log"],
   },
   {
     label: "Products & Master Data",

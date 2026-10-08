@@ -12,6 +12,15 @@ interface SidebarProps {
   onAction: (message: string) => void;
 }
 
+const userAccessChildPaths: Record<string, string> = {
+  Users: "/user-access/users",
+  Roles: "/user-access/roles",
+  "Permission Matrix": "/user-access/permission-matrix",
+  "Module Permissions": "/user-access/module-permissions",
+  "Session History": "/user-access/session-history",
+  "Activity Log": "/user-access/activity-log",
+};
+
 function Brand() {
   return (
     <div className="brand" aria-label="PlasticPro home">
@@ -29,8 +38,13 @@ export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
   const isFactoriesPage = pathname.startsWith("/factories");
   const isDepartmentsPage = pathname.startsWith("/departments");
   const isDesignationsPage = pathname.startsWith("/designations");
-  const isOrganizationReferencePage = isCompaniesPage || isBranchesPage || isFactoriesPage || isDepartmentsPage || isDesignationsPage;
-  const [expandedGroup, setExpandedGroup] = useState<string | null>("Organization");
+  const isFiscalYearsPage = pathname.startsWith("/fiscal-years");
+  const isFinancialPeriodsPage = pathname.startsWith("/financial-periods");
+  const isSystemSettingsPage = pathname.startsWith("/system-settings");
+  const isAuditLogPage = pathname.startsWith("/audit-log");
+  const isUserAccessPage = pathname.startsWith("/user-access");
+  const isOrganizationReferencePage = isCompaniesPage || isBranchesPage || isFactoriesPage || isDepartmentsPage || isDesignationsPage || isFiscalYearsPage || isFinancialPeriodsPage || isSystemSettingsPage || isAuditLogPage;
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(isUserAccessPage ? "Users & Access" : "Organization");
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
   const referenceGroups = [
     "Organization",
@@ -41,15 +55,22 @@ export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
     "Warehouse & Inventory",
     "Accounting & Finance",
   ];
-  const visibleGroups = isOrganizationReferencePage
-    ? navigationGroups.filter((group) => referenceGroups.includes(group.label))
-    : navigationGroups;
+  const userAccessGroups = ["Users & Access", "Organization", "Products & Master Data", "Production", "Warehouse & Inventory", "Accounting & Finance", "Reports & MIS"];
+  const visibleGroups = isUserAccessPage
+    ? userAccessGroups.flatMap((label) => {
+        const group = navigationGroups.find((item) => item.label === label);
+        return group ? [group] : [];
+      })
+    : isOrganizationReferencePage
+      ? navigationGroups.filter((group) => referenceGroups.includes(group.label))
+      : navigationGroups;
   const referenceLabels: Record<string, string> = {
     Organization: "Organization & Administration",
     "Products & Master Data": "Product & Master Data",
     "Raw Materials": "Raw Material Management",
     Procurement: "Supplier & Procurement",
     Production: "Production Management",
+    "Users & Access": "User, Role & Permission",
   };
   const referenceChildLabels: Record<string, string> = {
     "Fiscal Years": "Fiscal years",
@@ -90,16 +111,17 @@ export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
 
           {visibleGroups.map((group, index) => {
             const isExpanded = expandedGroup === group.label;
-            const isCurrentGroup = group.label === "Organization";
+            const isCurrentGroup = isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
             const submenuId = `nav-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-            const groupLabel = isOrganizationReferencePage ? (referenceLabels[group.label] ?? group.label) : group.label;
-            const children = isOrganizationReferencePage && group.label === "Organization"
+            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage;
+            const groupLabel = usesReferenceLabels ? (referenceLabels[group.label] ?? group.label) : group.label;
+            const children = ((isOrganizationReferencePage && group.label === "Organization") || (isUserAccessPage && group.label === "Users & Access"))
               ? ["Overview", ...group.children]
               : group.children;
 
             return (
               <div className="nav-group" key={group.label}>
-                {index === 1 && <p className="nav-eyebrow nav-eyebrow-modules">{isOrganizationReferencePage ? "Other modules" : "ERP modules"}</p>}
+                {index === 1 && <p className="nav-eyebrow nav-eyebrow-modules">{usesReferenceLabels ? "Other modules" : "ERP modules"}</p>}
                 <button
                   type="button"
                   className={`nav-item nav-item-module nav-item-group ${isCurrentGroup ? "nav-item-primary" : ""} ${isExpanded ? "is-expanded" : ""}`}
@@ -117,14 +139,24 @@ export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
                   <div className="nav-submenu" id={submenuId}>
                     {children.map((label) => {
                       const path = `${group.label} / ${label}`;
-                      const childLabel = isOrganizationReferencePage ? (referenceChildLabels[label] ?? label) : label;
+                      const childLabel = usesReferenceLabels ? (referenceChildLabels[label] ?? label) : label;
                       const isSelected = selectedPath === path
                         || (isCompaniesPage && label === "Companies")
                         || (isBranchesPage && label === "Branches")
                         || (isFactoriesPage && label === "Factories")
                         || (isDepartmentsPage && label === "Departments")
-                        || (isDesignationsPage && label === "Designations");
-                      const href = group.label === "Organization" && label === "Overview"
+                        || (isDesignationsPage && label === "Designations")
+                        || (isFiscalYearsPage && label === "Fiscal Years")
+                        || (isFinancialPeriodsPage && label === "Financial Periods")
+                        || (isSystemSettingsPage && label === "System Configuration")
+                        || (isAuditLogPage && label === "Audit Logs")
+                        || (isUserAccessPage && group.label === "Users & Access" && label === "Overview" && pathname === "/user-access")
+                        || (isUserAccessPage && group.label === "Users & Access" && label !== "Overview" && pathname.startsWith(userAccessChildPaths[label] ?? "__none__"));
+                      const href = group.label === "Users & Access" && label === "Overview"
+                        ? "/user-access"
+                        : group.label === "Users & Access" && userAccessChildPaths[label]
+                          ? userAccessChildPaths[label]
+                        : group.label === "Organization" && label === "Overview"
                         ? "/"
                         : group.label === "Organization" && label === "Companies"
                           ? "/companies"
@@ -136,6 +168,14 @@ export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
                                 ? "/departments"
                                 : group.label === "Organization" && label === "Designations"
                                   ? "/designations"
+                                : group.label === "Organization" && label === "Fiscal Years"
+                                  ? "/fiscal-years"
+                                : group.label === "Organization" && label === "Financial Periods"
+                                  ? "/financial-periods"
+                                : group.label === "Organization" && label === "System Configuration"
+                                  ? "/system-settings"
+                                : group.label === "Organization" && label === "Audit Logs"
+                                  ? "/audit-log"
                             : null;
 
                       if (href) {

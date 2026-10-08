@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { Icon } from "@/components/icons";
 
 interface TopBarProps {
@@ -9,6 +10,8 @@ interface TopBarProps {
 }
 
 export function TopBar({ onOpenMenu, onAction }: TopBarProps) {
+  const pathname = usePathname();
+  const isUserAccessPage = pathname.startsWith("/user-access");
   const [openMenu, setOpenMenu] = useState<"company" | "date" | "profile" | "notification" | null>(null);
   const [query, setQuery] = useState("");
 
@@ -34,8 +37,8 @@ export function TopBar({ onOpenMenu, onAction }: TopBarProps) {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            aria-label="Search company, branch, factory, or setting"
-            placeholder="Search company, branch, factory, setting..."
+            aria-label={isUserAccessPage ? "Search users, roles, or permissions" : "Search company, branch, factory, or setting"}
+            placeholder={isUserAccessPage ? "Search users, roles, permissions..." : "Search company, branch, factory, setting..."}
           />
           <kbd>Ctrl K</kbd>
         </form>
@@ -55,8 +58,8 @@ export function TopBar({ onOpenMenu, onAction }: TopBarProps) {
           )}
         </div>
 
-        <button type="button" className="icon-button document-button" onClick={() => onAction("Reports opened")} aria-label="Open reports">
-          <Icon name="document" size={19} />
+        <button type="button" className="icon-button document-button" onClick={() => onAction(isUserAccessPage ? "Messages opened" : "Reports opened")} aria-label={isUserAccessPage ? "Open messages" : "Open reports"}>
+          <Icon name={isUserAccessPage ? "mail" : "document"} size={19} />
         </button>
 
         <div className="topbar-divider" aria-hidden="true" />
