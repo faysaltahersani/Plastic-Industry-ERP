@@ -8,9 +8,10 @@ export type Notify = (message: string) => void;
 
 interface AppShellProps {
   children: (notify: Notify) => ReactNode;
+  section?: "products";
 }
 
-export function AppShell({ children }: AppShellProps) {
+export function AppShell({ children, section }: AppShellProps) {
   const [mobileNavigationOpen, setMobileNavigationOpen] = useState(false);
   const [toast, setToast] = useState("");
 
@@ -24,12 +25,13 @@ export function AppShell({ children }: AppShellProps) {
     <div className="app-frame">
       <a href="#main-content" className="skip-link">Skip to main content</a>
       <Sidebar
+        section={section}
         mobileOpen={mobileNavigationOpen}
         onClose={() => setMobileNavigationOpen(false)}
         onAction={setToast}
       />
       <div className="app-column">
-        <TopBar onOpenMenu={() => setMobileNavigationOpen(true)} onAction={setToast} />
+        <TopBar section={section} onOpenMenu={() => setMobileNavigationOpen(true)} onAction={setToast} />
         {children(setToast)}
       </div>
       <div className={`toast ${toast ? "is-visible" : ""}`} role="status" aria-live="polite">{toast}</div>

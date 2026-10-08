@@ -5,13 +5,16 @@ import { usePathname } from "next/navigation";
 import { Icon } from "@/components/icons";
 
 interface TopBarProps {
+  section?: "products";
   onOpenMenu: () => void;
   onAction: (message: string) => void;
 }
 
-export function TopBar({ onOpenMenu, onAction }: TopBarProps) {
+export function TopBar({ section, onOpenMenu, onAction }: TopBarProps) {
   const pathname = usePathname();
   const isUserAccessPage = pathname.startsWith("/user-access");
+  const productPrefixes = ["/product-master", "/products", "/product-categories", "/sub-categories", "/brands", "/product-variants", "/skus", "/units", "/product-attributes", "/product-grades", "/product-colors", "/product-sizes", "/product-specification", "/packaging", "/barcodes", "/qr-codes", "/price-lists", "/customer-pricing", "/product-supplier-mapping", "/product-cost-history", "/product-batches", "/product-lots", "/product-status", "/product-import", "/product-history"];
+  const isProductPage = section === "products" || productPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
   const [openMenu, setOpenMenu] = useState<"company" | "date" | "profile" | "notification" | null>(null);
   const [query, setQuery] = useState("");
 
@@ -37,8 +40,8 @@ export function TopBar({ onOpenMenu, onAction }: TopBarProps) {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            aria-label={isUserAccessPage ? "Search users, roles, or permissions" : "Search company, branch, factory, or setting"}
-            placeholder={isUserAccessPage ? "Search users, roles, permissions..." : "Search company, branch, factory, setting..."}
+            aria-label={isUserAccessPage ? "Search users, roles, or permissions" : isProductPage ? "Search product, SKU, or category" : "Search company, branch, factory, or setting"}
+            placeholder={isUserAccessPage ? "Search users, roles, permissions..." : isProductPage ? "Search product, SKU, category..." : "Search company, branch, factory, setting..."}
           />
           <kbd>Ctrl K</kbd>
         </form>

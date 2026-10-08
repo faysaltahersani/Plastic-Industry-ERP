@@ -7,6 +7,7 @@ import { Icon } from "@/components/icons";
 import { navigationGroups } from "./dashboard-data";
 
 interface SidebarProps {
+  section?: "products";
   mobileOpen: boolean;
   onClose: () => void;
   onAction: (message: string) => void;
@@ -21,6 +22,30 @@ const userAccessChildPaths: Record<string, string> = {
   "Activity Log": "/user-access/activity-log",
 };
 
+const productChildPaths: Record<string, string> = {
+  Overview: "/product-master",
+  Products: "/products",
+  "Categories & Brands": "/product-categories",
+  "Variants & SKUs": "/product-variants",
+  "Attributes & Specs": "/product-attributes",
+  "Packaging & Codes": "/packaging",
+  "Pricing & Costing": "/price-lists",
+  "Batch & Status": "/product-batches",
+  "Import & Activity": "/product-import",
+};
+
+const productRouteGroups: Record<string, string[]> = {
+  Overview: ["/product-master"],
+  Products: ["/products"],
+  "Categories & Brands": ["/product-categories", "/sub-categories", "/brands"],
+  "Variants & SKUs": ["/product-variants", "/skus"],
+  "Attributes & Specs": ["/units", "/product-attributes", "/product-grades", "/product-colors", "/product-sizes", "/product-specification"],
+  "Packaging & Codes": ["/packaging", "/barcodes", "/qr-codes"],
+  "Pricing & Costing": ["/price-lists", "/customer-pricing", "/product-supplier-mapping", "/product-cost-history"],
+  "Batch & Status": ["/product-batches", "/product-lots", "/product-status"],
+  "Import & Activity": ["/product-import", "/product-history"],
+};
+
 function Brand() {
   return (
     <div className="brand" aria-label="PlasticPro home">
@@ -31,7 +56,7 @@ function Brand() {
   );
 }
 
-export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
+export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps) {
   const pathname = usePathname();
   const isCompaniesPage = pathname.startsWith("/companies");
   const isBranchesPage = pathname.startsWith("/branches");
@@ -43,8 +68,9 @@ export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
   const isSystemSettingsPage = pathname.startsWith("/system-settings");
   const isAuditLogPage = pathname.startsWith("/audit-log");
   const isUserAccessPage = pathname.startsWith("/user-access");
+  const isProductMasterPage = section === "products" || Object.values(productRouteGroups).flat().some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
   const isOrganizationReferencePage = isCompaniesPage || isBranchesPage || isFactoriesPage || isDepartmentsPage || isDesignationsPage || isFiscalYearsPage || isFinancialPeriodsPage || isSystemSettingsPage || isAuditLogPage;
-  const [expandedGroup, setExpandedGroup] = useState<string | null>(isUserAccessPage ? "Users & Access" : "Organization");
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
   const referenceGroups = [
     "Organization",
@@ -56,7 +82,13 @@ export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
     "Accounting & Finance",
   ];
   const userAccessGroups = ["Users & Access", "Organization", "Products & Master Data", "Production", "Warehouse & Inventory", "Accounting & Finance", "Reports & MIS"];
-  const visibleGroups = isUserAccessPage
+  const productMasterGroups = ["Products & Master Data", "Organization", "Users & Access", "Raw Materials", "BOM & Recipes", "Production", "Warehouse & Inventory"];
+  const visibleGroups = isProductMasterPage
+    ? productMasterGroups.flatMap((label) => {
+        const group = navigationGroups.find((item) => item.label === label);
+        return group ? [group] : [];
+      })
+    : isUserAccessPage
     ? userAccessGroups.flatMap((label) => {
         const group = navigationGroups.find((item) => item.label === label);
         return group ? [group] : [];
@@ -71,6 +103,7 @@ export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
     Procurement: "Supplier & Procurement",
     Production: "Production Management",
     "Users & Access": "User, Role & Permission",
+    "BOM & Recipes": "BOM & Recipe Management",
   };
   const referenceChildLabels: Record<string, string> = {
     "Fiscal Years": "Fiscal years",
@@ -111,11 +144,13 @@ export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
 
           {visibleGroups.map((group, index) => {
             const isExpanded = expandedGroup === group.label;
-            const isCurrentGroup = isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
+            const isCurrentGroup = isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
             const submenuId = `nav-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage;
+            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage;
             const groupLabel = usesReferenceLabels ? (referenceLabels[group.label] ?? group.label) : group.label;
-            const children = ((isOrganizationReferencePage && group.label === "Organization") || (isUserAccessPage && group.label === "Users & Access"))
+            const children = isProductMasterPage && group.label === "Products & Master Data"
+              ? Object.keys(productChildPaths)
+              : ((isOrganizationReferencePage && group.label === "Organization") || (isUserAccessPage && group.label === "Users & Access"))
               ? ["Overview", ...group.children]
               : group.children;
 
@@ -151,7 +186,8 @@ export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
                         || (isSystemSettingsPage && label === "System Configuration")
                         || (isAuditLogPage && label === "Audit Logs")
                         || (isUserAccessPage && group.label === "Users & Access" && label === "Overview" && pathname === "/user-access")
-                        || (isUserAccessPage && group.label === "Users & Access" && label !== "Overview" && pathname.startsWith(userAccessChildPaths[label] ?? "__none__"));
+                        || (isUserAccessPage && group.label === "Users & Access" && label !== "Overview" && pathname.startsWith(userAccessChildPaths[label] ?? "__none__"))
+                        || (isProductMasterPage && group.label === "Products & Master Data" && (productRouteGroups[label] ?? []).some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)));
                       const href = group.label === "Users & Access" && label === "Overview"
                         ? "/user-access"
                         : group.label === "Users & Access" && userAccessChildPaths[label]
@@ -176,6 +212,8 @@ export function Sidebar({ mobileOpen, onClose, onAction }: SidebarProps) {
                                   ? "/system-settings"
                                 : group.label === "Organization" && label === "Audit Logs"
                                   ? "/audit-log"
+                                : group.label === "Products & Master Data" && productChildPaths[label]
+                                  ? productChildPaths[label]
                             : null;
 
                       if (href) {
