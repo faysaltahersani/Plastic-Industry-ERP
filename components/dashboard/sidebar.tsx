@@ -29,7 +29,6 @@ const productChildPaths: Record<string, string> = {
   "Product details": "/products/PDT-1001",
   "Edit product": "/products/PDT-1001/edit",
   Categories: "/product-categories",
-  "Add category": "/product-categories/new",
   "Sub-categories": "/sub-categories",
   Brands: "/brands",
   "Product variants": "/product-variants",
@@ -84,6 +83,9 @@ const productRoutePrefixes = [
 ];
 
 function isProductChildActive(label: string, pathname: string) {
+  if (label === "Categories") {
+    return pathname === "/product-categories" || pathname.startsWith("/product-categories/");
+  }
   if (label === "Product details") {
     return /^\/products\/[^/]+$/.test(pathname) && pathname !== "/products/new";
   }
