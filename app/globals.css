@@ -4253,6 +4253,7 @@ td:last-child { width: 70px; text-align: center; }
 
 .status-active { color: #18966c; background: #e5f7ef; }
 .status-review { color: #d38a20; background: #fff1dc; }
+.status-qc-hold { color: #d38a20; background: #fff1dc; }
 .status-inactive { color: #8b9bb3; background: #eff3f8; }
 
 .company-actions {

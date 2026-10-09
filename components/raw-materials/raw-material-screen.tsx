@@ -144,9 +144,56 @@ function MaterialForm({ notify }: { notify: Notify }) {
   return <div className="raw-form-layout"><form className="company-form-panel raw-material-form" onSubmit={(event) => { event.preventDefault(); notify("Raw material created"); }}>{sections.map(([title, note, fields]) => <section className="company-form-section" key={title}><div className="product-form-heading"><h2>{title}</h2><p>{note}</p></div><div className="company-field-grid">{fields.map(([label, value, required]) => formField(label, value, required))}</div></section>)}<footer className="company-form-footer"><span><Icon name="shield" size={14} />Draft saved locally</span><div><Link href="/raw-materials/materials" className="secondary-button"><Icon name="arrow-right" size={14} />Cancel</Link><button className="primary-button" type="submit"><Icon name="check" size={15} />Create material</button></div></footer></form><aside className="raw-form-aside"><section className="product-panel raw-reference-photo"><h2>Material reference photo</h2><MaterialPhoto photo="pp" label="PP Homopolymer Resin" /><p>Natural PP pellet sample · imagery may be replaced after QC approval.</p></section><section className="product-panel raw-checklist"><h2>Validation checklist</h2><p>Required before material becomes available to production.</p>{["Material family selected", "Supplier qualification complete", "Technical specification attached", "QC sampling plan assigned"].map((item) => <div key={item}><Icon name="check" size={14} />{item}</div>)}</section></aside></div>;
 }
 
-function MaterialDetails({ notify }: { notify: Notify }) {
-  const details = [["Material family", "Polypropylene (PP)"], ["Standard cost", "৳ 132 / kg"], ["Stock on hand", "84,200 kg"], ["Country of origin", "Bangladesh"], ["Preferred supplier", "Bengal Polymer Trading"], ["QC status", "Released"], ["Melt flow index", "12 g/10 min"], ["Density", "0.90 g/cm³"], ["Food contact", "Approved"]];
-  return <><section className="raw-detail-grid"><article className="product-panel raw-detail-photo"><MaterialPhoto photo="pp" label="PP Homopolymer Resin" /><footer><Status value="Approved" /><span>Sample image · RM-PP-001</span></footer></article><div className="raw-detail-copy"><article className="product-panel raw-detail-summary"><h2>PP Homopolymer Resin</h2><p>RM-PP-001 · Virgin polymer · Injection Grade</p><dl>{details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></article><article className="product-panel raw-allocation"><header><h2>Stock allocation</h2><button type="button" onClick={() => notify("Material lots opened")}>View lots →</button></header>{[["Gazipur Plant", "42,600 kg", "76%"], ["Narayanganj Plant", "26,800 kg", "48%"], ["Chattogram Depot", "14,800 kg", "25%"]].map(([name, value, width]) => <div key={name}><span>{name}</span><i><b style={{ width }} /></i><strong>{value}</strong></div>)}</article></div></section><section className="product-panel raw-activity"><header><h2>Recent material activity</h2><button type="button" onClick={() => notify("Full material history opened")}>Full history →</button></header>{[["Goods received", "GRN-260925-014 · 20,000 kg from Bengal Polymer Trading", "05 Oct · 13:18"], ["QC release posted", "Lot LOT-PP-260925 passed inspection", "06 Oct · 09:42"], ["Production issue", "4,200 kg issued to molding line IM-04", "07 Oct · 08:30"]].map(([title, note, time]) => <article key={title}><i /><span><strong>{title}</strong><small>{note}</small></span><time>{time}</time></article>)}</section></>;
+type MaterialDetailProfile = {
+  familyName: string;
+  category: string;
+  country: string;
+  supplier: string;
+  specificationLabel: string;
+  specificationValue: string;
+  physicalLabel: string;
+  physicalValue: string;
+  compliance: string;
+};
+
+const materialDetailProfiles: Record<string, MaterialDetailProfile> = {
+  "RM-PP-001": { familyName: "Polypropylene (PP)", category: "Virgin polymer", country: "Bangladesh", supplier: "Bengal Polymer Trading", specificationLabel: "Melt flow index", specificationValue: "12 g/10 min", physicalLabel: "Density", physicalValue: "0.90 g/cm³", compliance: "Food-contact approved" },
+  "RM-PE-002": { familyName: "Low-density polyethylene (LDPE)", category: "Virgin polymer", country: "Qatar", supplier: "Gulf Polymer Trading", specificationLabel: "Melt flow index", specificationValue: "2.0 g/10 min", physicalLabel: "Density", physicalValue: "0.92 g/cm³", compliance: "Food-contact approved" },
+  "RM-PE-003": { familyName: "High-density polyethylene (HDPE)", category: "Virgin polymer", country: "Saudi Arabia", supplier: "Eastern Resin Imports", specificationLabel: "Melt flow index", specificationValue: "0.35 g/10 min", physicalLabel: "Density", physicalValue: "0.95 g/cm³", compliance: "Food-contact approved" },
+  "RM-PET-004": { familyName: "Polyethylene terephthalate (PET)", category: "Virgin polymer", country: "China", supplier: "Eastern Resin Imports", specificationLabel: "Intrinsic viscosity", specificationValue: "0.80 dL/g", physicalLabel: "Bulk density", physicalValue: "0.85 g/cm³", compliance: "Bottle and food-contact approved" },
+  "RM-PVC-005": { familyName: "Polyvinyl chloride (PVC)", category: "Virgin polymer", country: "India", supplier: "Bengal Chemical Trading", specificationLabel: "K-value", specificationValue: "67", physicalLabel: "Bulk density", physicalValue: "0.56 g/cm³", compliance: "Industrial application" },
+  "RM-ABS-006": { familyName: "ABS copolymer", category: "Engineering polymer", country: "South Korea", supplier: "Korea Engineering Polymers", specificationLabel: "Melt flow rate", specificationValue: "18 g/10 min", physicalLabel: "Density", physicalValue: "1.04 g/cm³", compliance: "Industrial application" },
+  "RM-MB-007": { familyName: "Color masterbatch", category: "Pigment concentrate", country: "Bangladesh", supplier: "Bengal Colors Ltd.", specificationLabel: "Dosing range", specificationValue: "1.5–2.0%", physicalLabel: "Carrier resin", physicalValue: "Polypropylene", compliance: "Approved colorant" },
+  "RM-MB-008": { familyName: "Color masterbatch", category: "Pigment concentrate", country: "Bangladesh", supplier: "Bengal Colors Ltd.", specificationLabel: "Dosing range", specificationValue: "1.0–1.8%", physicalLabel: "Carrier resin", physicalValue: "Polypropylene", compliance: "QC review pending" },
+};
+
+function MaterialDetails({ notify, materialCode }: { notify: Notify; materialCode?: string }) {
+  const material = materials.find((item) => item.code === materialCode) ?? materials[0];
+  const profile = materialDetailProfiles[material.code] ?? materialDetailProfiles["RM-PP-001"];
+  const stockQuantity = Number(material.stock.replace(/[^0-9]/g, ""));
+  const allocation = [
+    ["Gazipur Plant", `${Math.round(stockQuantity * 0.51).toLocaleString("en-US")} kg`, "76%"],
+    ["Narayanganj Plant", `${Math.round(stockQuantity * 0.32).toLocaleString("en-US")} kg`, "48%"],
+    ["Chattogram Depot", `${Math.round(stockQuantity * 0.17).toLocaleString("en-US")} kg`, "25%"],
+  ];
+  const details = [
+    ["Material family", profile.familyName],
+    ["Standard cost", material.price],
+    ["Stock on hand", material.stock],
+    ["Country of origin", profile.country],
+    ["Preferred supplier", profile.supplier],
+    ["QC status", material.status === "QC Hold" ? "On hold" : "Released"],
+    [profile.specificationLabel, profile.specificationValue],
+    [profile.physicalLabel, profile.physicalValue],
+    ["Compliance", profile.compliance],
+  ];
+  const activity = [
+    ["Goods received", `${material.code} · Latest receipt from ${profile.supplier}`, "05 Oct · 13:18"],
+    [material.status === "QC Hold" ? "QC hold posted" : "QC release posted", `${material.name} incoming lot inspection updated`, "06 Oct · 09:42"],
+    ["Stock movement", `${material.stock} currently available across operating sites`, "07 Oct · 08:30"],
+  ];
+
+  return <><section className="raw-detail-grid"><article className="product-panel raw-detail-photo"><MaterialPhoto photo={material.photo} label={material.name} /><footer><Status value={material.status} /><span>Sample image · {material.code}</span></footer></article><div className="raw-detail-copy"><article className="product-panel raw-detail-summary"><h2>{material.name}</h2><p>{material.code} · {profile.category} · {material.grade}</p><dl>{details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></article><article className="product-panel raw-allocation"><header><h2>Stock allocation</h2><button type="button" onClick={() => notify(`${material.name} lots opened`)}>View lots →</button></header>{allocation.map(([name, value, width]) => <div key={name}><span>{name}</span><i><b style={{ width }} /></i><strong>{value}</strong></div>)}</article></div></section><section className="product-panel raw-activity"><header><h2>Recent material activity</h2><button type="button" onClick={() => notify(`${material.name} history opened`)}>Full history →</button></header>{activity.map(([title, note, time]) => <article key={title}><i /><span><strong>{title}</strong><small>{note}</small></span><time>{time}</time></article>)}</section></>;
 }
 
 function MaterialCard({ material, href }: { material: MaterialRecord; href?: string }) {
@@ -222,12 +269,12 @@ function Analytics({ screen, notify }: { screen: 19 | 20; notify: Notify }) {
   return <><SummaryCards metrics={materialSummary[price ? "prices" : "consumption"]} /><section className="raw-analytics-grid"><article className="product-panel raw-chart-panel"><header><div><h2>{price ? "PP resin · monthly price trend" : "Monthly consumption"}</h2><p>{price ? "Standard cost and supplier quotation" : "Actual issued and BOM standard"}</p></div><button type="button" onClick={() => notify("Full analytics report opened")}>{price ? "All materials" : "Full report"} →</button></header><div className="product-chart-legend"><i className="blue" />{price ? "Standard cost" : "Actual issued"}<i className="mint" />{price ? "Supplier quotation" : "BOM standard"}</div><div className="product-bar-chart raw-bar-chart">{[38, 42, 49, 46, 57, 64, 72].map((height, index) => <span key={index} style={{ height: `${height}%` }} className={index % 2 ? "mint" : "blue"}><small>{["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"][index]}</small></span>)}</div></article>{price ? <article className="product-panel raw-price-changes"><header><h2>Latest price changes</h2><button type="button" onClick={() => notify("Supplier quotations opened")}>View quotations →</button></header>{list.map(([item, change]) => <div key={item.code}><MaterialPhoto photo={item.photo} label={item.name} /><span><strong>{item.name}</strong><small>{item.price} · effective 01 Oct</small></span><b>{change}</b></div>)}</article> : <article className="product-panel raw-usage"><header><h2>Usage by material family</h2><button type="button" onClick={() => notify("Usage mix opened")}>Analyze mix →</button></header>{[["PET resin", "138.2 t", "88%"], ["PP resin", "112.4 t", "72%"], ["PE resin", "94.6 t", "61%"], ["PVC resin", "38.8 t", "29%"], ["Masterbatch", "22.4 t", "18%"], ["Other input", "22.2 t", "14%"]].map(([name, value, width]) => <div key={name}><span>{name}</span><i><b style={{ width }} /></i><strong>{value}</strong></div>)}</article>}</section><section className="product-panel raw-revisions"><h2>{price ? "Approved cost revisions" : "Plant comparison"}</h2><div>{(price ? [["Oct 2026", "+2.3% month on month", "৳ 132 / kg"], ["Sep 2026", "+1.6% month on month", "৳ 129 / kg"], ["Aug 2026", "+3.3% month on month", "৳ 127 / kg"], ["Jul 2026", "−0.8% month on month", "৳ 123 / kg"]] : [["Gazipur Plant", "97.2% yield", "218.4 t"], ["Narayanganj Plant", "96.4% yield", "146.6 t"], ["Chattogram Unit", "96.1% yield", "63.6 t"]]).map(([title, note, value]) => <article key={title}><strong>{title}</strong><small>{note}</small><b>{value}</b></article>)}</div></section></>;
 }
 
-function RawMaterialMain({ screen, notify }: { screen: RawMaterialScreen; notify: Notify }) {
+function RawMaterialMain({ screen, notify, materialCode }: { screen: RawMaterialScreen; notify: Notify; materialCode?: string }) {
   let body: ReactNode;
   if (screen === 1) body = <Dashboard notify={notify} />;
   else if (screen === 2) body = <MaterialDirectory notify={notify} />;
   else if (screen === 3) body = <MaterialForm notify={notify} />;
-  else if (screen === 4) body = <MaterialDetails notify={notify} />;
+  else if (screen === 4) body = <MaterialDetails notify={notify} materialCode={materialCode} />;
   else if (screen === 5) body = <PolymerManagement notify={notify} />;
   else if ([6, 7, 8, 9, 10].includes(screen)) body = <PolymerProfile screen={screen as 6 | 7 | 8 | 9 | 10} notify={notify} />;
   else if (screen === 11) body = <Masterbatch notify={notify} />;
@@ -241,6 +288,6 @@ function RawMaterialMain({ screen, notify }: { screen: RawMaterialScreen; notify
   return <main className="main-content product-master-main raw-material-main" id="main-content"><RawHeader screen={screen} notify={notify} />{body}</main>;
 }
 
-export function RawMaterialScreen({ screen }: { screen: RawMaterialScreen }) {
-  return <AppShell section="materials">{(notify) => <RawMaterialMain screen={screen} notify={notify} />}</AppShell>;
+export function RawMaterialScreen({ screen, materialCode }: { screen: RawMaterialScreen; materialCode?: string }) {
+  return <AppShell section="materials">{(notify) => <RawMaterialMain screen={screen} notify={notify} materialCode={materialCode} />}</AppShell>;
 }
