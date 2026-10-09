@@ -103,15 +103,15 @@ const rawMaterialChildPaths: Record<string, string> = {
 const bomChildPaths: Record<string, string> = {
   Overview: "/bom-recipes",
   BOMs: "/bom-recipes/boms",
-  "Versions & Approvals": "/bom-recipes/versions",
+  Version: "/bom-recipes/versions",
   "BOM Approval": "/bom-recipes/approvals",
   Recipes: "/bom-recipes/recipes",
-  "Material & Color Formulas": "/bom-recipes/material-ratios",
+  Material: "/bom-recipes/material-ratios",
   "Additive Formula": "/bom-recipes/additive-formula",
   "Color Formula": "/bom-recipes/color-formula",
   "Packaging & By-products": "/bom-recipes/packaging",
   "By-product configuration": "/bom-recipes/by-products",
-  "Scrap & Costing": "/bom-recipes/wastage",
+  Scrap: "/bom-recipes/wastage",
   "BOM cost calculation": "/bom-recipes/costing",
   History: "/bom-recipes/history",
 };
