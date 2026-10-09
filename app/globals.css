@@ -2365,6 +2365,40 @@ td:last-child { width: 70px; text-align: center; }
   height: 120px;
 }
 
+.bom-product-card .bom-product-photo,
+.bom-recipe-card .bom-product-photo,
+.bom-directory-table .bom-product-photo,
+.bom-latest-recipes .bom-product-photo,
+.bom-approval-queue .bom-product-photo {
+  object-fit: cover;
+  object-position: center;
+}
+
+.bom-product-card .bom-product-photo,
+.bom-recipe-card .bom-product-photo {
+  border: 0;
+  background: #eef4f9;
+}
+
+.bom-directory-table .bom-product-photo {
+  border: 0;
+  background: #edf3f8;
+  box-shadow: inset 0 0 0 1px #d8e3ee;
+}
+
+.bom-directory-table tbody tr {
+  vertical-align: middle;
+}
+
+.bom-directory-table td {
+  padding-block: 6px;
+}
+
+.bom-recipe-card {
+  grid-template-rows: 120px auto auto auto;
+  align-content: start;
+}
+
 .bom-latest-recipes > div {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

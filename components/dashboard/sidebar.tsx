@@ -104,10 +104,15 @@ const bomChildPaths: Record<string, string> = {
   Overview: "/bom-recipes",
   BOMs: "/bom-recipes/boms",
   "Versions & Approvals": "/bom-recipes/versions",
+  "BOM Approval": "/bom-recipes/approvals",
   Recipes: "/bom-recipes/recipes",
   "Material & Color Formulas": "/bom-recipes/material-ratios",
+  "Additive Formula": "/bom-recipes/additive-formula",
+  "Color Formula": "/bom-recipes/color-formula",
   "Packaging & By-products": "/bom-recipes/packaging",
+  "By-product configuration": "/bom-recipes/by-products",
   "Scrap & Costing": "/bom-recipes/wastage",
+  "BOM cost calculation": "/bom-recipes/costing",
   History: "/bom-recipes/history",
 };
 
@@ -130,11 +135,7 @@ const bomModuleChildPaths: Record<string, string> = {
 
 function isBomChildActive(label: string, pathname: string) {
   if (label === "BOMs") return pathname.startsWith("/bom-recipes/boms");
-  if (label === "Versions & Approvals") return pathname === "/bom-recipes/versions" || pathname === "/bom-recipes/approvals";
   if (label === "Recipes") return pathname.startsWith("/bom-recipes/recipes");
-  if (label === "Material & Color Formulas") return ["/bom-recipes/material-ratios", "/bom-recipes/additive-formula", "/bom-recipes/color-formula"].includes(pathname);
-  if (label === "Packaging & By-products") return pathname === "/bom-recipes/packaging" || pathname === "/bom-recipes/by-products";
-  if (label === "Scrap & Costing") return pathname === "/bom-recipes/wastage" || pathname === "/bom-recipes/costing";
   return pathname === bomChildPaths[label];
 }
 
