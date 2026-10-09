@@ -136,6 +136,8 @@ const bomModuleChildPaths: Record<string, string> = {
 const procurementChildPaths: Record<string, string> = {
   Overview: "/procurement",
   Suppliers: "/procurement/suppliers",
+  "Supplier Evaluation": "/procurement/suppliers/SUP-001/evaluation",
+  "Supplier Documents": "/procurement/supplier-documents",
   Requisitions: "/procurement/requisitions",
   "RFQ & Quotations": "/procurement/rfqs",
   Approvals: "/procurement/approvals",
@@ -147,7 +149,9 @@ const procurementChildPaths: Record<string, string> = {
 
 function isProcurementChildActive(label: string, pathname: string) {
   if (label === "Overview") return pathname === "/procurement";
-  if (label === "Suppliers") return pathname.startsWith("/procurement/suppliers") || pathname === "/procurement/supplier-documents";
+  if (label === "Suppliers") return pathname.startsWith("/procurement/suppliers") && !pathname.endsWith("/evaluation");
+  if (label === "Supplier Evaluation") return pathname.startsWith("/procurement/suppliers/") && pathname.endsWith("/evaluation");
+  if (label === "Supplier Documents") return pathname === "/procurement/supplier-documents";
   if (label === "Requisitions") return pathname.startsWith("/procurement/requisitions");
   if (label === "RFQ & Quotations") return pathname.startsWith("/procurement/rfqs") || pathname.startsWith("/procurement/quotations");
   if (label === "Purchase Orders") return pathname.startsWith("/procurement/purchase-orders");
