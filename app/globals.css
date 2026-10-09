@@ -1741,6 +1741,899 @@ td:last-child { width: 70px; text-align: center; }
   }
 }
 
+/* BOM & Recipe Management */
+.bom-recipe-main {
+  min-height: calc(100vh - 66px);
+  padding-bottom: 70px;
+}
+
+.bom-heading-row {
+  min-height: 100px;
+}
+
+.bom-summary-grid {
+  margin-top: 0;
+}
+
+.bom-summary-grid .company-summary-card {
+  height: 108px;
+}
+
+.bom-summary-grid .company-summary-value span {
+  white-space: nowrap;
+}
+
+.bom-panel {
+  padding: 16px 18px;
+}
+
+.bom-panel > h2 {
+  margin: 0 0 13px;
+}
+
+.bom-product-photo,
+.bom-material-photo {
+  display: block;
+  object-fit: contain;
+  background: #f0f4f8;
+}
+
+.bom-dashboard-grid,
+.bom-split-grid,
+.bom-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.bom-cost-trend,
+.bom-approval-snapshot {
+  min-height: 282px;
+}
+
+.bom-cost-trend .bom-bar-chart {
+  height: 190px;
+  margin-top: 9px;
+}
+
+.bom-snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.bom-snapshot-grid article,
+.bom-guardrails article,
+.bom-disposition-rules article,
+.bom-comparison article {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  padding: 15px;
+  border: 1px solid #d3e1ef;
+  border-radius: 8px;
+}
+
+.bom-snapshot-grid strong,
+.bom-guardrails strong,
+.bom-disposition-rules strong,
+.bom-comparison strong {
+  color: #123b72;
+  font-size: 12px;
+}
+
+.bom-snapshot-grid small,
+.bom-guardrails small,
+.bom-disposition-rules small,
+.bom-comparison small {
+  color: #8098bb;
+  font-size: 8.5px;
+}
+
+.bom-snapshot-grid b,
+.bom-guardrails b,
+.bom-disposition-rules b,
+.bom-comparison b {
+  color: #0674e8;
+  font-size: 18px;
+}
+
+.bom-workflow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.bom-workflow span {
+  display: grid;
+  min-height: 34px;
+  place-items: center;
+  border-radius: 6px;
+  color: #06976f;
+  background: #e1f6ef;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.bom-workflow span:last-child {
+  color: #0875e5;
+  background: #e5f1fd;
+}
+
+.bom-workflow i {
+  color: #7391b9;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.bom-high-volume,
+.bom-latest-recipes,
+.bom-component-breakdown,
+.bom-workflow-panel,
+.bom-ratio-control,
+.bom-activity-panel,
+.bom-variance-actions,
+.bom-cost-revision {
+  margin-top: 12px;
+}
+
+.bom-product-card-grid,
+.bom-recipe-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 13px;
+}
+
+.bom-product-card,
+.bom-recipe-card {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid #d5e2ef;
+  border-radius: 9px;
+  color: #0a376e;
+  text-decoration: none;
+  background: #fff;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.bom-product-card:hover,
+.bom-recipe-card:hover {
+  border-color: #9cc9f6;
+  box-shadow: 0 8px 18px rgb(12 93 173 / 10%);
+  transform: translateY(-1px);
+}
+
+.bom-product-card .bom-product-photo,
+.bom-recipe-card .bom-product-photo {
+  width: 100%;
+  height: 118px;
+  border: 1px solid #d8e3ee;
+  border-radius: 8px;
+}
+
+.bom-product-card strong,
+.bom-recipe-card strong {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bom-product-card small,
+.bom-recipe-card small,
+.bom-latest-recipes small,
+.bom-product-identity small,
+.bom-product-hero small,
+.bom-material-identity small,
+.bom-compact-list small {
+  color: #7892b9;
+  font-size: 8px;
+}
+
+.bom-product-card b,
+.bom-recipe-card b,
+.bom-latest-recipes b {
+  color: #0874e8;
+  font-size: 17px;
+}
+
+.bom-directory {
+  overflow: hidden;
+  margin-top: 12px;
+  padding: 0;
+}
+
+.bom-directory-table {
+  min-width: 940px;
+}
+
+.bom-directory-table th:first-child,
+.bom-directory-table td:first-child { width: 32%; }
+.bom-directory-table th:nth-child(2),
+.bom-directory-table td:nth-child(2) { width: 13%; }
+.bom-directory-table th:nth-child(3),
+.bom-directory-table td:nth-child(3) { width: 13%; }
+.bom-directory-table th:nth-child(4),
+.bom-directory-table td:nth-child(4) { width: 13%; }
+.bom-directory-table th:nth-child(5),
+.bom-directory-table td:nth-child(5) { width: 14%; }
+.bom-directory-table th:nth-child(6),
+.bom-directory-table td:nth-child(6) { width: 12%; }
+.bom-directory-table th:last-child,
+.bom-directory-table td:last-child { width: 40px; }
+
+.bom-product-identity,
+.bom-material-identity,
+.bom-product-hero {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  color: #07366f;
+  text-decoration: none;
+}
+
+.bom-product-identity .bom-product-photo,
+.bom-material-identity .bom-material-photo {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  border: 1px solid #d8e2ed;
+  border-radius: 8px;
+}
+
+.bom-product-identity > span,
+.bom-material-identity > span,
+.bom-product-hero > span,
+.bom-compact-list article > span {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.bom-product-identity strong,
+.bom-material-identity strong,
+.bom-product-hero strong,
+.bom-compact-list strong {
+  overflow: hidden;
+  color: #08366d;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bom-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  align-items: start;
+  gap: 12px;
+}
+
+.bom-form-main,
+.bom-form-aside {
+  display: grid;
+  gap: 12px;
+}
+
+.bom-form-card h2,
+.bom-components-panel h2,
+.bom-process-settings h2,
+.bom-selected-product h2,
+.bom-checklist h2,
+.bom-owners h2,
+.bom-routing h2,
+.bom-comparison h2,
+.bom-workflow-panel h2,
+.bom-ratio-control h2,
+.bom-variance-actions h2 {
+  margin: 0 0 12px;
+  color: #082d63;
+  font-size: 15px;
+}
+
+.bom-product-hero {
+  margin-bottom: 13px;
+}
+
+.bom-product-hero .bom-product-photo {
+  width: 78px;
+  height: 78px;
+  flex: 0 0 auto;
+  border-radius: 8px;
+}
+
+.bom-product-hero .company-status {
+  margin-left: auto;
+}
+
+.bom-field-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bom-field-grid label {
+  display: grid;
+  gap: 6px;
+  color: #2c5484;
+  font-size: 8.5px;
+  font-weight: 750;
+}
+
+.bom-field-grid input {
+  width: 100%;
+  height: 36px;
+  min-width: 0;
+  padding: 0 10px;
+  border: 1px solid #cfdeee;
+  border-radius: 6px;
+  color: #26517f;
+  background: #fff;
+  font: inherit;
+  font-weight: 500;
+}
+
+.bom-material-table {
+  overflow: hidden;
+}
+
+.bom-material-head,
+.bom-material-row {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.6fr) 95px 95px 105px 90px;
+  align-items: center;
+  gap: 8px;
+}
+
+.bom-material-head {
+  min-height: 36px;
+  margin-top: 12px;
+  padding: 0 9px;
+  border-radius: 6px;
+  color: #5879a6;
+  background: #edf4fb;
+  font-size: 8.5px;
+  text-transform: uppercase;
+}
+
+.bom-material-row {
+  min-height: 65px;
+  padding: 7px 0;
+  border-bottom: 1px solid #e1e9f2;
+  color: #244f80;
+  font-size: 9px;
+}
+
+.bom-material-row > span,
+.bom-material-row > b {
+  padding: 0 8px;
+}
+
+.bom-material-row > b {
+  color: #053b79;
+  text-align: right;
+}
+
+.bom-material-row input {
+  width: 100%;
+  height: 34px;
+  min-width: 0;
+  padding: 0 9px;
+  border: 1px solid #cedeed;
+  border-radius: 6px;
+  color: #285685;
+  background: #fff;
+  font-size: 9px;
+}
+
+.bom-add-row {
+  padding: 11px 0;
+  border: 0;
+  color: #0875e8;
+  background: transparent;
+  font-size: 9px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.bom-material-table > footer {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 13px;
+  color: #6081ad;
+  background: #f2f8fe;
+  font-size: 8.5px;
+}
+
+.bom-material-table > footer b {
+  color: #0873e5;
+}
+
+.bom-notice {
+  margin-top: 0;
+}
+
+.bom-selected-product .bom-product-photo {
+  width: 100%;
+  height: 200px;
+  border: 1px solid #d7e3ef;
+  border-radius: 8px;
+}
+
+.bom-selected-product > div {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid #d7e3ef;
+  border-radius: 8px;
+  color: #103a70;
+}
+
+.bom-selected-product > div strong { font-size: 12px; }
+.bom-selected-product > div small { color: #8096b7; font-size: 8.5px; }
+.bom-selected-product > div b { color: #0873e7; font-size: 18px; }
+
+.bom-checklist > div,
+.bom-owners > div,
+.bom-routing > span {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 9px;
+  border-bottom: 1px solid #e1e9f1;
+  color: #486b98;
+  font-size: 9px;
+}
+
+.bom-checklist > div svg,
+.bom-owners > div svg,
+.bom-owners > div > span:first-child {
+  color: #00a679;
+}
+
+.bom-checklist > div.is-pending svg { color: #00a679; }
+.bom-owners > div b { margin-left: auto; color: #45669a; }
+.bom-owners .bom-notice { margin-top: 14px; }
+
+.bom-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.bom-info-grid > div {
+  min-height: 61px;
+  padding: 11px;
+  border: 1px solid #d9e5f1;
+  border-radius: 7px;
+  background: #f2f7fd;
+}
+
+.bom-info-grid dt {
+  margin-bottom: 7px;
+  color: #7690b5;
+  font-size: 8px;
+}
+
+.bom-info-grid dd {
+  margin: 0;
+  color: #0d376d;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.bom-component-breakdown {
+  padding-bottom: 16px;
+}
+
+.bom-comparison article,
+.bom-guardrails article,
+.bom-disposition-rules article {
+  margin-bottom: 10px;
+}
+
+.bom-routing span {
+  justify-content: center;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 6px;
+  color: #0871df;
+  background: #e4f1fd;
+  font-weight: 800;
+}
+
+.bom-routing span:first-of-type {
+  color: #069a75;
+  background: #e0f6ef;
+}
+
+.bom-version-timeline,
+.bom-revision-comparison,
+.bom-blend-composition,
+.bom-ingredient-panel,
+.bom-additive-mix,
+.bom-guardrails,
+.bom-color-formula,
+.bom-masterbatch-references,
+.bom-recovery-streams,
+.bom-disposition-rules,
+.bom-cost-composition,
+.bom-output-economics {
+  min-height: 318px;
+}
+
+.bom-version-timeline article {
+  position: relative;
+  display: flex;
+  min-height: 69px;
+  gap: 13px;
+  padding: 10px 0 5px;
+}
+
+.bom-version-timeline article > i {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  margin-top: 2px;
+  border: 2px solid #cce7ff;
+  border-radius: 50%;
+  background: #1594ea;
+}
+
+.bom-version-timeline article > i::after {
+  position: absolute;
+  top: 10px;
+  left: 3px;
+  width: 2px;
+  height: 58px;
+  content: "";
+  background: #d8e9f8;
+}
+
+.bom-version-timeline article:last-child > i::after { display: none; }
+.bom-version-timeline article span { display: grid; gap: 4px; }
+.bom-version-timeline article strong { color: #08366d; font-size: 10px; }
+.bom-version-timeline article small,
+.bom-version-timeline article em { color: #7892b9; font-size: 8px; font-style: normal; }
+
+.bom-revision-comparison .bom-info-grid { margin-top: 13px; }
+.bom-revision-comparison .bom-notice { margin-top: 12px; }
+
+.bom-approval-queue {
+  margin-top: 12px;
+}
+
+.bom-approval-queue > button {
+  display: flex;
+  width: 100%;
+  min-height: 74px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid #d4e1ef;
+  border-radius: 8px;
+  color: inherit;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bom-approval-queue .bom-product-photo {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  border-radius: 7px;
+}
+
+.bom-approval-queue button > span:nth-child(2) {
+  display: grid;
+  flex: 1;
+  gap: 7px;
+}
+
+.bom-approval-queue button > span:last-child {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+}
+
+.bom-approval-queue strong { color: #08376f; font-size: 11px; }
+.bom-approval-queue small { color: #7892b9; font-size: 8px; }
+
+.bom-workflow.is-wide {
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+}
+
+.bom-recipe-card-grid {
+  margin-top: 0;
+}
+
+.bom-recipe-card .bom-product-photo {
+  height: 120px;
+}
+
+.bom-latest-recipes > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.bom-latest-recipes > div > a {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding-right: 12px;
+  border-right: 1px solid #e2eaf2;
+  color: #0a386f;
+  text-decoration: none;
+}
+
+.bom-latest-recipes .bom-product-photo {
+  width: 50px;
+  height: 50px;
+  flex: 0 0 auto;
+  border-radius: 7px;
+}
+
+.bom-latest-recipes span { display: grid; min-width: 0; flex: 1; gap: 4px; }
+.bom-latest-recipes strong { overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.bom-latest-recipes b { font-size: 10px; white-space: nowrap; }
+
+.bom-process-settings {
+  margin-bottom: 0;
+}
+
+.bom-composition-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.bom-donut {
+  flex: 0 0 154px;
+  background: conic-gradient(#258de5 0 94%, #20bda2 94% 98%, #7854e7 98% 100%);
+}
+
+.bom-composition-body > div:last-child { flex: 1; }
+.bom-composition-body p,
+.bom-cost-composition p {
+  display: flex;
+  min-height: 35px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  border-bottom: 1px solid #e3eaf2;
+  color: #6280aa;
+  font-size: 9px;
+}
+
+.bom-composition-body p b,
+.bom-cost-composition p b { color: #07376e; }
+
+.bom-compact-list article {
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #e1e9f2;
+}
+
+.bom-compact-list article > .bom-material-photo,
+.bom-compact-list article > img {
+  width: 47px;
+  height: 47px;
+  flex: 0 0 auto;
+  border: 1px solid #d8e2ec;
+  border-radius: 7px;
+  object-fit: contain;
+}
+
+.bom-compact-list article > span { flex: 1; }
+.bom-compact-list article > b { color: #0872e6; font-size: 10px; white-space: nowrap; }
+.bom-ingredient-panel .bom-notice,
+.bom-guardrails .bom-notice,
+.bom-disposition-rules .bom-notice { margin-top: 12px; }
+
+.bom-ratio-control .bom-info-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.bom-ratio-control .bom-info-grid > div {
+  min-height: 100px;
+  padding: 16px;
+  background: #fff;
+}
+
+.bom-ratio-control .bom-info-grid dd { color: #0873e7; font-size: 17px; }
+
+.bom-additive-mix .bom-compact-list { margin-top: 8px; }
+
+.bom-color-swatch {
+  height: 58px;
+  margin: 10px 0;
+  border-radius: 7px;
+  background: #1178d3;
+}
+
+.bom-color-formula .bom-info-grid,
+.bom-masterbatch-references .bom-info-grid {
+  margin-top: 10px;
+}
+
+.bom-masterbatch-references .bom-info-grid > div { background: #f2f7fd; }
+
+.bom-pack-preview .bom-product-photo { height: 200px; }
+
+.bom-recovery-streams .bom-compact-list { margin-top: 8px; }
+
+.bom-activity-panel > article {
+  display: flex;
+  min-height: 62px;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid #e2e9f1;
+}
+
+.bom-activity-panel > article > i {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+  margin-top: 2px;
+  border: 3px solid #d7edff;
+  border-radius: 50%;
+  background: #168fe5;
+}
+
+.bom-activity-panel > article > span { display: grid; flex: 1; gap: 5px; }
+.bom-activity-panel strong { color: #08366d; font-size: 10px; }
+.bom-activity-panel small,
+.bom-activity-panel time { color: #7892b7; font-size: 8px; }
+
+.bom-process-standards > div {
+  display: grid;
+  grid-template-columns: 115px minmax(100px, 1fr) 42px;
+  align-items: center;
+  gap: 12px;
+  min-height: 34px;
+  color: #5475a3;
+  font-size: 9px;
+}
+
+.bom-process-standards > div > i {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #edf2f7;
+}
+
+.bom-process-standards > div > i b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #248fe9, #25c0a6);
+}
+
+.bom-process-standards > div strong { color: #08366d; text-align: right; }
+
+.bom-variance-actions .bom-info-grid > div { min-height: 100px; background: #fff; }
+.bom-variance-actions .bom-info-grid dd { color: #0873e7; font-size: 17px; }
+
+.bom-cost-bar {
+  display: grid;
+  height: 13px;
+  overflow: hidden;
+  grid-template-columns: 58fr 15fr 25fr 2fr;
+  margin: 14px 0 10px;
+  border-radius: 20px;
+}
+
+.bom-cost-bar i:nth-child(1) { background: #258de5; }
+.bom-cost-bar i:nth-child(2) { background: #25bfa6; }
+.bom-cost-bar i:nth-child(3) { background: #f7a454; }
+.bom-cost-bar i:nth-child(4) { background: #7c59e7; }
+
+.bom-cost-revision .bom-bar-chart {
+  height: 185px;
+}
+
+.bom-history-panel {
+  min-height: 485px;
+}
+
+.bom-history-panel > article {
+  min-height: 61px;
+}
+
+@media (max-width: 1180px) {
+  .bom-form-layout { grid-template-columns: minmax(0, 1fr) 250px; }
+  .bom-material-head,
+  .bom-material-row { grid-template-columns: minmax(220px, 1.5fr) 82px 72px 88px 82px; }
+  .bom-product-card-grid,
+  .bom-recipe-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 980px) {
+  .bom-form-layout,
+  .bom-dashboard-grid,
+  .bom-split-grid,
+  .bom-detail-grid { grid-template-columns: 1fr; }
+  .bom-form-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bom-selected-product .bom-product-photo,
+  .bom-pack-preview .bom-product-photo { height: 170px; }
+  .bom-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .bom-heading-row { min-height: 0; }
+  .bom-heading-row .company-heading-actions,
+  .bom-heading-row .product-heading-button { width: 100%; }
+  .bom-heading-row .page-filters { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bom-heading-row .page-filters .menu-anchor,
+  .bom-heading-row .filter-button { width: 100%; min-width: 0; }
+  .bom-panel { padding: 14px; }
+  .bom-summary-grid { grid-template-columns: 1fr; }
+  .bom-summary-grid .company-summary-card { height: 94px; }
+  .bom-product-card-grid,
+  .bom-recipe-card-grid,
+  .bom-latest-recipes > div,
+  .bom-form-aside { grid-template-columns: 1fr; }
+  .bom-field-grid,
+  .bom-info-grid,
+  .bom-ratio-control .bom-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bom-material-table { overflow-x: auto; }
+  .bom-material-head,
+  .bom-material-row { min-width: 720px; }
+  .bom-directory-table { min-width: 0; }
+  .bom-directory-table td,
+  .bom-directory-table td:first-child,
+  .bom-directory-table td:last-child { width: auto; }
+  .bom-directory-table td:first-child { display: flex; }
+  .bom-directory-table td:first-child::before { display: none; }
+  .bom-workflow.is-wide { grid-template-columns: 1fr; }
+  .bom-workflow.is-wide i { display: none; }
+  .bom-approval-queue > button { align-items: flex-start; flex-wrap: wrap; }
+  .bom-approval-queue button > span:last-child { width: 100%; align-items: center; justify-content: space-between; grid-template-columns: auto auto; }
+  .bom-composition-body { align-items: stretch; flex-direction: column; }
+  .bom-donut { width: 150px; flex-basis: 150px; align-self: center; }
+}
+
+@media (max-width: 520px) {
+  .bom-field-grid,
+  .bom-info-grid,
+  .bom-ratio-control .bom-info-grid,
+  .bom-snapshot-grid { grid-template-columns: 1fr; }
+  .bom-workflow { grid-template-columns: 1fr; }
+  .bom-workflow i { display: none; }
+  .bom-product-card-grid,
+  .bom-recipe-card-grid { grid-template-columns: 1fr; }
+  .bom-product-card .bom-product-photo,
+  .bom-recipe-card .bom-product-photo { height: 155px; }
+  .bom-product-hero { align-items: flex-start; flex-wrap: wrap; }
+  .bom-product-hero .company-status { margin-left: 88px; }
+  .bom-material-table > footer { align-items: flex-start; flex-direction: column; }
+  .bom-activity-panel > article { align-items: flex-start; flex-wrap: wrap; }
+  .bom-activity-panel time { width: 100%; margin-left: 21px; }
+  .bom-process-standards > div { grid-template-columns: 100px minmax(80px, 1fr) 40px; }
+}
+
 /* Raw Material Management */
 .raw-material-main {
   padding-bottom: 72px;

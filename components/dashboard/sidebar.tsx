@@ -7,7 +7,7 @@ import { Icon } from "@/components/icons";
 import { navigationGroups } from "./dashboard-data";
 
 interface SidebarProps {
-  section?: "products" | "materials";
+  section?: "products" | "materials" | "bom";
   mobileOpen: boolean;
   onClose: () => void;
   onAction: (message: string) => void;
@@ -100,6 +100,44 @@ const rawMaterialChildPaths: Record<string, string> = {
   "Raw material consumption analysis": "/raw-materials/consumption-analysis",
 };
 
+const bomChildPaths: Record<string, string> = {
+  Overview: "/bom-recipes",
+  BOMs: "/bom-recipes/boms",
+  "Versions & Approvals": "/bom-recipes/versions",
+  Recipes: "/bom-recipes/recipes",
+  "Material & Color Formulas": "/bom-recipes/material-ratios",
+  "Packaging & By-products": "/bom-recipes/packaging",
+  "Scrap & Costing": "/bom-recipes/wastage",
+  History: "/bom-recipes/history",
+};
+
+const bomModuleChildPaths: Record<string, string> = {
+  "BOM Dashboard": "/bom-recipes",
+  "BOM List": "/bom-recipes/boms",
+  "Create BOM": "/bom-recipes/boms/new",
+  "BOM Versions": "/bom-recipes/versions",
+  "BOM Approval": "/bom-recipes/approvals",
+  "Production Recipes": "/bom-recipes/recipes",
+  "Material Ratios": "/bom-recipes/material-ratios",
+  "Additive Formula": "/bom-recipes/additive-formula",
+  "Color Formula": "/bom-recipes/color-formula",
+  "Packaging BOM": "/bom-recipes/packaging",
+  "By-products": "/bom-recipes/by-products",
+  "Wastage Standards": "/bom-recipes/wastage",
+  "Cost Calculation": "/bom-recipes/costing",
+  "BOM History": "/bom-recipes/history",
+};
+
+function isBomChildActive(label: string, pathname: string) {
+  if (label === "BOMs") return pathname.startsWith("/bom-recipes/boms");
+  if (label === "Versions & Approvals") return pathname === "/bom-recipes/versions" || pathname === "/bom-recipes/approvals";
+  if (label === "Recipes") return pathname.startsWith("/bom-recipes/recipes");
+  if (label === "Material & Color Formulas") return ["/bom-recipes/material-ratios", "/bom-recipes/additive-formula", "/bom-recipes/color-formula"].includes(pathname);
+  if (label === "Packaging & By-products") return pathname === "/bom-recipes/packaging" || pathname === "/bom-recipes/by-products";
+  if (label === "Scrap & Costing") return pathname === "/bom-recipes/wastage" || pathname === "/bom-recipes/costing";
+  return pathname === bomChildPaths[label];
+}
+
 function isRawMaterialChildActive(label: string, pathname: string) {
   if (label === "Raw materials") {
     return pathname === "/raw-materials/materials" || pathname.startsWith("/raw-materials/materials/");
@@ -141,8 +179,9 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
   const isUserAccessPage = pathname.startsWith("/user-access");
   const isProductMasterPage = section === "products" || productRoutePrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
   const isRawMaterialPage = section === "materials" || pathname === "/raw-materials" || pathname.startsWith("/raw-materials/");
+  const isBomPage = section === "bom" || pathname === "/bom-recipes" || pathname.startsWith("/bom-recipes/");
   const isOrganizationReferencePage = isCompaniesPage || isBranchesPage || isFactoriesPage || isDepartmentsPage || isDesignationsPage || isFiscalYearsPage || isFinancialPeriodsPage || isSystemSettingsPage || isAuditLogPage;
-  const [expandedGroup, setExpandedGroup] = useState<string | null>(isRawMaterialPage ? "Raw Materials" : isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(isBomPage ? "BOM & Recipes" : isRawMaterialPage ? "Raw Materials" : isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
   const referenceGroups = [
     "Organization",
@@ -156,7 +195,13 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
   const userAccessGroups = ["Users & Access", "Organization", "Products & Master Data", "Production", "Warehouse & Inventory", "Accounting & Finance", "Reports & MIS"];
   const productMasterGroups = ["Products & Master Data", "Organization", "Users & Access", "Raw Materials", "BOM & Recipes", "Production", "Warehouse & Inventory"];
   const rawMaterialGroups = ["Raw Materials", "Organization", "Users & Access", "Products & Master Data", "BOM & Recipes", "Procurement", "Warehouse & Inventory"];
-  const visibleGroups = isRawMaterialPage
+  const bomGroups = ["BOM & Recipes", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "Production", "Warehouse & Inventory"];
+  const visibleGroups = isBomPage
+    ? bomGroups.flatMap((label) => {
+        const group = navigationGroups.find((item) => item.label === label);
+        return group ? [group] : [];
+      })
+    : isRawMaterialPage
     ? rawMaterialGroups.flatMap((label) => {
         const group = navigationGroups.find((item) => item.label === label);
         return group ? [group] : [];
@@ -222,15 +267,17 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
 
           {visibleGroups.map((group, index) => {
             const isExpanded = expandedGroup === group.label;
-            const isCurrentGroup = isRawMaterialPage ? group.label === "Raw Materials" : isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
+            const isCurrentGroup = isBomPage ? group.label === "BOM & Recipes" : isRawMaterialPage ? group.label === "Raw Materials" : isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
             const submenuId = `nav-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage || isRawMaterialPage;
+            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage || isRawMaterialPage || isBomPage;
             const groupLabel = isRawMaterialPage && group.label === "Procurement"
               ? "Purchase Management"
               : usesReferenceLabels
                 ? (referenceLabels[group.label] ?? group.label)
                 : group.label;
-            const children = group.label === "Raw Materials"
+            const children = group.label === "BOM & Recipes" && isBomPage
+              ? Object.keys(bomChildPaths)
+              : group.label === "Raw Materials"
               ? Object.keys(rawMaterialChildPaths)
               : isProductMasterPage && group.label === "Products & Master Data"
               ? Object.keys(productChildPaths)
@@ -272,6 +319,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                         || (isUserAccessPage && group.label === "Users & Access" && label === "Overview" && pathname === "/user-access")
                         || (isUserAccessPage && group.label === "Users & Access" && label !== "Overview" && pathname.startsWith(userAccessChildPaths[label] ?? "__none__"))
                         || (isRawMaterialPage && group.label === "Raw Materials" && isRawMaterialChildActive(label, pathname))
+                        || (isBomPage && group.label === "BOM & Recipes" && isBomChildActive(label, pathname))
                         || (isProductMasterPage && group.label === "Products & Master Data" && isProductChildActive(label, pathname));
                       const href = group.label === "Users & Access" && label === "Overview"
                         ? "/user-access"
@@ -301,6 +349,8 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                                   ? productChildPaths[label]
                                 : group.label === "Raw Materials" && rawMaterialChildPaths[label]
                                   ? rawMaterialChildPaths[label]
+                                : group.label === "BOM & Recipes" && (bomChildPaths[label] || bomModuleChildPaths[label])
+                                  ? (bomChildPaths[label] || bomModuleChildPaths[label])
                             : null;
 
                       if (href) {

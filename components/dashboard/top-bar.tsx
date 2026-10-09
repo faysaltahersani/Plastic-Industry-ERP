@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Icon } from "@/components/icons";
 
 interface TopBarProps {
-  section?: "products" | "materials";
+  section?: "products" | "materials" | "bom";
   onOpenMenu: () => void;
   onAction: (message: string) => void;
 }
@@ -16,6 +16,7 @@ export function TopBar({ section, onOpenMenu, onAction }: TopBarProps) {
   const productPrefixes = ["/product-master", "/products", "/product-categories", "/sub-categories", "/brands", "/product-variants", "/skus", "/units", "/product-attributes", "/product-grades", "/product-colors", "/product-sizes", "/product-specification", "/packaging", "/barcodes", "/qr-codes", "/price-lists", "/customer-pricing", "/product-supplier-mapping", "/product-cost-history", "/product-batches", "/product-lots", "/product-status", "/product-import", "/product-history"];
   const isProductPage = section === "products" || productPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
   const isRawMaterialPage = section === "materials" || pathname === "/raw-materials" || pathname.startsWith("/raw-materials/");
+  const isBomPage = section === "bom" || pathname === "/bom-recipes" || pathname.startsWith("/bom-recipes/");
   const [openMenu, setOpenMenu] = useState<"company" | "date" | "profile" | "notification" | null>(null);
   const [query, setQuery] = useState("");
 
@@ -41,8 +42,8 @@ export function TopBar({ section, onOpenMenu, onAction }: TopBarProps) {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            aria-label={isUserAccessPage ? "Search users, roles, or permissions" : isRawMaterialPage ? "Search material, batch, or supplier" : isProductPage ? "Search product, SKU, or category" : "Search company, branch, factory, or setting"}
-            placeholder={isUserAccessPage ? "Search users, roles, permissions..." : isRawMaterialPage ? "Search material, batch, supplier..." : isProductPage ? "Search product, SKU, category..." : "Search company, branch, factory, setting..."}
+            aria-label={isUserAccessPage ? "Search users, roles, or permissions" : isBomPage ? "Search BOM, recipe, or product" : isRawMaterialPage ? "Search material, batch, or supplier" : isProductPage ? "Search product, SKU, or category" : "Search company, branch, factory, or setting"}
+            placeholder={isUserAccessPage ? "Search users, roles, permissions..." : isBomPage ? "Search BOM, recipe, product..." : isRawMaterialPage ? "Search material, batch, supplier..." : isProductPage ? "Search product, SKU, category..." : "Search company, branch, factory, setting..."}
           />
           <kbd>Ctrl K</kbd>
         </form>
