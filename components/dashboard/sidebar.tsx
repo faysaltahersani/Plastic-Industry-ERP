@@ -25,30 +25,73 @@ const userAccessChildPaths: Record<string, string> = {
 const productChildPaths: Record<string, string> = {
   Overview: "/product-master",
   Products: "/products",
+  "Add product": "/products/new",
+  "Product details": "/products/PDT-1001",
+  "Edit product": "/products/PDT-1001/edit",
   Categories: "/product-categories",
+  "Add category": "/product-categories/new",
   "Sub-categories": "/sub-categories",
   Brands: "/brands",
-  "Variants & SKUs": "/product-variants",
-  "Attributes & Specs": "/product-attributes",
-  "Packaging & Codes": "/packaging",
-  "Pricing & Costing": "/price-lists",
-  "Batch & Status": "/product-batches",
-  "Import & Activity": "/product-import",
+  "Product variants": "/product-variants",
+  SKUs: "/skus",
+  Units: "/units",
+  "Product attributes": "/product-attributes",
+  "Product grades": "/product-grades",
+  "Product colors": "/product-colors",
+  "Product sizes": "/product-sizes",
+  "Product specification": "/product-specification",
+  Packaging: "/packaging",
+  Barcodes: "/barcodes",
+  "QR codes": "/qr-codes",
+  "Price lists": "/price-lists",
+  "Customer pricing": "/customer-pricing",
+  "Supplier mapping": "/product-supplier-mapping",
+  "Cost history": "/product-cost-history",
+  "Product batches": "/product-batches",
+  "Product lots": "/product-lots",
+  "Product status": "/product-status",
+  "Product import": "/product-import",
+  "Bulk upload": "/product-import/bulk",
+  "Product history": "/product-history",
 };
 
-const productRouteGroups: Record<string, string[]> = {
-  Overview: ["/product-master"],
-  Products: ["/products"],
-  Categories: ["/product-categories"],
-  "Sub-categories": ["/sub-categories"],
-  Brands: ["/brands"],
-  "Variants & SKUs": ["/product-variants", "/skus"],
-  "Attributes & Specs": ["/units", "/product-attributes", "/product-grades", "/product-colors", "/product-sizes", "/product-specification"],
-  "Packaging & Codes": ["/packaging", "/barcodes", "/qr-codes"],
-  "Pricing & Costing": ["/price-lists", "/customer-pricing", "/product-supplier-mapping", "/product-cost-history"],
-  "Batch & Status": ["/product-batches", "/product-lots", "/product-status"],
-  "Import & Activity": ["/product-import", "/product-history"],
-};
+const productRoutePrefixes = [
+  "/product-master",
+  "/products",
+  "/product-categories",
+  "/sub-categories",
+  "/brands",
+  "/product-variants",
+  "/skus",
+  "/units",
+  "/product-attributes",
+  "/product-grades",
+  "/product-colors",
+  "/product-sizes",
+  "/product-specification",
+  "/packaging",
+  "/barcodes",
+  "/qr-codes",
+  "/price-lists",
+  "/customer-pricing",
+  "/product-supplier-mapping",
+  "/product-cost-history",
+  "/product-batches",
+  "/product-lots",
+  "/product-status",
+  "/product-import",
+  "/product-history",
+];
+
+function isProductChildActive(label: string, pathname: string) {
+  if (label === "Product details") {
+    return /^\/products\/[^/]+$/.test(pathname) && pathname !== "/products/new";
+  }
+  if (label === "Edit product") {
+    return /^\/products\/[^/]+\/edit$/.test(pathname);
+  }
+  return pathname === productChildPaths[label];
+}
 
 function Brand() {
   return (
@@ -72,7 +115,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
   const isSystemSettingsPage = pathname.startsWith("/system-settings");
   const isAuditLogPage = pathname.startsWith("/audit-log");
   const isUserAccessPage = pathname.startsWith("/user-access");
-  const isProductMasterPage = section === "products" || Object.values(productRouteGroups).flat().some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+  const isProductMasterPage = section === "products" || productRoutePrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
   const isOrganizationReferencePage = isCompaniesPage || isBranchesPage || isFactoriesPage || isDepartmentsPage || isDesignationsPage || isFiscalYearsPage || isFinancialPeriodsPage || isSystemSettingsPage || isAuditLogPage;
   const [expandedGroup, setExpandedGroup] = useState<string | null>(isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
@@ -191,7 +234,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                         || (isAuditLogPage && label === "Audit Logs")
                         || (isUserAccessPage && group.label === "Users & Access" && label === "Overview" && pathname === "/user-access")
                         || (isUserAccessPage && group.label === "Users & Access" && label !== "Overview" && pathname.startsWith(userAccessChildPaths[label] ?? "__none__"))
-                        || (isProductMasterPage && group.label === "Products & Master Data" && (productRouteGroups[label] ?? []).some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)));
+                        || (isProductMasterPage && group.label === "Products & Master Data" && isProductChildActive(label, pathname));
                       const href = group.label === "Users & Access" && label === "Overview"
                         ? "/user-access"
                         : group.label === "Users & Access" && userAccessChildPaths[label]
