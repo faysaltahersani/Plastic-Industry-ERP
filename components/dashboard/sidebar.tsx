@@ -144,7 +144,8 @@ const procurementChildPaths: Record<string, string> = {
   "Goods Receive": "/procurement/goods-receipts/new",
   "GRN Details": "/procurement/goods-receipts/GRN-2026-0184",
   "Purchase Returns": "/procurement/returns",
-  "Bills & Payments": "/procurement/bills",
+  "Supplier Bill": "/procurement/bills",
+  "Supplier Payment": "/procurement/payments",
   Analytics: "/procurement/analytics",
 };
 
@@ -158,7 +159,8 @@ function isProcurementChildActive(label: string, pathname: string) {
   if (label === "Goods Receive") return pathname === "/procurement/goods-receipts/new";
   if (label === "GRN Details") return pathname.startsWith("/procurement/goods-receipts/") && pathname !== "/procurement/goods-receipts/new";
   if (label === "Purchase Returns") return pathname.startsWith("/procurement/returns");
-  if (label === "Bills & Payments") return pathname.startsWith("/procurement/bills") || pathname.startsWith("/procurement/payments");
+  if (label === "Supplier Bill") return pathname.startsWith("/procurement/bills");
+  if (label === "Supplier Payment") return pathname.startsWith("/procurement/payments");
   return pathname === procurementChildPaths[label];
 }
 
