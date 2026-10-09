@@ -2392,6 +2392,20 @@ td:last-child { width: 70px; text-align: center; }
   vertical-align: middle;
 }
 
+.bom-directory-table tbody tr.is-clickable {
+  cursor: pointer;
+}
+
+.bom-directory-table tbody tr.is-clickable:hover td,
+.bom-directory-table tbody tr.is-clickable:focus-visible td {
+  background: #eef7ff;
+}
+
+.bom-directory-table tbody tr.is-clickable:focus-visible {
+  outline: 2px solid #1685f8;
+  outline-offset: -2px;
+}
+
 .bom-directory-table td {
   height: 54px;
   padding-block: 4px;

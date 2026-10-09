@@ -7,11 +7,12 @@ import { PageFilters } from "@/components/dashboard/top-bar";
 import type { Notify } from "@/components/layout/app-shell";
 import { headers, type BomMaterial, type BomMetric, type BomProduct, type BomScreen } from "./bom-recipe-data";
 
-export function BomHeader({ screen, notify }: { screen: BomScreen; notify: Notify }) {
+export function BomHeader({ screen, notify, bomCode }: { screen: BomScreen; notify: Notify; bomCode?: string }) {
   const config = headers[screen];
   const className = config.secondary ? "secondary-button product-heading-button" : "primary-button product-heading-button";
-  const action = config.action && (config.href ? (
-    <Link href={config.href} className={className}><Icon name={config.icon ?? "plus"} size={16} />{config.action}</Link>
+  const actionHref = screen === 4 && bomCode ? `/bom-recipes/boms/${bomCode}/edit` : config.href;
+  const action = config.action && (actionHref ? (
+    <Link href={actionHref} className={className}><Icon name={config.icon ?? "plus"} size={16} />{config.action}</Link>
   ) : (
     <button type="button" className={className} onClick={() => notify(`${config.action} selected`)}><Icon name={config.icon ?? "plus"} size={16} />{config.action}</button>
   ));
