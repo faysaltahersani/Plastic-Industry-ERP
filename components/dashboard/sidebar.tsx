@@ -51,12 +51,6 @@ const productChildPaths: Record<string, string> = {
   "Product history": "/product-history",
 };
 
-const productNestedChildPaths: Record<string, string> = {
-  "Add product": "/products/new",
-  "Product details": "/products/PDT-1001",
-  "Edit product": "/products/PDT-1001/edit",
-};
-
 const productRoutePrefixes = [
   "/product-master",
   "/products",
@@ -95,16 +89,6 @@ function isProductChildActive(label: string, pathname: string) {
   return pathname === productChildPaths[label];
 }
 
-function isProductNestedChildActive(label: string, pathname: string) {
-  if (label === "Product details") {
-    return /^\/products\/[^/]+$/.test(pathname) && pathname !== "/products/new";
-  }
-  if (label === "Edit product") {
-    return /^\/products\/[^/]+\/edit$/.test(pathname);
-  }
-  return pathname === productNestedChildPaths[label];
-}
-
 function Brand() {
   return (
     <div className="brand" aria-label="PlasticPro home">
@@ -130,7 +114,6 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
   const isProductMasterPage = section === "products" || productRoutePrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
   const isOrganizationReferencePage = isCompaniesPage || isBranchesPage || isFactoriesPage || isDepartmentsPage || isDesignationsPage || isFiscalYearsPage || isFinancialPeriodsPage || isSystemSettingsPage || isAuditLogPage;
   const [expandedGroup, setExpandedGroup] = useState<string | null>(isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
-  const [productsExpanded, setProductsExpanded] = useState(pathname.startsWith("/products"));
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
   const referenceGroups = [
     "Organization",
@@ -275,55 +258,6 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                                 : group.label === "Products & Master Data" && productChildPaths[label]
                                   ? productChildPaths[label]
                             : null;
-
-                      if (group.label === "Products & Master Data" && label === "Products" && href) {
-                        return (
-                          <div className="nav-nested-group" key={label}>
-                            <div className="nav-parent-row">
-                              <Link
-                                href={href}
-                                className={`nav-subitem ${isSelected ? "is-active" : ""}`}
-                                aria-current={pathname === href ? "page" : undefined}
-                                onClick={() => {
-                                  setProductsExpanded(true);
-                                  onClose();
-                                }}
-                              >
-                                <span className="nav-dot" aria-hidden="true" />
-                                <span>{childLabel}</span>
-                              </Link>
-                              <button
-                                type="button"
-                                className="nav-nested-toggle"
-                                aria-label={`${productsExpanded ? "Collapse" : "Expand"} product pages`}
-                                aria-expanded={productsExpanded}
-                                onClick={() => setProductsExpanded((current) => !current)}
-                              >
-                                <Icon name={productsExpanded ? "chevron-down" : "chevron-right"} size={13} />
-                              </button>
-                            </div>
-                            {productsExpanded && (
-                              <div className="nav-nested-submenu">
-                                {Object.entries(productNestedChildPaths).map(([nestedLabel, nestedHref]) => {
-                                  const nestedSelected = isProductNestedChildActive(nestedLabel, pathname);
-                                  return (
-                                    <Link
-                                      href={nestedHref}
-                                      key={nestedLabel}
-                                      className={`nav-subitem nav-nested-subitem ${nestedSelected ? "is-active" : ""}`}
-                                      aria-current={nestedSelected ? "page" : undefined}
-                                      onClick={onClose}
-                                    >
-                                      <span className="nav-dot" aria-hidden="true" />
-                                      <span>{nestedLabel}</span>
-                                    </Link>
-                                  );
-                                })}
-                              </div>
-                            )}
-                          </div>
-                        );
-                      }
 
                       if (href) {
                         return (

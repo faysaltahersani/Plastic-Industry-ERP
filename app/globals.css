@@ -292,52 +292,6 @@ input:focus-visible {
   background: #087cf4;
 }
 
-.nav-parent-row {
-  display: flex;
-  align-items: center;
-}
-
-.nav-parent-row .nav-subitem {
-  min-width: 0;
-  flex: 1;
-}
-
-.nav-nested-toggle {
-  display: grid;
-  width: 28px;
-  height: 28px;
-  flex: 0 0 28px;
-  place-items: center;
-  border: 0;
-  border-radius: 5px;
-  color: #3970ad;
-  background: transparent;
-  cursor: pointer;
-}
-
-.nav-nested-toggle:hover {
-  color: #0775ed;
-  background: #f1f7ff;
-}
-
-.nav-nested-submenu {
-  margin: 1px 0 4px 15px;
-  padding-left: 10px;
-  border-left: 1px solid #d7e6f7;
-}
-
-.nav-nested-subitem {
-  min-height: 28px;
-  padding-block: 5px;
-  font-size: 11.5px;
-}
-
-.nav-nested-subitem .nav-dot {
-  width: 4px;
-  height: 4px;
-  background: #76a0cd;
-}
-
 .nav-item-module {
   min-height: 36px;
   font-size: 12.5px;
