@@ -7,7 +7,7 @@ import { Icon } from "@/components/icons";
 import { navigationGroups } from "./dashboard-data";
 
 interface SidebarProps {
-  section?: "products" | "materials" | "bom";
+  section?: "products" | "materials" | "bom" | "procurement";
   mobileOpen: boolean;
   onClose: () => void;
   onAction: (message: string) => void;
@@ -133,6 +133,29 @@ const bomModuleChildPaths: Record<string, string> = {
   "BOM History": "/bom-recipes/history",
 };
 
+const procurementChildPaths: Record<string, string> = {
+  Overview: "/procurement",
+  Suppliers: "/procurement/suppliers",
+  Requisitions: "/procurement/requisitions",
+  "RFQ & Quotations": "/procurement/rfqs",
+  Approvals: "/procurement/approvals",
+  "Purchase Orders": "/procurement/purchase-orders",
+  "Receiving & Returns": "/procurement/goods-receipts/new",
+  "Bills & Payments": "/procurement/bills",
+  Analytics: "/procurement/analytics",
+};
+
+function isProcurementChildActive(label: string, pathname: string) {
+  if (label === "Overview") return pathname === "/procurement";
+  if (label === "Suppliers") return pathname.startsWith("/procurement/suppliers") || pathname === "/procurement/supplier-documents";
+  if (label === "Requisitions") return pathname.startsWith("/procurement/requisitions");
+  if (label === "RFQ & Quotations") return pathname.startsWith("/procurement/rfqs") || pathname.startsWith("/procurement/quotations");
+  if (label === "Purchase Orders") return pathname.startsWith("/procurement/purchase-orders");
+  if (label === "Receiving & Returns") return pathname.startsWith("/procurement/goods-receipts") || pathname.startsWith("/procurement/returns");
+  if (label === "Bills & Payments") return pathname.startsWith("/procurement/bills") || pathname.startsWith("/procurement/payments");
+  return pathname === procurementChildPaths[label];
+}
+
 function isBomChildActive(label: string, pathname: string) {
   if (label === "BOMs") return pathname.startsWith("/bom-recipes/boms");
   if (label === "Recipes") return pathname.startsWith("/bom-recipes/recipes");
@@ -181,8 +204,9 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
   const isProductMasterPage = section === "products" || productRoutePrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
   const isRawMaterialPage = section === "materials" || pathname === "/raw-materials" || pathname.startsWith("/raw-materials/");
   const isBomPage = section === "bom" || pathname === "/bom-recipes" || pathname.startsWith("/bom-recipes/");
+  const isProcurementPage = section === "procurement" || pathname === "/procurement" || pathname.startsWith("/procurement/");
   const isOrganizationReferencePage = isCompaniesPage || isBranchesPage || isFactoriesPage || isDepartmentsPage || isDesignationsPage || isFiscalYearsPage || isFinancialPeriodsPage || isSystemSettingsPage || isAuditLogPage;
-  const [expandedGroup, setExpandedGroup] = useState<string | null>(isBomPage ? "BOM & Recipes" : isRawMaterialPage ? "Raw Materials" : isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(isProcurementPage ? "Procurement" : isBomPage ? "BOM & Recipes" : isRawMaterialPage ? "Raw Materials" : isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
   const referenceGroups = [
     "Organization",
@@ -197,7 +221,13 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
   const productMasterGroups = ["Products & Master Data", "Organization", "Users & Access", "Raw Materials", "BOM & Recipes", "Production", "Warehouse & Inventory"];
   const rawMaterialGroups = ["Raw Materials", "Organization", "Users & Access", "Products & Master Data", "BOM & Recipes", "Procurement", "Warehouse & Inventory"];
   const bomGroups = ["BOM & Recipes", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "Production", "Warehouse & Inventory"];
-  const visibleGroups = isBomPage
+  const procurementGroups = ["Procurement", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Warehouse & Inventory"];
+  const visibleGroups = isProcurementPage
+    ? procurementGroups.flatMap((label) => {
+        const group = navigationGroups.find((item) => item.label === label);
+        return group ? [group] : [];
+      })
+    : isBomPage
     ? bomGroups.flatMap((label) => {
         const group = navigationGroups.find((item) => item.label === label);
         return group ? [group] : [];
@@ -268,15 +298,17 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
 
           {visibleGroups.map((group, index) => {
             const isExpanded = expandedGroup === group.label;
-            const isCurrentGroup = isBomPage ? group.label === "BOM & Recipes" : isRawMaterialPage ? group.label === "Raw Materials" : isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
+            const isCurrentGroup = isProcurementPage ? group.label === "Procurement" : isBomPage ? group.label === "BOM & Recipes" : isRawMaterialPage ? group.label === "Raw Materials" : isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
             const submenuId = `nav-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage || isRawMaterialPage || isBomPage;
+            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage || isRawMaterialPage || isBomPage || isProcurementPage;
             const groupLabel = isRawMaterialPage && group.label === "Procurement"
               ? "Purchase Management"
               : usesReferenceLabels
                 ? (referenceLabels[group.label] ?? group.label)
                 : group.label;
-            const children = group.label === "BOM & Recipes" && isBomPage
+            const children = group.label === "Procurement" && isProcurementPage
+              ? Object.keys(procurementChildPaths)
+              : group.label === "BOM & Recipes" && isBomPage
               ? Object.keys(bomChildPaths)
               : group.label === "Raw Materials"
               ? Object.keys(rawMaterialChildPaths)
@@ -321,6 +353,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                         || (isUserAccessPage && group.label === "Users & Access" && label !== "Overview" && pathname.startsWith(userAccessChildPaths[label] ?? "__none__"))
                         || (isRawMaterialPage && group.label === "Raw Materials" && isRawMaterialChildActive(label, pathname))
                         || (isBomPage && group.label === "BOM & Recipes" && isBomChildActive(label, pathname))
+                        || (isProcurementPage && group.label === "Procurement" && isProcurementChildActive(label, pathname))
                         || (isProductMasterPage && group.label === "Products & Master Data" && isProductChildActive(label, pathname));
                       const href = group.label === "Users & Access" && label === "Overview"
                         ? "/user-access"
@@ -352,6 +385,8 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                                   ? rawMaterialChildPaths[label]
                                 : group.label === "BOM & Recipes" && (bomChildPaths[label] || bomModuleChildPaths[label])
                                   ? (bomChildPaths[label] || bomModuleChildPaths[label])
+                                : group.label === "Procurement" && procurementChildPaths[label]
+                                  ? procurementChildPaths[label]
                             : null;
 
                       if (href) {
