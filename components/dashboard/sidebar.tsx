@@ -81,29 +81,32 @@ const productRoutePrefixes = [
 
 const rawMaterialChildPaths: Record<string, string> = {
   Overview: "/raw-materials",
-  Materials: "/raw-materials/materials",
-  "Polymer Families": "/raw-materials/polymers",
-  "Masterbatch & Additives": "/raw-materials/masterbatch",
-  "Recycled Materials": "/raw-materials/recycled",
-  "Grades & Specs": "/raw-materials/grades",
-  "Batches & Lots": "/raw-materials/batches",
-  "Sourcing & Analytics": "/raw-materials/supplier-mapping",
-};
-
-const rawMaterialRouteGroups: Record<string, string[]> = {
-  Overview: ["/raw-materials"],
-  Materials: ["/raw-materials/materials"],
-  "Polymer Families": ["/raw-materials/polymers"],
-  "Masterbatch & Additives": ["/raw-materials/masterbatch", "/raw-materials/additives"],
-  "Recycled Materials": ["/raw-materials/recycled"],
-  "Grades & Specs": ["/raw-materials/grades", "/raw-materials/specifications"],
-  "Batches & Lots": ["/raw-materials/batches", "/raw-materials/lots"],
-  "Sourcing & Analytics": ["/raw-materials/supplier-mapping", "/raw-materials/price-history", "/raw-materials/consumption-analysis"],
+  "Raw materials": "/raw-materials/materials",
+  "Add raw material": "/raw-materials/materials/new",
+  "Raw material details": "/raw-materials/materials/RM-PP-001",
+  "Polymer management": "/raw-materials/polymers",
+  "PP material": "/raw-materials/polymers/pp",
+  "PE material": "/raw-materials/polymers/pe",
+  "PET material": "/raw-materials/polymers/pet",
+  "PVC material": "/raw-materials/polymers/pvc",
+  "ABS material": "/raw-materials/polymers/abs",
+  Masterbatch: "/raw-materials/masterbatch",
+  Additives: "/raw-materials/additives",
+  "Recycled material": "/raw-materials/recycled",
+  "Material grade": "/raw-materials/grades",
+  "Material specification": "/raw-materials/specifications",
+  "Material batch": "/raw-materials/batches",
+  "Material lot": "/raw-materials/lots",
+  "Material supplier mapping": "/raw-materials/supplier-mapping",
+  "Material price history": "/raw-materials/price-history",
+  "Raw material consumption analysis": "/raw-materials/consumption-analysis",
 };
 
 function isRawMaterialChildActive(label: string, pathname: string) {
-  const routes = rawMaterialRouteGroups[label] ?? [];
-  return routes.some((route) => pathname === route || (route !== "/raw-materials" && pathname.startsWith(`${route}/`)));
+  if (label === "Raw material details") {
+    return pathname.startsWith("/raw-materials/materials/") && pathname !== "/raw-materials/materials/new";
+  }
+  return pathname === rawMaterialChildPaths[label];
 }
 
 function isProductChildActive(label: string, pathname: string) {
