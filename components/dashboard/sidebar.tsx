@@ -7,7 +7,7 @@ import { Icon } from "@/components/icons";
 import { navigationGroups } from "./dashboard-data";
 
 interface SidebarProps {
-  section?: "products";
+  section?: "products" | "materials";
   mobileOpen: boolean;
   onClose: () => void;
   onAction: (message: string) => void;
@@ -79,6 +79,33 @@ const productRoutePrefixes = [
   "/product-history",
 ];
 
+const rawMaterialChildPaths: Record<string, string> = {
+  Overview: "/raw-materials",
+  Materials: "/raw-materials/materials",
+  "Polymer Families": "/raw-materials/polymers",
+  "Masterbatch & Additives": "/raw-materials/masterbatch",
+  "Recycled Materials": "/raw-materials/recycled",
+  "Grades & Specs": "/raw-materials/grades",
+  "Batches & Lots": "/raw-materials/batches",
+  "Sourcing & Analytics": "/raw-materials/supplier-mapping",
+};
+
+const rawMaterialRouteGroups: Record<string, string[]> = {
+  Overview: ["/raw-materials"],
+  Materials: ["/raw-materials/materials"],
+  "Polymer Families": ["/raw-materials/polymers"],
+  "Masterbatch & Additives": ["/raw-materials/masterbatch", "/raw-materials/additives"],
+  "Recycled Materials": ["/raw-materials/recycled"],
+  "Grades & Specs": ["/raw-materials/grades", "/raw-materials/specifications"],
+  "Batches & Lots": ["/raw-materials/batches", "/raw-materials/lots"],
+  "Sourcing & Analytics": ["/raw-materials/supplier-mapping", "/raw-materials/price-history", "/raw-materials/consumption-analysis"],
+};
+
+function isRawMaterialChildActive(label: string, pathname: string) {
+  const routes = rawMaterialRouteGroups[label] ?? [];
+  return routes.some((route) => pathname === route || (route !== "/raw-materials" && pathname.startsWith(`${route}/`)));
+}
+
 function isProductChildActive(label: string, pathname: string) {
   if (label === "Products") {
     return pathname === "/products" || pathname.startsWith("/products/");
@@ -112,8 +139,9 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
   const isAuditLogPage = pathname.startsWith("/audit-log");
   const isUserAccessPage = pathname.startsWith("/user-access");
   const isProductMasterPage = section === "products" || productRoutePrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+  const isRawMaterialPage = section === "materials" || pathname === "/raw-materials" || pathname.startsWith("/raw-materials/");
   const isOrganizationReferencePage = isCompaniesPage || isBranchesPage || isFactoriesPage || isDepartmentsPage || isDesignationsPage || isFiscalYearsPage || isFinancialPeriodsPage || isSystemSettingsPage || isAuditLogPage;
-  const [expandedGroup, setExpandedGroup] = useState<string | null>(isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(isRawMaterialPage ? "Raw Materials" : isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
   const referenceGroups = [
     "Organization",
@@ -126,7 +154,13 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
   ];
   const userAccessGroups = ["Users & Access", "Organization", "Products & Master Data", "Production", "Warehouse & Inventory", "Accounting & Finance", "Reports & MIS"];
   const productMasterGroups = ["Products & Master Data", "Organization", "Users & Access", "Raw Materials", "BOM & Recipes", "Production", "Warehouse & Inventory"];
-  const visibleGroups = isProductMasterPage
+  const rawMaterialGroups = ["Raw Materials", "Organization", "Users & Access", "Products & Master Data", "BOM & Recipes", "Procurement", "Warehouse & Inventory"];
+  const visibleGroups = isRawMaterialPage
+    ? rawMaterialGroups.flatMap((label) => {
+        const group = navigationGroups.find((item) => item.label === label);
+        return group ? [group] : [];
+      })
+    : isProductMasterPage
     ? productMasterGroups.flatMap((label) => {
         const group = navigationGroups.find((item) => item.label === label);
         return group ? [group] : [];
@@ -187,11 +221,17 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
 
           {visibleGroups.map((group, index) => {
             const isExpanded = expandedGroup === group.label;
-            const isCurrentGroup = isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
+            const isCurrentGroup = isRawMaterialPage ? group.label === "Raw Materials" : isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
             const submenuId = `nav-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage;
-            const groupLabel = usesReferenceLabels ? (referenceLabels[group.label] ?? group.label) : group.label;
-            const children = isProductMasterPage && group.label === "Products & Master Data"
+            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage || isRawMaterialPage;
+            const groupLabel = isRawMaterialPage && group.label === "Procurement"
+              ? "Purchase Management"
+              : usesReferenceLabels
+                ? (referenceLabels[group.label] ?? group.label)
+                : group.label;
+            const children = group.label === "Raw Materials"
+              ? Object.keys(rawMaterialChildPaths)
+              : isProductMasterPage && group.label === "Products & Master Data"
               ? Object.keys(productChildPaths)
               : ((isOrganizationReferencePage && group.label === "Organization") || (isUserAccessPage && group.label === "Users & Access"))
               ? ["Overview", ...group.children]
@@ -230,6 +270,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                         || (isAuditLogPage && label === "Audit Logs")
                         || (isUserAccessPage && group.label === "Users & Access" && label === "Overview" && pathname === "/user-access")
                         || (isUserAccessPage && group.label === "Users & Access" && label !== "Overview" && pathname.startsWith(userAccessChildPaths[label] ?? "__none__"))
+                        || (isRawMaterialPage && group.label === "Raw Materials" && isRawMaterialChildActive(label, pathname))
                         || (isProductMasterPage && group.label === "Products & Master Data" && isProductChildActive(label, pathname));
                       const href = group.label === "Users & Access" && label === "Overview"
                         ? "/user-access"
@@ -257,6 +298,8 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                                   ? "/audit-log"
                                 : group.label === "Products & Master Data" && productChildPaths[label]
                                   ? productChildPaths[label]
+                                : group.label === "Raw Materials" && rawMaterialChildPaths[label]
+                                  ? rawMaterialChildPaths[label]
                             : null;
 
                       if (href) {

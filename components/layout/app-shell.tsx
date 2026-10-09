@@ -8,7 +8,7 @@ export type Notify = (message: string) => void;
 
 interface AppShellProps {
   children: (notify: Notify) => ReactNode;
-  section?: "products";
+  section?: "products" | "materials";
 }
 
 export function AppShell({ children, section }: AppShellProps) {
