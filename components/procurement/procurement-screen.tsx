@@ -24,7 +24,7 @@ export function ProcurementScreen(props: ProcurementScreenProps) {
     <AppShell section="procurement">
       {(notify) => (
         <main className="main-content procurement-main" id="main-content">
-          <ProcurementHeader screen={props.screen} notify={notify} rfqCode={props.rfqCode} />
+          <ProcurementHeader screen={props.screen} notify={notify} requisitionCode={props.requisitionCode} rfqCode={props.rfqCode} />
           {props.screen === 1 && <ProcurementDashboard notify={notify} />}
           {props.screen === 2 && <SupplierList notify={notify} />}
           {props.screen === 3 && <SupplierCreate notify={notify} />}
@@ -35,7 +35,7 @@ export function ProcurementScreen(props: ProcurementScreenProps) {
           {props.screen === 8 && <CreateRequisition notify={notify} />}
           {props.screen === 9 && <RequisitionDetails requisitionCode={props.requisitionCode} />}
           {props.screen === 10 && <RfqList notify={notify} />}
-          {props.screen === 11 && <CreateRfq notify={notify} />}
+          {props.screen === 11 && <CreateRfq notify={notify} requisitionCode={props.requisitionCode} />}
           {props.screen === 12 && <RfqDetails rfqCode={props.rfqCode} />}
           {props.screen === 13 && <SupplierQuotation quotationCode={props.quotationCode} />}
           {props.screen === 14 && <QuotationComparison rfqCode={props.rfqCode} />}

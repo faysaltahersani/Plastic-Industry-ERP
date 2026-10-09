@@ -8,9 +8,13 @@ import type { Notify } from "@/components/layout/app-shell";
 import { MaterialThumb } from "@/components/bom-recipes/bom-shared";
 import { procurementHeaders, type Material, type ProcurementMetric, type ProcurementScreen, type Supplier } from "./procurement-data";
 
-export function ProcurementHeader({ screen, notify, rfqCode }: { screen: ProcurementScreen; notify: Notify; rfqCode?: string }) {
+export function ProcurementHeader({ screen, notify, requisitionCode, rfqCode }: { screen: ProcurementScreen; notify: Notify; requisitionCode?: string; rfqCode?: string }) {
   const config = procurementHeaders[screen];
-  const dynamicHref = (screen === 12 || screen === 13) ? `/procurement/rfqs/${rfqCode ?? "RFQ-2026-0058"}/comparison` : config.href;
+  const dynamicHref = screen === 9
+    ? `/procurement/rfqs/new?requisition=${encodeURIComponent(requisitionCode ?? "PR-2026-0094")}`
+    : (screen === 12 || screen === 13)
+      ? `/procurement/rfqs/${rfqCode ?? "RFQ-2026-0058"}/comparison`
+      : config.href;
   const buttonClass = config.secondary ? "secondary-button procurement-heading-button" : "primary-button procurement-heading-button";
   const action = config.action && (dynamicHref ? <Link className={buttonClass} href={dynamicHref}><Icon name={config.icon ?? "plus"} size={16} />{config.action}</Link> : <button className={buttonClass} type="button" onClick={() => notify(`${config.action} selected`)}><Icon name={config.icon ?? "plus"} size={16} />{config.action}</button>);
   return <div className="page-heading-row product-page-heading-row procurement-heading-row"><div className="page-heading"><p className="breadcrumb">{config.breadcrumb}</p><h1>{config.title}</h1><p>{config.description}</p></div><div className="company-heading-actions"><PageFilters onAction={notify} />{action}</div></div>;
