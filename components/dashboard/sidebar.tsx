@@ -82,8 +82,6 @@ const productRoutePrefixes = [
 const rawMaterialChildPaths: Record<string, string> = {
   Overview: "/raw-materials",
   "Raw materials": "/raw-materials/materials",
-  "Add raw material": "/raw-materials/materials/new",
-  "Raw material details": "/raw-materials/materials/RM-PP-001",
   "Polymer management": "/raw-materials/polymers",
   "PP material": "/raw-materials/polymers/pp",
   "PE material": "/raw-materials/polymers/pe",
@@ -102,12 +100,9 @@ const rawMaterialChildPaths: Record<string, string> = {
   "Raw material consumption analysis": "/raw-materials/consumption-analysis",
 };
 
-const rawMaterialNestedLabels = ["Add raw material", "Raw material details"];
-const rawMaterialMenuLabels = Object.keys(rawMaterialChildPaths).filter((label) => !rawMaterialNestedLabels.includes(label));
-
 function isRawMaterialChildActive(label: string, pathname: string) {
-  if (label === "Raw material details") {
-    return pathname.startsWith("/raw-materials/materials/") && pathname !== "/raw-materials/materials/new";
+  if (label === "Raw materials") {
+    return pathname === "/raw-materials/materials" || pathname.startsWith("/raw-materials/materials/");
   }
   return pathname === rawMaterialChildPaths[label];
 }
@@ -236,7 +231,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                 ? (referenceLabels[group.label] ?? group.label)
                 : group.label;
             const children = group.label === "Raw Materials"
-              ? rawMaterialMenuLabels
+              ? Object.keys(rawMaterialChildPaths)
               : isProductMasterPage && group.label === "Products & Master Data"
               ? Object.keys(productChildPaths)
               : ((isOrganizationReferencePage && group.label === "Organization") || (isUserAccessPage && group.label === "Users & Access"))
@@ -277,7 +272,6 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                         || (isUserAccessPage && group.label === "Users & Access" && label === "Overview" && pathname === "/user-access")
                         || (isUserAccessPage && group.label === "Users & Access" && label !== "Overview" && pathname.startsWith(userAccessChildPaths[label] ?? "__none__"))
                         || (isRawMaterialPage && group.label === "Raw Materials" && isRawMaterialChildActive(label, pathname))
-                        || (isRawMaterialPage && group.label === "Raw Materials" && label === "Raw materials" && pathname.startsWith("/raw-materials/materials/"))
                         || (isProductMasterPage && group.label === "Products & Master Data" && isProductChildActive(label, pathname));
                       const href = group.label === "Users & Access" && label === "Overview"
                         ? "/user-access"
@@ -310,39 +304,6 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                             : null;
 
                       if (href) {
-                        if (group.label === "Raw Materials" && label === "Raw materials") {
-                          return (
-                            <div className="nav-subtree" key={label}>
-                              <Link
-                                href={href}
-                                className={`nav-subitem ${isSelected ? "is-active" : ""}`}
-                                aria-current={pathname === href ? "page" : undefined}
-                                onClick={onClose}
-                              >
-                                <span className="nav-dot" aria-hidden="true" />
-                                <span>{childLabel}</span>
-                              </Link>
-                              <div className="raw-material-nav-nested" aria-label="Raw material forms">
-                                {rawMaterialNestedLabels.map((nestedLabel) => {
-                                  const nestedHref = rawMaterialChildPaths[nestedLabel];
-                                  const nestedSelected = isRawMaterialChildActive(nestedLabel, pathname);
-                                  return (
-                                    <Link
-                                      href={nestedHref}
-                                      key={nestedLabel}
-                                      className={`nav-subitem nav-subitem-nested ${nestedSelected ? "is-active" : ""}`}
-                                      aria-current={nestedSelected ? "page" : undefined}
-                                      onClick={onClose}
-                                    >
-                                      <span className="nav-dot" aria-hidden="true" />
-                                      <span>{nestedLabel}</span>
-                                    </Link>
-                                  );
-                                })}
-                              </div>
-                            </div>
-                          );
-                        }
                         return (
                           <Link
                             href={href}
