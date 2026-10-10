@@ -154,8 +154,6 @@ const importChildPaths: Record<string, string> = {
   "Import requests": "/imports/requests",
   "Import suppliers": "/imports/suppliers",
   "Proforma invoices": "/imports/proforma-invoices",
-  "Create PI": "/imports/proforma-invoices/new?request=IMP-REQ-2026-0072",
-  "PI details": "/imports/proforma-invoices/PI-2026-0038",
   "Letters of credit": "/imports/letters-of-credit",
   "Create LC": "/imports/letters-of-credit/new?pi=PI-2026-0038",
   "LC details": "/imports/letters-of-credit/LC-2026-0042",
@@ -219,8 +217,6 @@ function isImportChildActive(label: string, pathname: string) {
   if (label === "Overview") return pathname === "/imports";
   if (label === "Import requests") return pathname === "/imports/requests";
   if (label === "Proforma invoices") return pathname === "/imports/proforma-invoices";
-  if (label === "Create PI") return pathname === "/imports/proforma-invoices/new";
-  if (label === "PI details") return pathname.startsWith("/imports/proforma-invoices/") && pathname !== "/imports/proforma-invoices/new";
   if (label === "Letters of credit") return pathname === "/imports/letters-of-credit";
   if (label === "Create LC") return pathname === "/imports/letters-of-credit/new";
   if (label === "LC details") return /^\/imports\/letters-of-credit\/[^/]+$/.test(pathname) && pathname !== "/imports/letters-of-credit/new";
