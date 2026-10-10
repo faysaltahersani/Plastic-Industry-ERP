@@ -188,6 +188,35 @@ const importChildPaths: Record<string, string> = {
   "Import analytics": "/imports/analytics",
 };
 
+// The dashboard uses the original module labels while Import Management uses
+// the reference-screen labels above. Keep both sets wired to the same routes.
+const importModuleChildPaths: Record<string, string> = {
+  "Import Dashboard": "/imports",
+  "Import Requests": "/imports/requests",
+  "Import Suppliers": "/imports/suppliers",
+  "Proforma Invoices": "/imports/proforma-invoices",
+  "Letters of Credit": "/imports/letters-of-credit",
+  "LC Amendments": "/imports/letters-of-credit/LC-2026-0042/amendment",
+  Shipments: "/imports/shipments",
+  Containers: "/imports/containers",
+  "Bill of Lading": "/imports/documents/bill-of-lading",
+  "Commercial Invoices": "/imports/documents/commercial-invoice",
+  "Packing Lists": "/imports/documents/packing-list",
+  "Certificate of Origin": "/imports/documents/certificate-of-origin",
+  Insurance: "/imports/documents/insurance-certificate",
+  Freight: "/imports/freight",
+  "C&F Agents": "/imports/agents",
+  Customs: "/imports/customs/declaration",
+  "Duties & Taxes": "/imports/customs/duty",
+  "Port Charges": "/imports/charges/port",
+  "Clearing Charges": "/imports/charges/clearing",
+  "Import Expenses": "/imports/expenses",
+  "Landed Cost": "/imports/landed-cost",
+  "Cost Allocation": "/imports/landed-cost/allocation",
+  "Import Payments": "/imports/payments",
+  "Import Documents": "/imports/documents",
+};
+
 function isImportChildActive(label: string, pathname: string) {
   if (label === "Overview") return pathname === "/imports";
   if (label === "Import requests") return pathname === "/imports/requests";
@@ -466,8 +495,8 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                                   ? (bomChildPaths[label] || bomModuleChildPaths[label])
                                 : group.label === "Procurement" && procurementChildPaths[label]
                                   ? procurementChildPaths[label]
-                                : group.label === "Import" && importChildPaths[label]
-                                  ? importChildPaths[label]
+                                : group.label === "Import" && (importChildPaths[label] || importModuleChildPaths[label])
+                                  ? (importChildPaths[label] || importModuleChildPaths[label])
                             : null;
 
                       if (href) {
