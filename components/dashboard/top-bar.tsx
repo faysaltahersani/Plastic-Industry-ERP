@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Icon } from "@/components/icons";
 
 interface TopBarProps {
-  section?: "products" | "materials" | "bom" | "procurement";
+  section?: "products" | "materials" | "bom" | "procurement" | "imports";
   onOpenMenu: () => void;
   onAction: (message: string) => void;
 }
@@ -18,6 +18,7 @@ export function TopBar({ section, onOpenMenu, onAction }: TopBarProps) {
   const isRawMaterialPage = section === "materials" || pathname === "/raw-materials" || pathname.startsWith("/raw-materials/");
   const isBomPage = section === "bom" || pathname === "/bom-recipes" || pathname.startsWith("/bom-recipes/");
   const isProcurementPage = section === "procurement" || pathname === "/procurement" || pathname.startsWith("/procurement/");
+  const isImportPage = section === "imports" || pathname === "/imports" || pathname.startsWith("/imports/");
   const [openMenu, setOpenMenu] = useState<"company" | "date" | "profile" | "notification" | null>(null);
   const [query, setQuery] = useState("");
 
@@ -43,8 +44,8 @@ export function TopBar({ section, onOpenMenu, onAction }: TopBarProps) {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            aria-label={isProcurementPage ? "Search supplier, PR, RFQ, or PO" : isUserAccessPage ? "Search users, roles, or permissions" : isBomPage ? "Search BOM, recipe, or product" : isRawMaterialPage ? "Search material, batch, or supplier" : isProductPage ? "Search product, SKU, or category" : "Search company, branch, factory, or setting"}
-            placeholder={isProcurementPage ? "Search supplier, PR, RFQ, PO..." : isUserAccessPage ? "Search users, roles, permissions..." : isBomPage ? "Search BOM, recipe, product..." : isRawMaterialPage ? "Search material, batch, supplier..." : isProductPage ? "Search product, SKU, category..." : "Search company, branch, factory, setting..."}
+            aria-label={isImportPage ? "Search LC, shipment, container, or PI" : isProcurementPage ? "Search supplier, PR, RFQ, or PO" : isUserAccessPage ? "Search users, roles, or permissions" : isBomPage ? "Search BOM, recipe, or product" : isRawMaterialPage ? "Search material, batch, or supplier" : isProductPage ? "Search product, SKU, or category" : "Search company, branch, factory, or setting"}
+            placeholder={isImportPage ? "Search LC, shipment, container, PI..." : isProcurementPage ? "Search supplier, PR, RFQ, PO..." : isUserAccessPage ? "Search users, roles, permissions..." : isBomPage ? "Search BOM, recipe, product..." : isRawMaterialPage ? "Search material, batch, supplier..." : isProductPage ? "Search product, SKU, category..." : "Search company, branch, factory, setting..."}
           />
           <kbd>Ctrl K</kbd>
         </form>
