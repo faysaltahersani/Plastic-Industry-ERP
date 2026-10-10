@@ -44,6 +44,11 @@ export default async function ImportsPage({ params, searchParams }: { params: Pr
     lcCode: typeof query.lc === "string" ? query.lc : undefined,
   };
 
+  if (path === "proforma-invoices" && typeof query.detail === "string") {
+    screen = 7;
+    props.piCode = query.detail;
+  }
+
   if (slug[0] === "requests" && slug[1] && slug[1] !== "new") { screen = 3; props.requestCode = decodeURIComponent(slug[1]); }
   if (slug[0] === "proforma-invoices" && slug[1] && slug[1] !== "new") { screen = 7; props.piCode = decodeURIComponent(slug[1]); }
   if (slug[0] === "letters-of-credit" && slug[1] && slug[1] !== "new") {

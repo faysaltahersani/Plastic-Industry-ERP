@@ -23,7 +23,7 @@ export function ImportScreen(props: ImportScreenProps) {
     {props.screen === 4 && <ImportSupplierList notify={notify} />}
     {props.screen === 5 && <ProformaInvoiceList notify={notify} />}
     {props.screen === 6 && <CreateProformaInvoice requestCode={props.requestCode} />}
-    {props.screen === 7 && <ProformaInvoiceDetails code={props.piCode} />}
+    {props.screen === 7 && <ProformaInvoiceDetails key={props.piCode} code={props.piCode} />}
     {props.screen === 8 && <LetterOfCreditList notify={notify} />}
     {props.screen === 9 && <CreateLetterOfCredit piCode={props.piCode} />}
     {props.screen === 10 && <LetterOfCreditDetails code={props.lcCode} />}
