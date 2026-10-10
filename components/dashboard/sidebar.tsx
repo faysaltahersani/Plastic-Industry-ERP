@@ -157,8 +157,6 @@ const importChildPaths: Record<string, string> = {
   "Letters of credit": "/imports/letters-of-credit",
   "LC approval": "/imports/letters-of-credit/LC-2026-0042/approval",
   "Shipment list": "/imports/shipments",
-  "Create shipment": "/imports/shipments/new?lc=LC-2026-0042",
-  "Shipment details": "/imports/shipments/IMP-SHP-2026-0024",
   "Container list": "/imports/containers",
   "Container details": "/imports/containers/TCLU%20482913-7",
   "Bill of lading": "/imports/documents/bill-of-lading",
@@ -217,8 +215,6 @@ function isImportChildActive(label: string, pathname: string) {
   if (label === "Letters of credit") return pathname === "/imports/letters-of-credit";
   if (label === "LC approval") return pathname.endsWith("/approval");
   if (label === "Shipment list") return pathname === "/imports/shipments";
-  if (label === "Create shipment") return pathname === "/imports/shipments/new";
-  if (label === "Shipment details") return pathname.startsWith("/imports/shipments/") && pathname !== "/imports/shipments/new";
   if (label === "Container list") return pathname === "/imports/containers";
   if (label === "Container details") return pathname.startsWith("/imports/containers/");
   return pathname === (importChildPaths[label]?.split("?")[0]);
