@@ -4,7 +4,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import type { ImportScreen as ImportScreenNumber } from "./import-data";
 import { ImportHeader } from "./import-shared";
 import { ClearingAgents, ClearingCharges, CustomsDeclaration, CustomsDuty, FreightManagement, ImportAnalytics, ImportDocument, ImportDocumentCenter, ImportExpense, ImportPayment, LandedCostAllocation, LandedCostCalculation, PortCharges, VatAndTax } from "./import-operations-pages";
-import { ContainerDetails, ContainerList, CreateLetterOfCredit, CreateProformaInvoice, CreateShipment, ImportDashboard, ImportRequestDetails, ImportRequestList, ImportSupplierList, LetterOfCreditAmendment, LetterOfCreditApproval, LetterOfCreditDetails, LetterOfCreditList, ProformaInvoiceDetails, ProformaInvoiceList, ShipmentDetails, ShipmentList } from "./import-trade-pages";
+import { ContainerDetails, ContainerList, CreateImportRequest, CreateLetterOfCredit, CreateProformaInvoice, CreateShipment, ImportDashboard, ImportRequestDetails, ImportRequestList, ImportSupplierList, LetterOfCreditAmendment, LetterOfCreditApproval, LetterOfCreditDetails, LetterOfCreditList, ProformaInvoiceDetails, ProformaInvoiceList, ShipmentDetails, ShipmentList } from "./import-trade-pages";
 
 interface ImportScreenProps {
   screen: ImportScreenNumber;
@@ -48,5 +48,6 @@ export function ImportScreen(props: ImportScreenProps) {
     {props.screen === 33 && <ImportDocumentCenter notify={notify} />}
     {props.screen === 34 && <ImportPayment />}
     {props.screen === 35 && <ImportAnalytics />}
+    {props.screen === 36 && <CreateImportRequest />}
   </main>}</AppShell>;
 }

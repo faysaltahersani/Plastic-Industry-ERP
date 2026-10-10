@@ -51,6 +51,8 @@
 .import-stat-strip strong { overflow: hidden; color: #113d73; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
 .import-form-layout { align-items: start; }
 .import-field-grid select { width: 100%; height: 36px; padding: 0 12px; border: 1px solid #d7e2ef; border-radius: 5px; color: #345d89; background: #fff; font: inherit; }
+.import-textarea-field { display: grid; gap: 7px; color: #2f527f; font-size: 9px; font-weight: 800; }
+.import-textarea-field textarea { min-height: 94px; resize: vertical; padding: 12px; border: 1px solid #d7e2ef; border-radius: 5px; color: #345d89; background: #fff; font: inherit; line-height: 1.6; }
 .import-preview-box { min-height: 145px; display: grid; place-items: center; margin: 8px 0; border-radius: 8px; background: #eff5fb; }
 .import-preview-box .procurement-material-identity { align-items: center; flex-direction: column; text-align: center; }
 .import-preview-box .procurement-material-thumb { width: 82px; height: 82px; }

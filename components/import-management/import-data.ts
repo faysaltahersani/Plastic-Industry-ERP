@@ -1,7 +1,7 @@
 import type { IconName } from "@/components/icons";
 import { materials, type Material } from "@/components/procurement/procurement-data";
 
-export type ImportScreen = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35;
+export type ImportScreen = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36;
 export type ImportTone = "blue" | "mint" | "violet" | "orange";
 export type ImportMetric = { label: string; value: string; note: string; icon: IconName; tone: ImportTone };
 export type ImportHeader = { breadcrumb: string; title: string; description: string; action?: string; href?: string; icon?: IconName; secondary?: boolean };
@@ -12,8 +12,8 @@ export type Shipment = { code: string; material: Material; origin: string; desti
 export type ContainerRecord = { code: string; shipment: string; material: Material; size: string; seal: string; weight: string; location: string; status: string };
 
 export const importHeaders: Record<ImportScreen, ImportHeader> = {
-  1: { breadcrumb: "Import management / Overview", title: "Import dashboard", description: "Track overseas purchasing, letters of credit, shipments and landed cost.", action: "New import request", href: "/imports/requests" },
-  2: { breadcrumb: "Import management / Requests", title: "Import request", description: "Plan overseas material requirements and route them for approval.", action: "Create import request" },
+  1: { breadcrumb: "Import management / Overview", title: "Import dashboard", description: "Track overseas purchasing, letters of credit, shipments and landed cost.", action: "New import request", href: "/imports/requests/new" },
+  2: { breadcrumb: "Import management / Requests", title: "Import request", description: "Plan overseas material requirements and route them for approval.", action: "Create import request", href: "/imports/requests/new" },
   3: { breadcrumb: "Import management / Requests", title: "Import request details", description: "Review demand, budget and sourcing readiness before issuing a PI.", action: "Create PI", icon: "plus" },
   4: { breadcrumb: "Import management / Suppliers", title: "Import supplier", description: "Manage qualified overseas vendors, regions and trade documentation.", action: "Add overseas supplier" },
   5: { breadcrumb: "Import management / Proforma invoices", title: "Import PI list", description: "Monitor supplier offers, validity and approval status.", action: "Create PI", href: "/imports/proforma-invoices/new" },
@@ -47,6 +47,7 @@ export const importHeaders: Record<ImportScreen, ImportHeader> = {
   33: { breadcrumb: "Import management / Documents", title: "Import document center", description: "Control shipment files, verification and missing documents.", action: "Upload document" },
   34: { breadcrumb: "Import management / Payments", title: "Import payment", description: "Track LC margin, bank charges and supplier settlement.", action: "Create payment instruction", icon: "check" },
   35: { breadcrumb: "Import management / Analytics", title: "Import analytics", description: "Analyze spend, clearance performance and landed cost variance.", action: "Export report", icon: "download", secondary: true },
+  36: { breadcrumb: "Import management / Requests / New", title: "Create import request", description: "Raise an overseas material requirement and route it for approval.", action: "Submit request", icon: "check" },
 };
 
 const metric = (label: string, value: string, note: string, icon: IconName, tone: ImportTone): ImportMetric => ({ label, value, note, icon, tone });

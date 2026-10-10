@@ -152,6 +152,7 @@ const procurementChildPaths: Record<string, string> = {
 const importChildPaths: Record<string, string> = {
   Overview: "/imports",
   "Import requests": "/imports/requests",
+  "Create import request": "/imports/requests/new",
   "Request details": "/imports/requests/IMP-REQ-2026-0072",
   "Import suppliers": "/imports/suppliers",
   "Proforma invoices": "/imports/proforma-invoices",
@@ -190,7 +191,8 @@ const importChildPaths: Record<string, string> = {
 function isImportChildActive(label: string, pathname: string) {
   if (label === "Overview") return pathname === "/imports";
   if (label === "Import requests") return pathname === "/imports/requests";
-  if (label === "Request details") return pathname.startsWith("/imports/requests/");
+  if (label === "Create import request") return pathname === "/imports/requests/new";
+  if (label === "Request details") return pathname.startsWith("/imports/requests/") && pathname !== "/imports/requests/new";
   if (label === "Proforma invoices") return pathname === "/imports/proforma-invoices";
   if (label === "Create PI") return pathname === "/imports/proforma-invoices/new";
   if (label === "PI details") return pathname.startsWith("/imports/proforma-invoices/") && pathname !== "/imports/proforma-invoices/new";
