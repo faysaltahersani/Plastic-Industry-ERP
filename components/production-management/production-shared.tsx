@@ -50,8 +50,8 @@ export function InfoGrid({ items, className = "" }: { items: Array<[string, stri
   return <dl className={`production-info-grid ${className}`}>{items.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>;
 }
 
-export function FieldGrid({ fields }: { fields: Array<[string, string]> }) {
-  return <div className="company-field-grid procurement-field-grid production-field-grid">{fields.map(([label, value]) => <label key={label}><span>{label}</span><input defaultValue={value} /></label>)}</div>;
+export function FieldGrid({ fields, className = "" }: { fields: Array<[string, string]>; className?: string }) {
+  return <div className={`company-field-grid procurement-field-grid production-field-grid ${className}`}>{fields.map(([label, value]) => <label key={label}><span>{label}</span><input defaultValue={value} /></label>)}</div>;
 }
 
 export function StageFlow({ items, active = items.length - 1 }: { items: string[]; active?: number }) {

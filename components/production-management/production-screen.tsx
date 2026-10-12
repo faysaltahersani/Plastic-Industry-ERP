@@ -38,7 +38,7 @@ export function ProductionScreen(props: ProductionScreenProps) {
     {props.screen === 20 && <ScrapEntry />}
     {props.screen === 21 && <ReworkEntry />}
     {props.screen === 22 && <ProductionQc />}
-    {props.screen === 23 && <ProductionRejection />}
+    {props.screen === 23 && <ProductionRejection notify={notify} />}
     {props.screen === 24 && <ProductionAdjustment />}
     {props.screen === 25 && <ProductionCost />}
     {props.screen === 26 && <LaborCost />}
