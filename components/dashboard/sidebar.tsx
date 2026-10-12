@@ -7,7 +7,7 @@ import { Icon } from "@/components/icons";
 import { navigationGroups } from "./dashboard-data";
 
 interface SidebarProps {
-  section?: "products" | "materials" | "bom" | "procurement" | "imports" | "production";
+  section?: "products" | "materials" | "bom" | "procurement" | "imports" | "production" | "planning";
   mobileOpen: boolean;
   onClose: () => void;
   onAction: (message: string) => void;
@@ -221,6 +221,19 @@ const productionChildPaths: Record<string, string> = {
   "Reports & Analytics": "/production/analytics",
 };
 
+const planningChildPaths: Record<string, string> = {
+  "Planning Overview": "/planning",
+  "Demand & Forecast": "/planning/forecast",
+  "MRP & Materials": "/planning/mrp",
+  Recommendations: "/planning/recommendations/purchase",
+  "Capacity Planning": "/planning/capacity",
+  "Calendar & Schedule": "/planning/calendar",
+  "Shifts & Allocation": "/planning/shifts",
+  "Priority & Approval": "/planning/priority",
+  "Scenarios & Variance": "/planning/scenarios",
+  Reports: "/planning/reports",
+};
+
 
 function isImportChildActive(label: string, pathname: string) {
   if (label === "Overview") return pathname === "/imports";
@@ -246,6 +259,20 @@ function isProductionChildActive(label: string, pathname: string) {
   if (label === "Costing") return pathname.startsWith("/production/costing");
   if (label === "Reports & Analytics") return pathname.startsWith("/production/reports") || pathname === "/production/history" || pathname === "/production/closing" || pathname === "/production/analytics";
   return pathname === productionChildPaths[label];
+}
+
+function isPlanningChildActive(label: string, pathname: string) {
+  if (label === "Planning Overview") return pathname === "/planning";
+  if (label === "Demand & Forecast") return pathname === "/planning/forecast" || pathname === "/planning/demand" || pathname.startsWith("/planning/requirements");
+  if (label === "MRP & Materials") return pathname === "/planning/mrp" || pathname.startsWith("/planning/mrp/") || pathname === "/planning/materials" || pathname === "/planning/shortages" || pathname === "/planning/material-planning";
+  if (label === "Recommendations") return pathname.startsWith("/planning/recommendations/");
+  if (label === "Capacity Planning") return pathname === "/planning/capacity" || pathname.startsWith("/planning/capacity/") || pathname === "/planning/reports/utilization";
+  if (label === "Calendar & Schedule") return pathname === "/planning/calendar" || pathname === "/planning/schedule";
+  if (label === "Shifts & Allocation") return pathname === "/planning/shifts" || pathname === "/planning/allocation";
+  if (label === "Priority & Approval") return pathname === "/planning/priority" || pathname === "/planning/approval";
+  if (label === "Scenarios & Variance") return pathname === "/planning/scenarios" || pathname === "/planning/variance" || pathname === "/planning/reports/accuracy";
+  if (label === "Reports") return pathname === "/planning/reports";
+  return pathname === planningChildPaths[label];
 }
 
 function isProcurementChildActive(label: string, pathname: string) {
@@ -314,8 +341,9 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
   const isProcurementPage = section === "procurement" || pathname === "/procurement" || pathname.startsWith("/procurement/");
   const isImportPage = section === "imports" || pathname === "/imports" || pathname.startsWith("/imports/");
   const isProductionPage = section === "production" || pathname === "/production" || pathname.startsWith("/production/");
+  const isPlanningPage = section === "planning" || pathname === "/planning" || pathname.startsWith("/planning/");
   const isOrganizationReferencePage = pathname === "/" || isCompaniesPage || isBranchesPage || isFactoriesPage || isDepartmentsPage || isDesignationsPage || isFiscalYearsPage || isFinancialPeriodsPage || isSystemSettingsPage || isAuditLogPage;
-  const [expandedGroup, setExpandedGroup] = useState<string | null>(isProductionPage ? "Production" : isImportPage ? "Import" : isProcurementPage ? "Procurement" : isBomPage ? "BOM & Recipes" : isRawMaterialPage ? "Raw Materials" : isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(isPlanningPage ? "Planning & MRP" : isProductionPage ? "Production" : isImportPage ? "Import" : isProcurementPage ? "Procurement" : isBomPage ? "BOM & Recipes" : isRawMaterialPage ? "Raw Materials" : isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
   const referenceGroups = [
     "Organization",
@@ -333,7 +361,13 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
   const procurementGroups = ["Procurement", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Import", "Production", "Warehouse & Inventory", "Accounting & Finance"];
   const importGroups = ["Import", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Production", "Warehouse & Inventory", "Accounting & Finance"];
   const productionGroups = ["Production", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Import", "Warehouse & Inventory", "Accounting & Finance"];
-  const visibleGroups = isProductionPage
+  const planningGroups = ["Planning & MRP", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Import", "Production", "Machines", "Warehouse & Inventory", "Accounting & Finance"];
+  const visibleGroups = isPlanningPage
+    ? planningGroups.flatMap((label) => {
+        const group = navigationGroups.find((item) => item.label === label);
+        return group ? [group] : [];
+      })
+    : isProductionPage
     ? productionGroups.flatMap((label) => {
         const group = navigationGroups.find((item) => item.label === label);
         return group ? [group] : [];
@@ -380,6 +414,8 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
     "Users & Access": "User, Role & Permission",
     "BOM & Recipes": "BOM & Recipe Management",
     Import: "Import Management",
+    "Planning & MRP": "Production Planning & MRP",
+    Machines: "Machine Management",
   };
   const referenceChildLabels: Record<string, string> = {
     "Fiscal Years": "Fiscal years",
@@ -420,15 +456,17 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
 
           {visibleGroups.map((group, index) => {
             const isExpanded = expandedGroup === group.label;
-            const isCurrentGroup = isProductionPage ? group.label === "Production" : isImportPage ? group.label === "Import" : isProcurementPage ? group.label === "Procurement" : isBomPage ? group.label === "BOM & Recipes" : isRawMaterialPage ? group.label === "Raw Materials" : isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
+            const isCurrentGroup = isPlanningPage ? group.label === "Planning & MRP" : isProductionPage ? group.label === "Production" : isImportPage ? group.label === "Import" : isProcurementPage ? group.label === "Procurement" : isBomPage ? group.label === "BOM & Recipes" : isRawMaterialPage ? group.label === "Raw Materials" : isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
             const submenuId = `nav-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage || isRawMaterialPage || isBomPage || isProcurementPage || isImportPage || isProductionPage;
+            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage || isRawMaterialPage || isBomPage || isProcurementPage || isImportPage || isProductionPage || isPlanningPage;
             const groupLabel = isRawMaterialPage && group.label === "Procurement"
               ? "Purchase Management"
               : usesReferenceLabels
                 ? (referenceLabels[group.label] ?? group.label)
                 : group.label;
-            const children = group.label === "Production" && isProductionPage
+            const children = group.label === "Planning & MRP" && isPlanningPage
+              ? Object.keys(planningChildPaths)
+              : group.label === "Production" && isProductionPage
               ? Object.keys(productionChildPaths)
               : group.label === "Import" && isImportPage
               ? Object.keys(importChildPaths)
@@ -482,6 +520,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                         || (isProcurementPage && group.label === "Procurement" && isProcurementChildActive(label, pathname))
                         || (isImportPage && group.label === "Import" && isImportChildActive(label, pathname))
                         || (isProductionPage && group.label === "Production" && isProductionChildActive(label, pathname))
+                        || (isPlanningPage && group.label === "Planning & MRP" && isPlanningChildActive(label, pathname))
                         || (isProductMasterPage && group.label === "Products & Master Data" && isProductChildActive(label, pathname));
                       const href = group.label === "Users & Access" && label === "Overview"
                         ? "/user-access"
@@ -519,6 +558,8 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                                   ? (importChildPaths[label] || importModuleChildPaths[label])
                                 : group.label === "Production" && productionChildPaths[label]
                                   ? productionChildPaths[label]
+                                : group.label === "Planning & MRP" && planningChildPaths[label]
+                                  ? planningChildPaths[label]
                             : null;
 
                       if (href) {
