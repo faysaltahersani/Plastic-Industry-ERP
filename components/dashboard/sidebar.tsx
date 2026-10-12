@@ -7,7 +7,7 @@ import { Icon } from "@/components/icons";
 import { navigationGroups } from "./dashboard-data";
 
 interface SidebarProps {
-  section?: "products" | "materials" | "bom" | "procurement" | "imports";
+  section?: "products" | "materials" | "bom" | "procurement" | "imports" | "production";
   mobileOpen: boolean;
   onClose: () => void;
   onAction: (message: string) => void;
@@ -207,6 +207,21 @@ const importModuleChildPaths: Record<string, string> = {
   "Import Documents": "/imports/documents",
 };
 
+const productionChildPaths: Record<string, string> = {
+  Overview: "/production",
+  "Production Orders": "/production/orders",
+  "Schedule & Calendar": "/production/schedule",
+  Materials: "/production/materials",
+  "Batches & Entry": "/production/batches",
+  "Progress & WIP": "/production/progress",
+  "Finished Goods": "/production/finished-goods",
+  "Scrap & Rework": "/production/scrap",
+  "Quality Control": "/production/qc",
+  Costing: "/production/costing",
+  "Reports & Analytics": "/production/analytics",
+};
+
+
 function isImportChildActive(label: string, pathname: string) {
   if (label === "Overview") return pathname === "/imports";
   if (label === "Import requests") return pathname === "/imports/requests";
@@ -216,6 +231,21 @@ function isImportChildActive(label: string, pathname: string) {
   if (label === "Shipment list") return pathname === "/imports/shipments";
   if (label === "Container list") return pathname === "/imports/containers";
   return pathname === (importChildPaths[label]?.split("?")[0]);
+}
+
+function isProductionChildActive(label: string, pathname: string) {
+  if (label === "Overview") return pathname === "/production";
+  if (label === "Production Orders") return pathname.startsWith("/production/orders");
+  if (label === "Schedule & Calendar") return pathname === "/production/schedule" || pathname === "/production/calendar";
+  if (label === "Materials") return pathname.startsWith("/production/materials");
+  if (label === "Batches & Entry") return pathname.startsWith("/production/batches") || pathname.startsWith("/production/entries");
+  if (label === "Progress & WIP") return pathname === "/production/progress" || pathname.startsWith("/production/wip");
+  if (label === "Finished Goods") return pathname === "/production/finished-goods" || pathname === "/production/by-products";
+  if (label === "Scrap & Rework") return pathname === "/production/scrap" || pathname === "/production/rework";
+  if (label === "Quality Control") return pathname === "/production/qc" || pathname === "/production/rejections" || pathname.startsWith("/production/adjustments");
+  if (label === "Costing") return pathname.startsWith("/production/costing");
+  if (label === "Reports & Analytics") return pathname.startsWith("/production/reports") || pathname === "/production/history" || pathname === "/production/closing" || pathname === "/production/analytics";
+  return pathname === productionChildPaths[label];
 }
 
 function isProcurementChildActive(label: string, pathname: string) {
@@ -283,8 +313,9 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
   const isBomPage = section === "bom" || pathname === "/bom-recipes" || pathname.startsWith("/bom-recipes/");
   const isProcurementPage = section === "procurement" || pathname === "/procurement" || pathname.startsWith("/procurement/");
   const isImportPage = section === "imports" || pathname === "/imports" || pathname.startsWith("/imports/");
-  const isOrganizationReferencePage = isCompaniesPage || isBranchesPage || isFactoriesPage || isDepartmentsPage || isDesignationsPage || isFiscalYearsPage || isFinancialPeriodsPage || isSystemSettingsPage || isAuditLogPage;
-  const [expandedGroup, setExpandedGroup] = useState<string | null>(isImportPage ? "Import" : isProcurementPage ? "Procurement" : isBomPage ? "BOM & Recipes" : isRawMaterialPage ? "Raw Materials" : isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
+  const isProductionPage = section === "production" || pathname === "/production" || pathname.startsWith("/production/");
+  const isOrganizationReferencePage = pathname === "/" || isCompaniesPage || isBranchesPage || isFactoriesPage || isDepartmentsPage || isDesignationsPage || isFiscalYearsPage || isFinancialPeriodsPage || isSystemSettingsPage || isAuditLogPage;
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(isProductionPage ? "Production" : isImportPage ? "Import" : isProcurementPage ? "Procurement" : isBomPage ? "BOM & Recipes" : isRawMaterialPage ? "Raw Materials" : isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
   const referenceGroups = [
     "Organization",
@@ -295,13 +326,19 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
     "Warehouse & Inventory",
     "Accounting & Finance",
   ];
-  const userAccessGroups = ["Users & Access", "Organization", "Products & Master Data", "Production", "Warehouse & Inventory", "Accounting & Finance", "Reports & MIS"];
-  const productMasterGroups = ["Products & Master Data", "Organization", "Users & Access", "Raw Materials", "BOM & Recipes", "Production", "Warehouse & Inventory"];
-  const rawMaterialGroups = ["Raw Materials", "Organization", "Users & Access", "Products & Master Data", "BOM & Recipes", "Procurement", "Warehouse & Inventory"];
-  const bomGroups = ["BOM & Recipes", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "Production", "Warehouse & Inventory"];
-  const procurementGroups = ["Procurement", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Warehouse & Inventory"];
-  const importGroups = ["Import", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement"];
-  const visibleGroups = isImportPage
+  const userAccessGroups = ["Users & Access", "Organization", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Import", "Production", "Warehouse & Inventory", "Accounting & Finance"];
+  const productMasterGroups = ["Products & Master Data", "Organization", "Users & Access", "Raw Materials", "BOM & Recipes", "Procurement", "Import", "Production", "Warehouse & Inventory", "Accounting & Finance"];
+  const rawMaterialGroups = ["Raw Materials", "Organization", "Users & Access", "Products & Master Data", "BOM & Recipes", "Procurement", "Import", "Production", "Warehouse & Inventory", "Accounting & Finance"];
+  const bomGroups = ["BOM & Recipes", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "Procurement", "Import", "Production", "Warehouse & Inventory", "Accounting & Finance"];
+  const procurementGroups = ["Procurement", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Import", "Production", "Warehouse & Inventory", "Accounting & Finance"];
+  const importGroups = ["Import", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Production", "Warehouse & Inventory", "Accounting & Finance"];
+  const productionGroups = ["Production", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Import", "Warehouse & Inventory", "Accounting & Finance"];
+  const visibleGroups = isProductionPage
+    ? productionGroups.flatMap((label) => {
+        const group = navigationGroups.find((item) => item.label === label);
+        return group ? [group] : [];
+      })
+    : isImportPage
     ? importGroups.flatMap((label) => {
         const group = navigationGroups.find((item) => item.label === label);
         return group ? [group] : [];
@@ -383,15 +420,17 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
 
           {visibleGroups.map((group, index) => {
             const isExpanded = expandedGroup === group.label;
-            const isCurrentGroup = isImportPage ? group.label === "Import" : isProcurementPage ? group.label === "Procurement" : isBomPage ? group.label === "BOM & Recipes" : isRawMaterialPage ? group.label === "Raw Materials" : isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
+            const isCurrentGroup = isProductionPage ? group.label === "Production" : isImportPage ? group.label === "Import" : isProcurementPage ? group.label === "Procurement" : isBomPage ? group.label === "BOM & Recipes" : isRawMaterialPage ? group.label === "Raw Materials" : isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
             const submenuId = `nav-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage || isRawMaterialPage || isBomPage || isProcurementPage || isImportPage;
+            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage || isRawMaterialPage || isBomPage || isProcurementPage || isImportPage || isProductionPage;
             const groupLabel = isRawMaterialPage && group.label === "Procurement"
               ? "Purchase Management"
               : usesReferenceLabels
                 ? (referenceLabels[group.label] ?? group.label)
                 : group.label;
-            const children = group.label === "Import" && isImportPage
+            const children = group.label === "Production" && isProductionPage
+              ? Object.keys(productionChildPaths)
+              : group.label === "Import" && isImportPage
               ? Object.keys(importChildPaths)
               : group.label === "Procurement" && isProcurementPage
               ? Object.keys(procurementChildPaths)
@@ -442,6 +481,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                         || (isBomPage && group.label === "BOM & Recipes" && isBomChildActive(label, pathname))
                         || (isProcurementPage && group.label === "Procurement" && isProcurementChildActive(label, pathname))
                         || (isImportPage && group.label === "Import" && isImportChildActive(label, pathname))
+                        || (isProductionPage && group.label === "Production" && isProductionChildActive(label, pathname))
                         || (isProductMasterPage && group.label === "Products & Master Data" && isProductChildActive(label, pathname));
                       const href = group.label === "Users & Access" && label === "Overview"
                         ? "/user-access"
@@ -477,6 +517,8 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                                   ? procurementChildPaths[label]
                                 : group.label === "Import" && (importChildPaths[label] || importModuleChildPaths[label])
                                   ? (importChildPaths[label] || importModuleChildPaths[label])
+                                : group.label === "Production" && productionChildPaths[label]
+                                  ? productionChildPaths[label]
                             : null;
 
                       if (href) {
