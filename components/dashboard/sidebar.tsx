@@ -7,7 +7,7 @@ import { Icon } from "@/components/icons";
 import { navigationGroups } from "./dashboard-data";
 
 interface SidebarProps {
-  section?: "products" | "materials" | "bom" | "procurement" | "imports" | "production" | "planning";
+  section?: "products" | "materials" | "bom" | "procurement" | "imports" | "production" | "planning" | "machines";
   mobileOpen: boolean;
   onClose: () => void;
   onAction: (message: string) => void;
@@ -224,14 +224,35 @@ const productionChildPaths: Record<string, string> = {
 const planningChildPaths: Record<string, string> = {
   "Planning Overview": "/planning",
   "Demand & Forecast": "/planning/forecast",
+  "Material requirement": "/planning/materials",
+  "Material shortage": "/planning/shortages",
   "MRP & Materials": "/planning/mrp",
   Recommendations: "/planning/recommendations/purchase",
   "Capacity Planning": "/planning/capacity",
+  "Workforce capacity": "/planning/capacity/workforce",
   "Calendar & Schedule": "/planning/calendar",
+  Schedule: "/planning/schedule",
   "Shifts & Allocation": "/planning/shifts",
+  "Machine allocation": "/planning/allocation",
   "Priority & Approval": "/planning/priority",
+  "Planning approval": "/planning/approval",
   "Scenarios & Variance": "/planning/scenarios",
+  "Forecast vs actual": "/planning/reports/accuracy",
+  "Material planning": "/planning/material-planning",
+  "Planning variance": "/planning/variance",
   Reports: "/planning/reports",
+};
+
+const machineChildPaths: Record<string, string> = {
+  Overview: "/machines",
+  "Machine Master": "/machines/list",
+  "Capacity & Allocation": "/machines/capacity",
+  "Runtime & Utilization": "/machines/runtime",
+  "Downtime & Breakdown": "/machines/downtime",
+  Maintenance: "/machines/maintenance",
+  "Cost & OEE": "/machines/cost",
+  "Performance & History": "/machines/performance",
+  Analytics: "/machines/analytics",
 };
 
 
@@ -264,15 +285,37 @@ function isProductionChildActive(label: string, pathname: string) {
 function isPlanningChildActive(label: string, pathname: string) {
   if (label === "Planning Overview") return pathname === "/planning";
   if (label === "Demand & Forecast") return pathname === "/planning/forecast" || pathname === "/planning/demand" || pathname.startsWith("/planning/requirements");
-  if (label === "MRP & Materials") return pathname === "/planning/mrp" || pathname.startsWith("/planning/mrp/") || pathname === "/planning/materials" || pathname === "/planning/shortages" || pathname === "/planning/material-planning";
+  if (label === "Material requirement") return pathname === "/planning/materials";
+  if (label === "Material shortage") return pathname === "/planning/shortages";
+  if (label === "MRP & Materials") return pathname === "/planning/mrp" || pathname.startsWith("/planning/mrp/");
   if (label === "Recommendations") return pathname.startsWith("/planning/recommendations/");
-  if (label === "Capacity Planning") return pathname === "/planning/capacity" || pathname.startsWith("/planning/capacity/") || pathname === "/planning/reports/utilization";
-  if (label === "Calendar & Schedule") return pathname === "/planning/calendar" || pathname === "/planning/schedule";
-  if (label === "Shifts & Allocation") return pathname === "/planning/shifts" || pathname === "/planning/allocation";
-  if (label === "Priority & Approval") return pathname === "/planning/priority" || pathname === "/planning/approval";
-  if (label === "Scenarios & Variance") return pathname === "/planning/scenarios" || pathname === "/planning/variance" || pathname === "/planning/reports/accuracy";
+  if (label === "Capacity Planning") return pathname === "/planning/capacity" || pathname === "/planning/capacity/machines" || pathname === "/planning/reports/utilization";
+  if (label === "Workforce capacity") return pathname === "/planning/capacity/workforce";
+  if (label === "Calendar & Schedule") return pathname === "/planning/calendar";
+  if (label === "Schedule") return pathname === "/planning/schedule";
+  if (label === "Shifts & Allocation") return pathname === "/planning/shifts";
+  if (label === "Machine allocation") return pathname === "/planning/allocation";
+  if (label === "Priority & Approval") return pathname === "/planning/priority";
+  if (label === "Planning approval") return pathname === "/planning/approval";
+  if (label === "Scenarios & Variance") return pathname === "/planning/scenarios";
+  if (label === "Forecast vs actual") return pathname === "/planning/reports/accuracy";
+  if (label === "Material planning") return pathname === "/planning/material-planning";
+  if (label === "Planning variance") return pathname === "/planning/variance";
   if (label === "Reports") return pathname === "/planning/reports";
   return pathname === planningChildPaths[label];
+}
+
+function isMachineChildActive(label: string, pathname: string) {
+  if (label === "Overview") return pathname === "/machines";
+  if (label === "Machine Master") return pathname === "/machines/list" || pathname === "/machines/new" || pathname === "/machines/categories" || (/^\/machines\/[^/]+(?:\/edit)?$/.test(pathname) && !["capacity", "allocation", "runtime", "utilization", "downtime", "breakdowns", "maintenance", "cost", "oee", "performance", "history", "analytics"].includes(pathname.split("/")[2] ?? ""));
+  if (label === "Capacity & Allocation") return pathname === "/machines/capacity" || pathname === "/machines/allocation";
+  if (label === "Runtime & Utilization") return pathname === "/machines/runtime" || pathname === "/machines/utilization";
+  if (label === "Downtime & Breakdown") return pathname === "/machines/downtime" || pathname.startsWith("/machines/breakdowns");
+  if (label === "Maintenance") return pathname === "/machines/maintenance" || pathname.startsWith("/machines/maintenance/");
+  if (label === "Cost & OEE") return pathname === "/machines/cost" || pathname === "/machines/oee";
+  if (label === "Performance & History") return pathname === "/machines/performance" || pathname === "/machines/history";
+  if (label === "Analytics") return pathname === "/machines/analytics";
+  return pathname === machineChildPaths[label];
 }
 
 function isProcurementChildActive(label: string, pathname: string) {
@@ -342,27 +385,38 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
   const isImportPage = section === "imports" || pathname === "/imports" || pathname.startsWith("/imports/");
   const isProductionPage = section === "production" || pathname === "/production" || pathname.startsWith("/production/");
   const isPlanningPage = section === "planning" || pathname === "/planning" || pathname.startsWith("/planning/");
+  const isMachinePage = section === "machines" || pathname === "/machines" || pathname.startsWith("/machines/");
   const isOrganizationReferencePage = pathname === "/" || isCompaniesPage || isBranchesPage || isFactoriesPage || isDepartmentsPage || isDesignationsPage || isFiscalYearsPage || isFinancialPeriodsPage || isSystemSettingsPage || isAuditLogPage;
-  const [expandedGroup, setExpandedGroup] = useState<string | null>(isPlanningPage ? "Planning & MRP" : isProductionPage ? "Production" : isImportPage ? "Import" : isProcurementPage ? "Procurement" : isBomPage ? "BOM & Recipes" : isRawMaterialPage ? "Raw Materials" : isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(isMachinePage ? "Machines" : isPlanningPage ? "Planning & MRP" : isProductionPage ? "Production" : isImportPage ? "Import" : isProcurementPage ? "Procurement" : isBomPage ? "BOM & Recipes" : isRawMaterialPage ? "Raw Materials" : isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
   const referenceGroups = [
     "Organization",
+    "Users & Access",
     "Products & Master Data",
     "Raw Materials",
+    "BOM & Recipes",
     "Procurement",
+    "Import",
     "Production",
+    "Planning & MRP",
     "Warehouse & Inventory",
     "Accounting & Finance",
   ];
-  const userAccessGroups = ["Users & Access", "Organization", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Import", "Production", "Warehouse & Inventory", "Accounting & Finance"];
-  const productMasterGroups = ["Products & Master Data", "Organization", "Users & Access", "Raw Materials", "BOM & Recipes", "Procurement", "Import", "Production", "Warehouse & Inventory", "Accounting & Finance"];
-  const rawMaterialGroups = ["Raw Materials", "Organization", "Users & Access", "Products & Master Data", "BOM & Recipes", "Procurement", "Import", "Production", "Warehouse & Inventory", "Accounting & Finance"];
-  const bomGroups = ["BOM & Recipes", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "Procurement", "Import", "Production", "Warehouse & Inventory", "Accounting & Finance"];
-  const procurementGroups = ["Procurement", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Import", "Production", "Warehouse & Inventory", "Accounting & Finance"];
-  const importGroups = ["Import", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Production", "Warehouse & Inventory", "Accounting & Finance"];
-  const productionGroups = ["Production", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Import", "Warehouse & Inventory", "Accounting & Finance"];
+  const userAccessGroups = ["Users & Access", "Organization", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Import", "Production", "Planning & MRP", "Warehouse & Inventory", "Accounting & Finance"];
+  const productMasterGroups = ["Products & Master Data", "Organization", "Users & Access", "Raw Materials", "BOM & Recipes", "Procurement", "Import", "Production", "Planning & MRP", "Warehouse & Inventory", "Accounting & Finance"];
+  const rawMaterialGroups = ["Raw Materials", "Organization", "Users & Access", "Products & Master Data", "BOM & Recipes", "Procurement", "Import", "Production", "Planning & MRP", "Warehouse & Inventory", "Accounting & Finance"];
+  const bomGroups = ["BOM & Recipes", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "Procurement", "Import", "Production", "Planning & MRP", "Warehouse & Inventory", "Accounting & Finance"];
+  const procurementGroups = ["Procurement", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Import", "Production", "Planning & MRP", "Warehouse & Inventory", "Accounting & Finance"];
+  const importGroups = ["Import", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Production", "Planning & MRP", "Warehouse & Inventory", "Accounting & Finance"];
+  const productionGroups = ["Production", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Import", "Planning & MRP", "Warehouse & Inventory", "Accounting & Finance"];
   const planningGroups = ["Planning & MRP", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Import", "Production", "Machines", "Warehouse & Inventory", "Accounting & Finance"];
-  const visibleGroups = isPlanningPage
+  const machineGroups = ["Machines", "Organization", "Users & Access", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Import", "Production", "Planning & MRP", "Molds", "Warehouse & Inventory", "Accounting & Finance"];
+  const visibleGroups = isMachinePage
+    ? machineGroups.flatMap((label) => {
+        const group = navigationGroups.find((item) => item.label === label);
+        return group ? [group] : [];
+      })
+    : isPlanningPage
     ? planningGroups.flatMap((label) => {
         const group = navigationGroups.find((item) => item.label === label);
         return group ? [group] : [];
@@ -416,6 +470,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
     Import: "Import Management",
     "Planning & MRP": "Production Planning & MRP",
     Machines: "Machine Management",
+    Molds: "Mold Management",
   };
   const referenceChildLabels: Record<string, string> = {
     "Fiscal Years": "Fiscal years",
@@ -456,15 +511,17 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
 
           {visibleGroups.map((group, index) => {
             const isExpanded = expandedGroup === group.label;
-            const isCurrentGroup = isPlanningPage ? group.label === "Planning & MRP" : isProductionPage ? group.label === "Production" : isImportPage ? group.label === "Import" : isProcurementPage ? group.label === "Procurement" : isBomPage ? group.label === "BOM & Recipes" : isRawMaterialPage ? group.label === "Raw Materials" : isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
+            const isCurrentGroup = isMachinePage ? group.label === "Machines" : isPlanningPage ? group.label === "Planning & MRP" : isProductionPage ? group.label === "Production" : isImportPage ? group.label === "Import" : isProcurementPage ? group.label === "Procurement" : isBomPage ? group.label === "BOM & Recipes" : isRawMaterialPage ? group.label === "Raw Materials" : isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
             const submenuId = `nav-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage || isRawMaterialPage || isBomPage || isProcurementPage || isImportPage || isProductionPage || isPlanningPage;
+            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage || isRawMaterialPage || isBomPage || isProcurementPage || isImportPage || isProductionPage || isPlanningPage || isMachinePage;
             const groupLabel = isRawMaterialPage && group.label === "Procurement"
               ? "Purchase Management"
               : usesReferenceLabels
                 ? (referenceLabels[group.label] ?? group.label)
                 : group.label;
-            const children = group.label === "Planning & MRP" && isPlanningPage
+            const children = group.label === "Machines" && isMachinePage
+              ? Object.keys(machineChildPaths)
+              : group.label === "Planning & MRP"
               ? Object.keys(planningChildPaths)
               : group.label === "Production" && isProductionPage
               ? Object.keys(productionChildPaths)
@@ -521,6 +578,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                         || (isImportPage && group.label === "Import" && isImportChildActive(label, pathname))
                         || (isProductionPage && group.label === "Production" && isProductionChildActive(label, pathname))
                         || (isPlanningPage && group.label === "Planning & MRP" && isPlanningChildActive(label, pathname))
+                        || (isMachinePage && group.label === "Machines" && isMachineChildActive(label, pathname))
                         || (isProductMasterPage && group.label === "Products & Master Data" && isProductChildActive(label, pathname));
                       const href = group.label === "Users & Access" && label === "Overview"
                         ? "/user-access"
@@ -560,6 +618,8 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                                   ? productionChildPaths[label]
                                 : group.label === "Planning & MRP" && planningChildPaths[label]
                                   ? planningChildPaths[label]
+                                : group.label === "Machines" && machineChildPaths[label]
+                                  ? machineChildPaths[label]
                             : null;
 
                       if (href) {
