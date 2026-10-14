@@ -399,6 +399,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
     "Import",
     "Production",
     "Planning & MRP",
+    "Machines",
     "Warehouse & Inventory",
     "Accounting & Finance",
   ];
