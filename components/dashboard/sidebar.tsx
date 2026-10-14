@@ -255,6 +255,24 @@ const machineChildPaths: Record<string, string> = {
   Analytics: "/machines/analytics",
 };
 
+const machineModuleChildPaths: Record<string, string> = {
+  "Machine Dashboard": "/machines",
+  Machines: "/machines/list",
+  "Machine Categories": "/machines/categories",
+  "Machine Capacity": "/machines/capacity",
+  "Machine Allocation": "/machines/allocation",
+  Runtime: "/machines/runtime",
+  Utilization: "/machines/utilization",
+  Downtime: "/machines/downtime",
+  Breakdown: "/machines/breakdowns",
+  Maintenance: "/machines/maintenance",
+  "Maintenance Schedule": "/machines/maintenance/schedule",
+  "Machine Cost": "/machines/cost",
+  OEE: "/machines/oee",
+  Performance: "/machines/performance",
+  "Machine History": "/machines/history",
+};
+
 
 function isImportChildActive(label: string, pathname: string) {
   if (label === "Overview") return pathname === "/imports";
@@ -619,8 +637,8 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                                   ? productionChildPaths[label]
                                 : group.label === "Planning & MRP" && planningChildPaths[label]
                                   ? planningChildPaths[label]
-                                : group.label === "Machines" && machineChildPaths[label]
-                                  ? machineChildPaths[label]
+                                : group.label === "Machines" && (machineChildPaths[label] || machineModuleChildPaths[label])
+                                  ? (machineChildPaths[label] || machineModuleChildPaths[label])
                             : null;
 
                       if (href) {
