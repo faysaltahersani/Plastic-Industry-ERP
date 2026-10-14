@@ -246,12 +246,20 @@ const planningChildPaths: Record<string, string> = {
 const machineChildPaths: Record<string, string> = {
   Overview: "/machines",
   "Machine Master": "/machines/list",
+  "Machine Category": "/machines/categories",
   "Capacity & Allocation": "/machines/capacity",
+  "Machine Allocation": "/machines/allocation",
   "Runtime & Utilization": "/machines/runtime",
+  "Machine Utilization": "/machines/utilization",
   "Downtime & Breakdown": "/machines/downtime",
+  "Breakdown List": "/machines/breakdowns",
+  "Breakdown Details": "/machines/breakdowns/BD-2026-0188",
   Maintenance: "/machines/maintenance",
+  "Maintenance Schedule": "/machines/maintenance/schedule",
   "Cost & OEE": "/machines/cost",
+  "Machine OEE": "/machines/oee",
   "Performance & History": "/machines/performance",
+  "Machine History": "/machines/history",
   Analytics: "/machines/analytics",
 };
 
@@ -326,13 +334,21 @@ function isPlanningChildActive(label: string, pathname: string) {
 
 function isMachineChildActive(label: string, pathname: string) {
   if (label === "Overview") return pathname === "/machines";
-  if (label === "Machine Master") return pathname === "/machines/list" || pathname === "/machines/new" || pathname === "/machines/categories" || (/^\/machines\/[^/]+(?:\/edit)?$/.test(pathname) && !["capacity", "allocation", "runtime", "utilization", "downtime", "breakdowns", "maintenance", "cost", "oee", "performance", "history", "analytics"].includes(pathname.split("/")[2] ?? ""));
-  if (label === "Capacity & Allocation") return pathname === "/machines/capacity" || pathname === "/machines/allocation";
-  if (label === "Runtime & Utilization") return pathname === "/machines/runtime" || pathname === "/machines/utilization";
-  if (label === "Downtime & Breakdown") return pathname === "/machines/downtime" || pathname.startsWith("/machines/breakdowns");
-  if (label === "Maintenance") return pathname === "/machines/maintenance" || pathname.startsWith("/machines/maintenance/");
-  if (label === "Cost & OEE") return pathname === "/machines/cost" || pathname === "/machines/oee";
-  if (label === "Performance & History") return pathname === "/machines/performance" || pathname === "/machines/history";
+  if (label === "Machine Master") return pathname === "/machines/list" || pathname === "/machines/new" || (/^\/machines\/[^/]+(?:\/edit)?$/.test(pathname) && !["capacity", "allocation", "runtime", "utilization", "downtime", "breakdowns", "maintenance", "cost", "oee", "performance", "history", "analytics", "categories"].includes(pathname.split("/")[2] ?? ""));
+  if (label === "Machine Category") return pathname === "/machines/categories";
+  if (label === "Capacity & Allocation") return pathname === "/machines/capacity";
+  if (label === "Machine Allocation") return pathname === "/machines/allocation";
+  if (label === "Runtime & Utilization") return pathname === "/machines/runtime";
+  if (label === "Machine Utilization") return pathname === "/machines/utilization";
+  if (label === "Downtime & Breakdown") return pathname === "/machines/downtime";
+  if (label === "Breakdown List") return pathname === "/machines/breakdowns";
+  if (label === "Breakdown Details") return pathname.startsWith("/machines/breakdowns/");
+  if (label === "Maintenance") return pathname === "/machines/maintenance";
+  if (label === "Maintenance Schedule") return pathname === "/machines/maintenance/schedule";
+  if (label === "Cost & OEE") return pathname === "/machines/cost";
+  if (label === "Machine OEE") return pathname === "/machines/oee";
+  if (label === "Performance & History") return pathname === "/machines/performance";
+  if (label === "Machine History") return pathname === "/machines/history";
   if (label === "Analytics") return pathname === "/machines/analytics";
   return pathname === machineChildPaths[label];
 }
