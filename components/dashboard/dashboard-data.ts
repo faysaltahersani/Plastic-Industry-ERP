@@ -117,8 +117,8 @@ export const navigationGroups: NavigationGroup[] = [
     label: "Machines",
     icon: "gear",
     children: [
-      "Machine Dashboard", "Machines", "Machine Categories", "Machine Capacity", "Machine Allocation", "Runtime",
-      "Utilization", "Downtime", "Breakdown", "Maintenance", "Maintenance Schedule", "Machine Cost", "OEE",
+      "Machine Dashboard", "Machines", "Machine Category", "Machine Capacity", "Machine Allocation", "Runtime",
+      "Machine Utilization", "Downtime", "Breakdown List", "Breakdown Details", "Maintenance", "Maintenance Schedule", "Machine Cost", "Machine OEE",
       "Performance", "Machine History",
     ],
   },
