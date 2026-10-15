@@ -580,6 +580,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
     "Machines",
     "Molds",
     "Warehouse & Inventory",
+    "Quality Control",
     "Accounting & Finance",
   ];
   const userAccessGroups = ["Users & Access", "Organization", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Import", "Production", "Planning & MRP", "Warehouse & Inventory", "Accounting & Finance"];
@@ -719,7 +720,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
               : usesReferenceLabels
                 ? (referenceLabels[group.label] ?? group.label)
                 : group.label;
-            const children = group.label === "Quality Control" && isQualityPage
+            const children = group.label === "Quality Control"
               ? Object.keys(qualityChildPaths)
               : group.label === "Warehouse & Inventory" && isWarehousePage
               ? Object.keys(warehouseChildPaths)
