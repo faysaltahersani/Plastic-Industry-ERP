@@ -362,19 +362,28 @@ const warehouseModuleChildPaths: Record<string, string> = {
 const qualityChildPaths: Record<string, string> = {
   Overview: "/quality-control",
   Standards: "/quality-control/standards",
+  "Test parameter": "/quality-control/parameters",
   Planning: "/quality-control/planning",
   "Incoming QC": "/quality-control/incoming",
+  "Raw material QC": "/quality-control/incoming/material",
   Samples: "/quality-control/samples/QC-S-0418",
+  "Sample collection": "/quality-control/samples/new",
   Laboratory: "/quality-control/laboratory",
   "Production checks": "/quality-control/production",
   "Finished goods": "/quality-control/finished-goods",
   Disposition: "/quality-control/approvals",
+  "QC rejection": "/quality-control/rejections",
+  "QC hold": "/quality-control/holds",
+  "QC release": "/quality-control/releases/REL-2026-0116",
   Defects: "/quality-control/defects",
+  "Defect category": "/quality-control/defects/categories",
   "Corrective action": "/quality-control/rework",
   Complaints: "/quality-control/complaints",
   "Supplier management": "/quality-control/suppliers",
   Certificates: "/quality-control/certificates",
+  COA: "/quality-control/certificates/COA-2026-0116",
   History: "/quality-control/history",
+  "Quality trend": "/quality-control/analytics/trend",
   Analytics: "/quality-control/analytics",
 };
 
@@ -475,21 +484,30 @@ function isWarehouseChildActive(label: string, pathname: string) {
 
 function isQualityChildActive(label: string, pathname: string) {
   if (label === "Overview") return pathname === "/quality-control";
-  if (label === "Standards") return pathname.startsWith("/quality-control/standards") || pathname.startsWith("/quality-control/parameters");
+  if (label === "Standards") return pathname.startsWith("/quality-control/standards");
+  if (label === "Test parameter") return pathname.startsWith("/quality-control/parameters");
   if (label === "Planning") return pathname.startsWith("/quality-control/planning");
-  if (label === "Incoming QC") return pathname.startsWith("/quality-control/incoming");
-  if (label === "Samples") return pathname.startsWith("/quality-control/samples");
+  if (label === "Incoming QC") return pathname.startsWith("/quality-control/incoming") && !pathname.startsWith("/quality-control/incoming/material");
+  if (label === "Raw material QC") return pathname.startsWith("/quality-control/incoming/material");
+  if (label === "Samples") return pathname.startsWith("/quality-control/samples") && !pathname.startsWith("/quality-control/samples/new");
+  if (label === "Sample collection") return pathname.startsWith("/quality-control/samples/new");
   if (label === "Laboratory") return pathname.startsWith("/quality-control/laboratory");
   if (label === "Production checks") return pathname.startsWith("/quality-control/production");
   if (label === "Finished goods") return pathname.startsWith("/quality-control/finished-goods");
-  if (label === "Disposition") return ["/quality-control/approvals", "/quality-control/rejections", "/quality-control/holds", "/quality-control/releases"].some((prefix) => pathname.startsWith(prefix));
-  if (label === "Defects") return pathname.startsWith("/quality-control/defects");
+  if (label === "Disposition") return pathname.startsWith("/quality-control/approvals");
+  if (label === "QC rejection") return pathname.startsWith("/quality-control/rejections");
+  if (label === "QC hold") return pathname.startsWith("/quality-control/holds");
+  if (label === "QC release") return pathname.startsWith("/quality-control/releases");
+  if (label === "Defects") return pathname.startsWith("/quality-control/defects") && !pathname.startsWith("/quality-control/defects/categories");
+  if (label === "Defect category") return pathname.startsWith("/quality-control/defects/categories");
   if (label === "Corrective action") return pathname.startsWith("/quality-control/rework");
   if (label === "Complaints") return pathname.startsWith("/quality-control/complaints");
   if (label === "Supplier management") return pathname.startsWith("/quality-control/suppliers");
-  if (label === "Certificates") return pathname.startsWith("/quality-control/certificates");
+  if (label === "Certificates") return pathname.startsWith("/quality-control/certificates") && !pathname.startsWith("/quality-control/certificates/COA");
+  if (label === "COA") return pathname.startsWith("/quality-control/certificates/COA");
   if (label === "History") return pathname.startsWith("/quality-control/history");
-  if (label === "Analytics") return pathname.startsWith("/quality-control/analytics");
+  if (label === "Quality trend") return pathname.startsWith("/quality-control/analytics/trend");
+  if (label === "Analytics") return pathname === "/quality-control/analytics";
   return pathname === qualityChildPaths[label];
 }
 
