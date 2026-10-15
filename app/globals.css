@@ -9715,3 +9715,191 @@ td:last-child { width: 70px; text-align: center; }
   .machine-stage-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .machine-oee-layout { grid-template-columns: 1fr; }
 }
+/* Mold management */
+.mold-main { padding-bottom: 46px; }
+.mold-main .company-summary-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mold-main .company-summary-card { min-width: 0; }
+.mold-dashboard-grid { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(260px, .8fr); gap: 14px; }
+.mold-dashboard-grid > .mold-panel { min-width: 0; }
+.mold-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mold-card-grid > a { position: relative; min-width: 0; overflow: hidden; }
+.mold-card-grid .mold-photo { height: 126px; object-fit: cover; background: #eef5fb; }
+.mold-card-grid > a > strong { min-height: 35px; }
+.mold-product-thumb { position: absolute; top: 98px; right: 14px; width: 42px; height: 42px; object-fit: contain; padding: 4px; border: 1px solid #d7e4f3; border-radius: 10px; background: rgba(255,255,255,.92); }
+.mold-life-line { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; margin-top: 8px; }
+.mold-life-line > i { display: block; height: 5px; overflow: hidden; border-radius: 99px; background: #e5edf7; }
+.mold-life-line > i > b { display: block; height: 100%; border-radius: inherit; background: #6c63e7; }
+.mold-life-line em { font-size: 10px; font-style: normal; color: #7186a6; }
+.mold-donut { --fill: 82.4%; width: 176px; aspect-ratio: 1; margin: 22px auto 18px; border-radius: 50%; background: conic-gradient(#2e91e8 var(--fill), #25bea5 0 91%, #ff9f40 0); display: grid; place-content: center; text-align: center; position: relative; }
+.mold-donut::after { content: ""; position: absolute; inset: 30px; border-radius: 50%; background: #fff; }
+.mold-donut strong, .mold-donut span { position: relative; z-index: 1; }
+.mold-donut strong { font-size: 29px; color: #002d69; }
+.mold-donut span { font-size: 11px; color: #7285a4; }
+.mold-donut.multi { background: conic-gradient(#2e91e8 0 37.5%, #25bea5 0 77%, #7650e7 0 95.8%, #ff9f40 0); }
+.mold-legend { border-top: 1px solid #dfe8f3; padding-top: 12px; display: grid; gap: 9px; }
+.mold-legend span { display: grid; grid-template-columns: 8px 1fr auto; align-items: center; gap: 8px; color: #436189; font-size: 12px; }
+.mold-legend i { width: 8px; height: 8px; border-radius: 50%; background: #2e91e8; }
+.mold-legend span:nth-child(2) i { background: #25bea5; }
+.mold-legend span:nth-child(3) i { background: #7650e7; }
+.mold-legend span:nth-child(4) i { background: #ff9f40; }
+.mold-legend b { color: #002d69; }
+.mold-full-button { width: 100%; justify-content: center; margin-top: 14px; }
+.mold-bottom-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mold-bottom-stats article { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 10px; min-height: 66px; padding: 10px 13px; border: 1px solid #d4e1ef; border-radius: 9px; background: #fff; }
+.mold-bottom-stats article > span { width: 36px; height: 36px; display: grid; place-content: center; border-radius: 8px; color: #087dec; background: #e6f2ff; }
+.mold-bottom-stats div { display: grid; gap: 3px; }
+.mold-bottom-stats strong { font-size: 12px; color: #002d69; }
+.mold-bottom-stats small { font-size: 10px; color: #7186a6; }
+.mold-bottom-stats article > b { font-size: 11px; color: #006be7; }
+.mold-table .mold-photo, .mold-identity .mold-photo { object-fit: cover; background: #edf3f9; }
+.mold-table td { height: 72px; }
+.mold-panel + .mold-panel, .mold-panel + .machine-two-column, .machine-two-column + .mold-panel, .mold-panel + .mold-bottom-stats, .mold-bottom-stats + .mold-panel { margin-top: 12px; }
+.mold-type-gallery a { min-height: 178px; }
+.mold-type-gallery img { height: 130px; object-fit: cover; background: #edf3f9; }
+.mold-cavity-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.mold-cavity-grid article, .mold-cavity-grid button { display: grid; gap: 5px; padding: 14px 10px; border: 1px solid #cfdfef; border-radius: 9px; background: #f7fbff; text-align: left; color: #003879; }
+.mold-cavity-grid span { font-size: 10px; font-weight: 800; color: #55759e; }
+.mold-cavity-grid strong { font-size: 15px; }
+.mold-cavity-grid small { font-size: 10px; color: #7990ae; }
+.mold-cavity-grid.is-large button { cursor: pointer; min-height: 92px; }
+.mold-cavity-grid button.is-active { border-color: #147ceb; box-shadow: 0 0 0 2px rgba(20,124,235,.1); background: #edf6ff; }
+.mold-cavity-grid button.is-watch { border-color: #f0bd6b; background: #fff9ee; }
+.mold-wide-photo { object-fit: cover; object-position: center; height: 172px; margin-top: 14px; }
+.mold-life-hero { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 18px; }
+.mold-life-hero .mold-donut { margin: 4px auto; }
+.status-in-production, .status-available, .status-good, .status-recorded, .status-running { color: #008f65; background: #e4f7ef; }
+.status-maintenance-due, .status-due, .status-watch, .status-planned, .status-scheduled, .status-draft { color: #c77a00; background: #fff0da; }
+.status-under-repair, .status-repair, .status-in-progress { color: #e04d64; background: #ffe8ed; }
+.mold-main .filter-button select { appearance: none; }
+
+@media (max-width: 1250px) {
+  .mold-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mold-dashboard-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 899px) {
+  .mold-main .company-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mold-bottom-stats { grid-template-columns: 1fr; }
+  .mold-life-hero { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 620px) {
+  .mold-main .company-summary-grid, .mold-card-grid, .mold-cavity-grid { grid-template-columns: 1fr; }
+  .mold-main .company-heading-actions, .mold-main .page-filters { width: 100%; }
+  .mold-main .filter-button { flex: 1; }
+}
+
+/* Warehouse & inventory */
+.warehouse-main { padding-bottom: 46px; }
+.warehouse-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.warehouse-summary .company-summary-card { min-width: 0; }
+.warehouse-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(330px, .9fr); gap: 12px; }
+.warehouse-panel { min-width: 0; overflow: hidden; }
+.warehouse-panel + .warehouse-panel,
+.warehouse-panel + .machine-two-column,
+.machine-two-column + .warehouse-panel,
+.warehouse-panel + .warehouse-bottom-stats,
+.warehouse-bottom-stats + .warehouse-panel,
+.warehouse-dashboard-grid + .machine-two-column,
+.machine-two-column + .machine-two-column { margin-top: 12px; }
+.warehouse-image-hero { display: grid; grid-template-columns: minmax(190px, 1.05fr) minmax(180px, .95fr); min-height: 142px; overflow: hidden; margin: 8px 0 12px; border: 1px solid #d7e4ef; border-radius: 9px; background: #f4f9fd; }
+.warehouse-image-hero > img { width: 100%; height: 100%; min-height: 142px; object-fit: cover; }
+.warehouse-image-hero > div { display: grid; align-content: center; gap: 7px; padding: 14px; }
+.warehouse-image-hero small { color: #7690b2; font-size: 8px; }
+.warehouse-image-hero h3 { margin: 0; color: #0a376e; font-size: 13px; }
+.warehouse-image-hero p { margin: 0; color: #7189aa; font-size: 8px; line-height: 1.5; }
+.warehouse-image-hero > div > span { display: flex; flex-wrap: wrap; gap: 6px; }
+.warehouse-health { display: grid; grid-template-columns: 165px minmax(0, 1fr); align-items: center; gap: 12px; }
+.warehouse-health .mold-donut { width: 136px; margin: 8px auto; border-width: 0; }
+.warehouse-health .mold-donut::after { inset: 24px; }
+.warehouse-health .mold-donut strong { font-size: 22px; }
+.warehouse-table { min-width: 900px; }
+.warehouse-table tbody tr.is-clickable { cursor: pointer; transition: background .15s ease, box-shadow .15s ease; }
+.warehouse-table tbody tr.is-clickable:hover,
+.warehouse-table tbody tr.is-clickable:focus-visible { background: #edf7ff; box-shadow: inset 3px 0 #0a7cf0; outline: 0; }
+.warehouse-item { display: flex; min-width: 190px; align-items: center; gap: 9px; }
+.warehouse-item img { width: 44px; height: 40px; flex: 0 0 auto; border: 1px solid #d7e3ee; border-radius: 7px; object-fit: cover; background: #edf4f9; }
+.warehouse-item > span { display: grid; min-width: 0; gap: 3px; }
+.warehouse-item strong { overflow: hidden; color: #0b376e; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.warehouse-item small { color: #7892b5; font-size: 7px; }
+.warehouse-bars { display: grid; gap: 10px; margin: 11px 0; }
+.warehouse-bars article { display: grid; grid-template-columns: minmax(92px, .75fr) minmax(120px, 1.6fr) 70px; align-items: center; gap: 9px; color: #49678d; font-size: 8px; }
+.warehouse-bars article > i { display: block; height: 7px; overflow: hidden; border-radius: 99px; background: #e5ecf4; }
+.warehouse-bars article > i > b { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #188aeb, #2fc1a6); }
+.warehouse-bars article > strong { color: #0c3a72; font-size: 8px; text-align: right; }
+.warehouse-chart { height: 178px; }
+.warehouse-actions { display: grid; }
+.warehouse-actions article { display: flex; min-height: 50px; align-items: center; gap: 9px; padding: 7px 1px; border-bottom: 1px solid #e1eaf3; }
+.warehouse-actions article > i { width: 8px; height: 8px; flex: 0 0 auto; border: 2px solid #35c0a5; border-radius: 50%; }
+.warehouse-actions article > span { display: grid; min-width: 0; flex: 1; gap: 3px; }
+.warehouse-actions strong { overflow: hidden; color: #103a71; font-size: 8.5px; text-overflow: ellipsis; white-space: nowrap; }
+.warehouse-actions small { color: #7c93b4; font-size: 7px; }
+.warehouse-actions article > b { color: #0874df; font-size: 7.5px; white-space: nowrap; }
+.warehouse-notice { margin-top: 10px; }
+.warehouse-zone-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 10px 0; }
+.warehouse-zone-grid article { position: relative; display: grid; min-height: 78px; align-content: center; gap: 5px; overflow: hidden; padding: 11px; border: 1px solid #d6e3ef; border-radius: 8px; background: #f8fbff; }
+.warehouse-zone-grid article > b { color: #0874df; font-size: 8px; }
+.warehouse-zone-grid article > strong { color: #103a70; font-size: 9px; }
+.warehouse-zone-grid article > small { color: #7d94b5; font-size: 7px; }
+.warehouse-zone-grid article > i { position: absolute; bottom: 0; left: 0; height: 4px; max-width: 100%; background: linear-gradient(90deg, #1889e9, #2ec0a5); }
+.warehouse-stage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 10px 0; }
+.warehouse-stage > span { display: grid; min-height: 50px; place-items: center; gap: 4px; padding: 7px; border-radius: 7px; color: #7d93b3; background: #f0f4f8; font-size: 7.5px; text-align: center; }
+.warehouse-stage > span b { color: inherit; font-size: 8px; }
+.warehouse-stage > span.is-done { color: #078e68; background: #e1f6ed; }
+.warehouse-stage > span.is-active { color: #086fd4; background: #e4f1ff; box-shadow: inset 0 0 0 1px #9dcaff; }
+.warehouse-form-top .warehouse-image-hero,
+.warehouse-movement-top .warehouse-image-hero { grid-template-columns: 1fr; }
+.warehouse-form-top .warehouse-image-hero > img,
+.warehouse-movement-top .warehouse-image-hero > img { height: 170px; }
+.warehouse-photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.warehouse-photo-grid article { display: grid; min-width: 0; overflow: hidden; border: 1px solid #d5e2ee; border-radius: 8px; background: #fff; }
+.warehouse-photo-grid img { width: 100%; height: 128px; object-fit: cover; background: #edf4f9; }
+.warehouse-photo-grid strong { overflow: hidden; padding: 9px 9px 0; color: #0b376e; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.warehouse-photo-grid small { overflow: hidden; padding: 5px 9px 9px; color: #7891b2; font-size: 7px; text-overflow: ellipsis; white-space: nowrap; }
+.warehouse-family-top > .warehouse-panel { align-self: start; }
+.warehouse-progress { display: grid; gap: 9px; margin: 14px 0; }
+.warehouse-progress > b { display: flex; justify-content: space-between; gap: 10px; color: #103a70; font-size: 9px; }
+.warehouse-progress > b span { color: #0874df; }
+.warehouse-progress > i { height: 9px; overflow: hidden; border-radius: 99px; background: #e5ecf4; }
+.warehouse-progress > i > em { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #1889eb, #2fc1a6); }
+.warehouse-value-mix { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: center; gap: 12px; }
+.warehouse-network-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 10px 0 12px; }
+.warehouse-network-images img { width: 100%; height: 88px; border-radius: 7px; object-fit: cover; }
+.warehouse-bottom-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 12px; }
+.warehouse-bottom-stats article { grid-template-columns: 38px 1fr; }
+.warehouse-bottom-stats article > div { min-width: 0; }
+.warehouse-bottom-stats strong { overflow: hidden; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.warehouse-status.status-qc-controlled,
+.warehouse-status.status-released,
+.warehouse-status.status-ready,
+.warehouse-status.status-matched,
+.warehouse-status.status-complete,
+.warehouse-status.status-healthy { color: #078f67; background: #e2f6ee; }
+.warehouse-status.status-qc-hold,
+.warehouse-status.status-recount,
+.warehouse-status.status-review,
+.warehouse-status.status-near-full,
+.warehouse-status.status-low-balance { color: #c77b0c; background: #fff0dc; }
+
+@media (max-width: 1250px) {
+  .warehouse-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .warehouse-bottom-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 899px) {
+  .warehouse-dashboard-grid,
+  .warehouse-image-hero,
+  .warehouse-health,
+  .warehouse-value-mix { grid-template-columns: 1fr; }
+  .warehouse-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .warehouse-image-hero > img { height: min(38vw, 230px); }
+}
+
+@media (max-width: 620px) {
+  .warehouse-summary,
+  .warehouse-photo-grid,
+  .warehouse-zone-grid,
+  .warehouse-bottom-stats { grid-template-columns: 1fr; }
+  .warehouse-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .warehouse-bars article { grid-template-columns: 92px minmax(100px, 1fr) 56px; }
+}

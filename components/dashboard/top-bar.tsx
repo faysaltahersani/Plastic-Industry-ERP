@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Icon } from "@/components/icons";
 
 interface TopBarProps {
-  section?: "products" | "materials" | "bom" | "procurement" | "imports" | "production" | "planning" | "machines";
+  section?: "products" | "materials" | "bom" | "procurement" | "imports" | "production" | "planning" | "machines" | "molds" | "warehouse";
   onOpenMenu: () => void;
   onAction: (message: string) => void;
 }
@@ -22,6 +22,8 @@ export function TopBar({ section, onOpenMenu, onAction }: TopBarProps) {
   const isProductionPage = section === "production" || pathname === "/production" || pathname.startsWith("/production/");
   const isPlanningPage = section === "planning" || pathname === "/planning" || pathname.startsWith("/planning/");
   const isMachinePage = section === "machines" || pathname === "/machines" || pathname.startsWith("/machines/");
+  const isMoldPage = section === "molds" || pathname === "/molds" || pathname.startsWith("/molds/");
+  const isWarehousePage = section === "warehouse" || pathname === "/warehouse" || pathname.startsWith("/warehouse/");
   const [openMenu, setOpenMenu] = useState<"company" | "date" | "profile" | "notification" | null>(null);
   const [query, setQuery] = useState("");
 
@@ -47,8 +49,8 @@ export function TopBar({ section, onOpenMenu, onAction }: TopBarProps) {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            aria-label={isMachinePage ? "Search machine, asset, or breakdown" : isPlanningPage ? "Search forecast, MRP run, or schedule" : isProductionPage ? "Search order, batch, product, or machine" : isImportPage ? "Search LC, shipment, container, or PI" : isProcurementPage ? "Search supplier, PR, RFQ, or PO" : isUserAccessPage ? "Search users, roles, or permissions" : isBomPage ? "Search BOM, recipe, or product" : isRawMaterialPage ? "Search material, batch, or supplier" : isProductPage ? "Search product, SKU, or category" : "Search company, branch, factory, or setting"}
-            placeholder={isMachinePage ? "Search machine, asset, breakdown..." : isPlanningPage ? "Search forecast, MRP run, schedule..." : isProductionPage ? "Search order, batch, product, machine..." : isImportPage ? "Search LC, shipment, container, PI..." : isProcurementPage ? "Search supplier, PR, RFQ, PO..." : isUserAccessPage ? "Search users, roles, permissions..." : isBomPage ? "Search BOM, recipe, product..." : isRawMaterialPage ? "Search material, batch, supplier..." : isProductPage ? "Search product, SKU, category..." : "Search company, branch, factory, setting..."}
+            aria-label={isWarehousePage ? "Search SKU, warehouse, bin, batch, or document" : isMoldPage ? "Search molds, machines, products, or work orders" : isMachinePage ? "Search machine, asset, or breakdown" : isPlanningPage ? "Search forecast, MRP run, or schedule" : isProductionPage ? "Search order, batch, product, or machine" : isImportPage ? "Search LC, shipment, container, or PI" : isProcurementPage ? "Search supplier, PR, RFQ, or PO" : isUserAccessPage ? "Search users, roles, or permissions" : isBomPage ? "Search BOM, recipe, or product" : isRawMaterialPage ? "Search material, batch, or supplier" : isProductPage ? "Search product, SKU, or category" : "Search company, branch, factory, or setting"}
+            placeholder={isWarehousePage ? "Search SKU, warehouse, bin, batch or document..." : isMoldPage ? "Search molds, machines, products, work orders..." : isMachinePage ? "Search machine, asset, breakdown..." : isPlanningPage ? "Search forecast, MRP run, schedule..." : isProductionPage ? "Search order, batch, product, machine..." : isImportPage ? "Search LC, shipment, container, PI..." : isProcurementPage ? "Search supplier, PR, RFQ, PO..." : isUserAccessPage ? "Search users, roles, permissions..." : isBomPage ? "Search BOM, recipe, product..." : isRawMaterialPage ? "Search material, batch, supplier..." : isProductPage ? "Search product, SKU, category..." : "Search company, branch, factory, setting..."}
           />
           <kbd>Ctrl K</kbd>
         </form>
