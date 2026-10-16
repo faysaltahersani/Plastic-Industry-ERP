@@ -29,6 +29,9 @@ function materialCrop(name: string) {
   if (value.includes("hdpe blow")) return { src: "/raw-materials/polymer-sprite.png", viewBox: "714 322 148 149" };
   if (value.includes("blue masterbatch")) return { src: "/raw-materials/masterbatch-sprite.png", viewBox: "400 322 148 149" };
   if (value.includes("red masterbatch")) return { src: "/raw-materials/masterbatch-sprite.png", viewBox: "714 322 148 149" };
+  if (value.includes("rpet clear") || value.includes("clear pellets")) return { src: "/raw-materials/recycled-sprite.png", viewBox: "1028 322 148 149" };
+  if (value.includes("hdpe blue") || value.includes("hdpe mixed")) return { src: "/raw-materials/recycled-sprite.png", viewBox: "1342 322 148 149" };
+  if (value.includes("pp black")) return { src: "/raw-materials/recycled-sprite.png", viewBox: "714 322 148 149" };
   if (value.includes("flakes")) return { src: "/raw-materials/recycled-sprite.png", viewBox: "400 322 148 149" };
   if (value.includes("regrind")) return { src: "/raw-materials/recycled-sprite.png", viewBox: "714 322 148 149" };
   if (value.includes("color purge")) return { src: "/raw-materials/masterbatch-sprite.png", viewBox: "714 322 148 149" };
@@ -38,9 +41,9 @@ export function productImage(name: string) {
   const value = name.toLowerCase();
   if (value.includes("bottle cap")) return "/products/bottle-caps.png";
   if (value.includes("resin") || value.includes("polymer")) return "/raw-materials/polymer-sprite.png";
-  if (value.includes("stretch film") || value.includes("printed sleeve") || value.includes("carton")) return "/products/stretch-film.png";
-  if (value.includes("pet water bottle") || value.includes("pet bottle")) return "/products/pet-bottle.png";
-  if (value.includes("jerry") || value.includes("chemical can")) return "/products/chemical-can.png";
+  if (value.includes("stretch film") || value.includes("film trim") || value.includes("printed sleeve") || value.includes("carton")) return "/products/stretch-film.png";
+  if (value.includes("pet water bottle") || value.includes("pet bottle") || value.includes("pet clear")) return "/products/pet-bottle.png";
+  if (value.includes("jerry") || value.includes("chemical can") || value.includes("hdpe natural")) return "/products/chemical-can.png";
   if (value.includes("food container")) return "/products/food-container.png";
   if (value.includes("crate")) return "/products/storage-crate.png";
   if (value.includes("chair")) return "/products/molded-chair.png";

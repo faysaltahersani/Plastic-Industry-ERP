@@ -7,7 +7,7 @@ import { Icon } from "@/components/icons";
 import { navigationGroups } from "./dashboard-data";
 
 interface SidebarProps {
-  section?: "products" | "materials" | "bom" | "procurement" | "imports" | "production" | "planning" | "machines" | "molds" | "warehouse" | "quality";
+  section?: "products" | "materials" | "bom" | "procurement" | "imports" | "production" | "planning" | "machines" | "molds" | "warehouse" | "quality" | "scrap";
   mobileOpen: boolean;
   onClose: () => void;
   onAction: (message: string) => void;
@@ -387,6 +387,24 @@ const qualityChildPaths: Record<string, string> = {
   Analytics: "/quality-control/analytics",
 };
 
+const scrapChildPaths: Record<string, string> = {
+  Overview: "/scrap-recycling",
+  "Scrap register": "/scrap-recycling/scrap",
+  Capture: "/scrap-recycling/scrap/new",
+  Classification: "/scrap-recycling/categories",
+  Storage: "/scrap-recycling/warehouse",
+  Movements: "/scrap-recycling/transfers/ST-2026-0064",
+  Sales: "/scrap-recycling/sales",
+  "Material master": "/scrap-recycling/materials",
+  "Batch register": "/scrap-recycling/batches",
+  Operations: "/scrap-recycling/production",
+  Inventory: "/scrap-recycling/stock",
+  "Reuse planning": "/scrap-recycling/reuse",
+  Costing: "/scrap-recycling/costing",
+  Analytics: "/scrap-recycling/analytics/loss",
+  Reports: "/scrap-recycling/reports",
+};
+
 
 function isImportChildActive(label: string, pathname: string) {
   if (label === "Overview") return pathname === "/imports";
@@ -511,6 +529,25 @@ function isQualityChildActive(label: string, pathname: string) {
   return pathname === qualityChildPaths[label];
 }
 
+function isScrapChildActive(label: string, pathname: string) {
+  if (label === "Overview") return pathname === "/scrap-recycling";
+  if (label === "Scrap register") return pathname.startsWith("/scrap-recycling/scrap") && pathname !== "/scrap-recycling/scrap/new";
+  if (label === "Capture") return pathname === "/scrap-recycling/scrap/new";
+  if (label === "Classification") return pathname.startsWith("/scrap-recycling/categories");
+  if (label === "Storage") return pathname.startsWith("/scrap-recycling/warehouse");
+  if (label === "Movements") return pathname.startsWith("/scrap-recycling/transfers");
+  if (label === "Sales") return pathname.startsWith("/scrap-recycling/sales");
+  if (label === "Material master") return pathname.startsWith("/scrap-recycling/materials");
+  if (label === "Batch register") return pathname.startsWith("/scrap-recycling/batches");
+  if (label === "Operations") return pathname.startsWith("/scrap-recycling/production");
+  if (label === "Inventory") return pathname.startsWith("/scrap-recycling/stock");
+  if (label === "Reuse planning") return pathname.startsWith("/scrap-recycling/reuse");
+  if (label === "Costing") return pathname.startsWith("/scrap-recycling/costing");
+  if (label === "Analytics") return pathname.startsWith("/scrap-recycling/analytics");
+  if (label === "Reports") return pathname.startsWith("/scrap-recycling/reports");
+  return pathname === scrapChildPaths[label];
+}
+
 function isProcurementChildActive(label: string, pathname: string) {
   if (label === "Overview") return pathname === "/procurement";
   if (label === "Suppliers") return pathname.startsWith("/procurement/suppliers");
@@ -582,8 +619,9 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
   const isMoldPage = section === "molds" || pathname === "/molds" || pathname.startsWith("/molds/");
   const isWarehousePage = section === "warehouse" || pathname === "/warehouse" || pathname.startsWith("/warehouse/");
   const isQualityPage = section === "quality" || pathname === "/quality-control" || pathname.startsWith("/quality-control/");
+  const isScrapPage = section === "scrap" || pathname === "/scrap-recycling" || pathname.startsWith("/scrap-recycling/");
   const isOrganizationReferencePage = pathname === "/" || isCompaniesPage || isBranchesPage || isFactoriesPage || isDepartmentsPage || isDesignationsPage || isFiscalYearsPage || isFinancialPeriodsPage || isSystemSettingsPage || isAuditLogPage;
-  const [expandedGroup, setExpandedGroup] = useState<string | null>(isQualityPage ? "Quality Control" : isWarehousePage ? "Warehouse & Inventory" : isMoldPage ? "Molds" : isMachinePage ? "Machines" : isPlanningPage ? "Planning & MRP" : isProductionPage ? "Production" : isImportPage ? "Import" : isProcurementPage ? "Procurement" : isBomPage ? "BOM & Recipes" : isRawMaterialPage ? "Raw Materials" : isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(isScrapPage ? "Scrap & Recycling" : isQualityPage ? "Quality Control" : isWarehousePage ? "Warehouse & Inventory" : isMoldPage ? "Molds" : isMachinePage ? "Machines" : isPlanningPage ? "Planning & MRP" : isProductionPage ? "Production" : isImportPage ? "Import" : isProcurementPage ? "Procurement" : isBomPage ? "BOM & Recipes" : isRawMaterialPage ? "Raw Materials" : isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
   const referenceGroups = [
     "Organization",
@@ -599,6 +637,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
     "Molds",
     "Warehouse & Inventory",
     "Quality Control",
+    "Scrap & Recycling",
     "Accounting & Finance",
   ];
   const userAccessGroups = ["Users & Access", "Organization", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Import", "Production", "Planning & MRP", "Warehouse & Inventory", "Accounting & Finance"];
@@ -613,7 +652,13 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
   const moldGroups = ["Molds", "Organization", "Products & Master Data", "Raw Materials", "Production", "Machines"];
   const warehouseGroups = ["Warehouse & Inventory", "Organization", "Products & Master Data", "Production", "Machines", "Molds", "Quality Control"];
   const qualityGroups = ["Quality Control", "Organization", "Products & Master Data", "Production", "Machines", "Molds", "Warehouse & Inventory"];
-  const visibleGroups = isQualityPage
+  const scrapGroups = ["Scrap & Recycling", "Production", "Quality Control", "Raw Materials", "BOM & Recipes", "Warehouse & Inventory", "Accounting & Finance"];
+  const visibleGroups = isScrapPage
+    ? scrapGroups.flatMap((label) => {
+        const group = navigationGroups.find((item) => item.label === label);
+        return group ? [group] : [];
+      })
+    : isQualityPage
     ? qualityGroups.flatMap((label) => {
         const group = navigationGroups.find((item) => item.label === label);
         return group ? [group] : [];
@@ -690,6 +735,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
     Molds: "Mold Management",
     "Warehouse & Inventory": "Warehouse & Inventory",
     "Quality Control": "Quality Control (QA)",
+    "Scrap & Recycling": "Scrap & Recycling",
   };
   const referenceChildLabels: Record<string, string> = {
     "Fiscal Years": "Fiscal years",
@@ -730,15 +776,17 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
 
           {visibleGroups.map((group, index) => {
             const isExpanded = expandedGroup === group.label;
-            const isCurrentGroup = isQualityPage ? group.label === "Quality Control" : isWarehousePage ? group.label === "Warehouse & Inventory" : isMoldPage ? group.label === "Molds" : isMachinePage ? group.label === "Machines" : isPlanningPage ? group.label === "Planning & MRP" : isProductionPage ? group.label === "Production" : isImportPage ? group.label === "Import" : isProcurementPage ? group.label === "Procurement" : isBomPage ? group.label === "BOM & Recipes" : isRawMaterialPage ? group.label === "Raw Materials" : isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
+            const isCurrentGroup = isScrapPage ? group.label === "Scrap & Recycling" : isQualityPage ? group.label === "Quality Control" : isWarehousePage ? group.label === "Warehouse & Inventory" : isMoldPage ? group.label === "Molds" : isMachinePage ? group.label === "Machines" : isPlanningPage ? group.label === "Planning & MRP" : isProductionPage ? group.label === "Production" : isImportPage ? group.label === "Import" : isProcurementPage ? group.label === "Procurement" : isBomPage ? group.label === "BOM & Recipes" : isRawMaterialPage ? group.label === "Raw Materials" : isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
             const submenuId = `nav-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage || isRawMaterialPage || isBomPage || isProcurementPage || isImportPage || isProductionPage || isPlanningPage || isMachinePage || isMoldPage || isWarehousePage || isQualityPage;
+            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage || isRawMaterialPage || isBomPage || isProcurementPage || isImportPage || isProductionPage || isPlanningPage || isMachinePage || isMoldPage || isWarehousePage || isQualityPage || isScrapPage;
             const groupLabel = isRawMaterialPage && group.label === "Procurement"
               ? "Purchase Management"
               : usesReferenceLabels
                 ? (referenceLabels[group.label] ?? group.label)
                 : group.label;
-            const children = group.label === "Quality Control"
+            const children = group.label === "Scrap & Recycling"
+              ? Object.keys(scrapChildPaths)
+              : group.label === "Quality Control"
               ? Object.keys(qualityChildPaths)
               : group.label === "Warehouse & Inventory" && isWarehousePage
               ? Object.keys(warehouseChildPaths)
@@ -807,6 +855,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                         || (isMoldPage && group.label === "Molds" && isMoldChildActive(label, pathname))
                         || (isWarehousePage && group.label === "Warehouse & Inventory" && isWarehouseChildActive(label, pathname))
                         || (isQualityPage && group.label === "Quality Control" && isQualityChildActive(label, pathname))
+                        || (isScrapPage && group.label === "Scrap & Recycling" && isScrapChildActive(label, pathname))
                         || (isProductMasterPage && group.label === "Products & Master Data" && isProductChildActive(label, pathname));
                       const href = group.label === "Users & Access" && label === "Overview"
                         ? "/user-access"
@@ -854,6 +903,8 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                                   ? (warehouseChildPaths[label] || warehouseModuleChildPaths[label])
                                 : group.label === "Quality Control" && qualityChildPaths[label]
                                   ? qualityChildPaths[label]
+                                : group.label === "Scrap & Recycling" && scrapChildPaths[label]
+                                  ? scrapChildPaths[label]
                             : null;
 
                       if (href) {

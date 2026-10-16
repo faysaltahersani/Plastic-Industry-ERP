@@ -10127,3 +10127,55 @@ td:last-child { width: 70px; text-align: center; }
   .quality-heading-row .page-filters,
   .quality-heading-row .procurement-heading-button { width: 100%; }
 }
+
+/* Scrap & Recycling — screens 1–18 */
+.scrap-main { padding-bottom: 28px; background: #f4f9ff; }
+.scrap-heading-row { min-height: 80px; }
+.scrap-heading-row .page-heading h1 { font-size: 25px; }
+.scrap-heading-row .page-heading { min-width: 0; max-width: 100%; }
+.scrap-heading-row .page-heading > p:last-child { max-width: 720px; white-space: normal; overflow-wrap: anywhere; }
+.scrap-summary-grid .quality-summary { min-height: 110px; }
+.scrap-panel { min-height: 0; }
+.scrap-panel-note { margin: -2px 0 8px; color: #708bad; font-size: 8px; }
+.scrap-hero > img:first-child { object-fit: contain; background: #edf3f8; }
+.scrap-photo-frame { display: grid; min-height: 120px; margin-bottom: 10px; overflow: hidden; place-items: center; border: 1px solid #d5e2ee; border-radius: 8px; background: #f1f6fb; }
+.scrap-photo-frame > img,
+.scrap-photo-frame > svg { width: 100%; height: 120px; object-fit: contain; }
+.scrap-photo-frame.compact { min-height: 145px; }
+.scrap-photo-frame.compact > img,
+.scrap-photo-frame.compact > svg { height: 145px; }
+.scrap-photo-frame.wide { min-height: 140px; }
+.scrap-photo-frame.wide > img,
+.scrap-photo-frame.wide > svg { height: 140px; object-fit: contain; }
+.scrap-field-grid { margin-top: 0; }
+.scrap-status.status-booked,
+.scrap-status.status-qc-release,
+.scrap-status.status-reserved,
+.scrap-status.status-awaiting { color: #0d6fdd; background: #e4f1ff; }
+.scrap-status.status-qc-hold,
+.scrap-status.status-on-hold,
+.scrap-status.status-near-limit,
+.scrap-status.status-refresh { color: #ca7608; background: #fff0db; }
+.scrap-gallery > a { transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.scrap-gallery > a:hover { transform: translateY(-2px); border-color: #8fc5f4; box-shadow: 0 6px 16px rgb(32 102 168 / 10%); }
+.scrap-table .quality-product { max-width: 100%; }
+
+@media (max-width: 899px) {
+  .scrap-main .scrap-table { min-width: 760px; }
+  .scrap-primary-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .scrap-heading-row,
+  .scrap-heading-row .page-heading { width: calc(100vw - 28px); max-width: calc(100vw - 28px); }
+  .scrap-heading-row .page-heading > p:last-child { width: calc(100vw - 28px); max-width: calc(100vw - 28px); }
+  .scrap-heading-row .company-heading-actions,
+  .scrap-heading-row .page-filters,
+  .scrap-heading-row .procurement-heading-button { width: 100%; }
+  .scrap-photo-frame > img,
+  .scrap-photo-frame > svg,
+  .scrap-photo-frame.compact > img,
+  .scrap-photo-frame.compact > svg,
+  .scrap-photo-frame.wide > img,
+  .scrap-photo-frame.wide > svg { height: min(55vw, 220px); }
+}
