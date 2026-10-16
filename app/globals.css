@@ -10179,3 +10179,37 @@ td:last-child { width: 70px; text-align: center; }
   .scrap-photo-frame.wide > img,
   .scrap-photo-frame.wide > svg { height: min(55vw, 220px); }
 }
+
+/* Data-driven reference modules: CRM, sales, export, costing, maintenance and logistics */
+.reference-main { min-height: calc(100vh - 70px); padding-bottom: 30px; background: #f4f9ff; }
+.reference-heading-row { min-height: 80px; }
+.reference-heading-row .page-heading { min-width: 0; max-width: 100%; }
+.reference-heading-row .page-heading h1 { font-size: 25px; }
+.reference-heading-row .page-heading > p:last-child { max-width: 760px; white-space: normal; overflow-wrap: anywhere; }
+.reference-summary-grid .quality-summary { min-height: 110px; }
+.reference-panel { min-height: 0; }
+.reference-primary-panel { margin-bottom: 12px; }
+.reference-primary-panel .quality-notice { margin-top: 10px; }
+.reference-field-grid { margin-top: 0; }
+.reference-record { display: flex; min-width: 0; align-items: center; gap: 9px; }
+.reference-record > b { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border-radius: 10px; color: #087bdc; background: #e3f2ff; font-size: 9px; }
+.reference-record > span { display: grid; min-width: 0; gap: 2px; }
+.reference-record strong { overflow: hidden; color: #07386d; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.reference-record small { overflow: hidden; color: #7890af; font-size: 7px; text-overflow: ellipsis; white-space: nowrap; }
+.reference-table td:first-child { min-width: 190px; }
+
+@media (max-width: 1100px) {
+  .reference-main .reference-table { min-width: 820px; }
+}
+
+@media (max-width: 760px) {
+  .reference-heading-row,
+  .reference-heading-row .page-heading { width: calc(100vw - 28px); max-width: calc(100vw - 28px); }
+  .reference-heading-row .page-heading > p:last-child { width: calc(100vw - 28px); max-width: calc(100vw - 28px); }
+  .reference-heading-row .company-heading-actions,
+  .reference-heading-row .page-filters,
+  .reference-heading-row .procurement-heading-button { width: 100%; }
+  .reference-heading-row .page-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reference-heading-row .filter-button { min-width: 0; justify-content: center; }
+  .reference-heading-row .procurement-heading-button { justify-content: center; }
+}

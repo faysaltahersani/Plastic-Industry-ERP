@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Icon } from "@/components/icons";
 
 interface TopBarProps {
-  section?: "products" | "materials" | "bom" | "procurement" | "imports" | "production" | "planning" | "machines" | "molds" | "warehouse" | "quality" | "scrap";
+  section?: "products" | "materials" | "bom" | "procurement" | "imports" | "production" | "planning" | "machines" | "molds" | "warehouse" | "quality" | "scrap" | "crm" | "sales" | "exports" | "costing" | "maintenance" | "logistics";
   onOpenMenu: () => void;
   onAction: (message: string) => void;
 }
@@ -26,6 +26,25 @@ export function TopBar({ section, onOpenMenu, onAction }: TopBarProps) {
   const isWarehousePage = section === "warehouse" || pathname === "/warehouse" || pathname.startsWith("/warehouse/");
   const isQualityPage = section === "quality" || pathname === "/quality-control" || pathname.startsWith("/quality-control/");
   const isScrapPage = section === "scrap" || pathname === "/scrap-recycling" || pathname.startsWith("/scrap-recycling/");
+  const isCrmPage = section === "crm" || pathname === "/crm" || pathname.startsWith("/crm/");
+  const isSalesPage = section === "sales" || pathname === "/sales" || pathname.startsWith("/sales/");
+  const isExportPage = section === "exports" || pathname === "/exports" || pathname.startsWith("/exports/");
+  const isCostingPage = section === "costing" || pathname === "/costing" || pathname.startsWith("/costing/");
+  const isMaintenancePage = section === "maintenance" || pathname === "/maintenance" || pathname.startsWith("/maintenance/");
+  const isLogisticsPage = section === "logistics" || pathname === "/logistics" || pathname.startsWith("/logistics/");
+  const referenceSearch = isCrmPage
+    ? { aria: "Search customer, contact, lead, opportunity, or case", placeholder: "Search customer, contact, lead, opportunity or case..." }
+    : isSalesPage
+      ? { aria: "Search quotation, order, invoice, or customer", placeholder: "Search quotation, order, invoice or customer..." }
+      : isExportPage
+        ? { aria: "Search export order, buyer, shipment, or document", placeholder: "Search export order, buyer, shipment or document..." }
+        : isCostingPage
+          ? { aria: "Search product, batch, cost sheet, or variance", placeholder: "Search product, batch, cost sheet or variance..." }
+          : isMaintenancePage
+            ? { aria: "Search asset, request, work order, or technician", placeholder: "Search asset, request, work order or technician..." }
+            : isLogisticsPage
+              ? { aria: "Search delivery, vehicle, route, or shipment", placeholder: "Search delivery, vehicle, route or shipment..." }
+              : null;
   const [openMenu, setOpenMenu] = useState<"company" | "date" | "profile" | "notification" | null>(null);
   const [query, setQuery] = useState("");
 
@@ -51,8 +70,8 @@ export function TopBar({ section, onOpenMenu, onAction }: TopBarProps) {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            aria-label={isScrapPage ? "Search scrap lot, batch, material, sale, or warehouse" : isQualityPage ? "Search inspection, batch, lot, defect, or certificate" : isWarehousePage ? "Search SKU, warehouse, bin, batch, or document" : isMoldPage ? "Search molds, machines, products, or work orders" : isMachinePage ? "Search machine, asset, or breakdown" : isPlanningPage ? "Search forecast, MRP run, or schedule" : isProductionPage ? "Search order, batch, product, or machine" : isImportPage ? "Search LC, shipment, container, or PI" : isProcurementPage ? "Search supplier, PR, RFQ, or PO" : isUserAccessPage ? "Search users, roles, or permissions" : isBomPage ? "Search BOM, recipe, or product" : isRawMaterialPage ? "Search material, batch, or supplier" : isProductPage ? "Search product, SKU, or category" : "Search company, branch, factory, or setting"}
-            placeholder={isScrapPage ? "Search scrap lot, batch, material, sale or warehouse..." : isQualityPage ? "Search inspection, batch, lot, defect or certificate..." : isWarehousePage ? "Search SKU, warehouse, bin, batch or document..." : isMoldPage ? "Search molds, machines, products, work orders..." : isMachinePage ? "Search machine, asset, breakdown..." : isPlanningPage ? "Search forecast, MRP run, schedule..." : isProductionPage ? "Search order, batch, product, machine..." : isImportPage ? "Search LC, shipment, container, PI..." : isProcurementPage ? "Search supplier, PR, RFQ, PO..." : isUserAccessPage ? "Search users, roles, permissions..." : isBomPage ? "Search BOM, recipe, product..." : isRawMaterialPage ? "Search material, batch, supplier..." : isProductPage ? "Search product, SKU, category..." : "Search company, branch, factory, setting..."}
+            aria-label={referenceSearch?.aria ?? (isScrapPage ? "Search scrap lot, batch, material, sale, or warehouse" : isQualityPage ? "Search inspection, batch, lot, defect, or certificate" : isWarehousePage ? "Search SKU, warehouse, bin, batch, or document" : isMoldPage ? "Search molds, machines, products, or work orders" : isMachinePage ? "Search machine, asset, or breakdown" : isPlanningPage ? "Search forecast, MRP run, or schedule" : isProductionPage ? "Search order, batch, product, or machine" : isImportPage ? "Search LC, shipment, container, or PI" : isProcurementPage ? "Search supplier, PR, RFQ, or PO" : isUserAccessPage ? "Search users, roles, or permissions" : isBomPage ? "Search BOM, recipe, or product" : isRawMaterialPage ? "Search material, batch, or supplier" : isProductPage ? "Search product, SKU, or category" : "Search company, branch, factory, or setting")}
+            placeholder={referenceSearch?.placeholder ?? (isScrapPage ? "Search scrap lot, batch, material, sale or warehouse..." : isQualityPage ? "Search inspection, batch, lot, defect or certificate..." : isWarehousePage ? "Search SKU, warehouse, bin, batch or document..." : isMoldPage ? "Search molds, machines, products, work orders..." : isMachinePage ? "Search machine, asset, breakdown..." : isPlanningPage ? "Search forecast, MRP run, schedule..." : isProductionPage ? "Search order, batch, product, machine..." : isImportPage ? "Search LC, shipment, container, PI..." : isProcurementPage ? "Search supplier, PR, RFQ, PO..." : isUserAccessPage ? "Search users, roles, permissions..." : isBomPage ? "Search BOM, recipe, product..." : isRawMaterialPage ? "Search material, batch, supplier..." : isProductPage ? "Search product, SKU, category..." : "Search company, branch, factory, setting...")}
           />
           <kbd>Ctrl K</kbd>
         </form>

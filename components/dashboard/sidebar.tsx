@@ -7,7 +7,7 @@ import { Icon } from "@/components/icons";
 import { navigationGroups } from "./dashboard-data";
 
 interface SidebarProps {
-  section?: "products" | "materials" | "bom" | "procurement" | "imports" | "production" | "planning" | "machines" | "molds" | "warehouse" | "quality" | "scrap";
+  section?: "products" | "materials" | "bom" | "procurement" | "imports" | "production" | "planning" | "machines" | "molds" | "warehouse" | "quality" | "scrap" | "crm" | "sales" | "exports" | "costing" | "maintenance" | "logistics";
   mobileOpen: boolean;
   onClose: () => void;
   onAction: (message: string) => void;
@@ -405,6 +405,155 @@ const scrapChildPaths: Record<string, string> = {
   Reports: "/scrap-recycling/reports",
 };
 
+const crmChildPaths: Record<string, string> = {
+  Overview: "/crm",
+  Accounts: "/crm/accounts",
+  "New account": "/crm/new-account",
+  "Customer 360": "/crm/customers/CUST-0012",
+  People: "/crm/people",
+  Segmentation: "/crm/segmentation",
+  "Credit control": "/crm/credit-control",
+  Pricing: "/crm/pricing",
+  "Sales history": "/crm/sales-history",
+  Payments: "/crm/payments",
+  "Follow-ups": "/crm/follow-ups",
+  Leads: "/crm/leads",
+  Pipeline: "/crm/pipeline",
+  "Service cases": "/crm/complaints",
+  Communication: "/crm/communication",
+  Documents: "/crm/documents",
+  Profitability: "/crm/profitability",
+  Analytics: "/crm/analytics",
+};
+
+const salesChildPaths: Record<string, string> = {
+  Overview: "/sales",
+  Quotations: "/sales/quotations",
+  "New quotation": "/sales/quotations/new",
+  "Quote details": "/sales/quotations/Q-2026-0927",
+  "Quote approval": "/sales/quotations/Q-2026-0927/approval",
+  Orders: "/sales/orders",
+  "New order": "/sales/orders/new",
+  "Order details": "/sales/orders/SO-2026-0824",
+  "Order approval": "/sales/orders/SO-2026-0891/approval",
+  "Delivery plan": "/sales/delivery-plan",
+  Challans: "/sales/challans",
+  "Delivery details": "/sales/deliveries/DC-2026-0518",
+  Invoices: "/sales/invoices",
+  "Invoice details": "/sales/invoices/INV-2026-0921",
+  Returns: "/sales/returns",
+  "Return details": "/sales/returns/SR-2026-0046",
+  "Customer credits": "/sales/credits",
+  Receipts: "/sales/receipts",
+  "Receipt details": "/sales/receipts/RCPT-2026-0904",
+  Receivables: "/sales/receivables",
+  Commission: "/sales/commission",
+  Targets: "/sales/targets",
+  Achievement: "/sales/achievement",
+  Profitability: "/sales/profitability",
+  Analytics: "/sales/analytics",
+};
+
+const exportChildPaths: Record<string, string> = {
+  Overview: "/exports",
+  Inquiries: "/exports/inquiries",
+  Quotations: "/exports/quotations",
+  Orders: "/exports/orders",
+  "Order details": "/exports/orders/EO-2026-0074",
+  Buyers: "/exports/buyers",
+  "Buyer profile": "/exports/buyers/BUY-0042",
+  Contract: "/exports/contract",
+  Proforma: "/exports/proforma",
+  "PI approval": "/exports/pi-approval",
+  "Letters of credit": "/exports/letters-of-credit",
+  "LC details": "/exports/letters-of-credit/LC-2026-0348",
+  "EXP forms": "/exports/exp-forms",
+  "Commercial invoice": "/exports/commercial-invoice",
+  Packing: "/exports/packing",
+  "Origin certificate": "/exports/origin-certificate",
+  "Cargo coverage": "/exports/insurance",
+  Shipments: "/exports/shipments",
+  "Shipment details": "/exports/shipments/SHP-2026-0074",
+  Containers: "/exports/containers",
+  "Container details": "/exports/containers/CAXU-742183-4",
+  "Ocean transport document": "/exports/bill-of-lading",
+  Freight: "/exports/freight",
+  "Freight details": "/exports/freight/BOOK-2026-118",
+  "Customs documents": "/exports/customs-documents",
+  Clearance: "/exports/clearance",
+  "Port operations": "/exports/port-operations",
+  Expenses: "/exports/expenses",
+  Costing: "/exports/costing",
+  Profitability: "/exports/profitability",
+  Tracking: "/exports/tracking",
+  Receivables: "/exports/receivables",
+  "Document library": "/exports/documents",
+  "Buyer receipts": "/exports/receipts",
+  Analytics: "/exports/analytics",
+};
+
+const costingChildPaths: Record<string, string> = {
+  Overview: "/costing",
+  Standard: "/costing/standard",
+  Actual: "/costing/actual",
+  "Raw material": "/costing/raw-material",
+  Machine: "/costing/machine",
+  Labor: "/costing/labor",
+  Overhead: "/costing/overhead",
+  Packaging: "/costing/packaging",
+  "Import landed": "/costing/import-landed",
+  Export: "/costing/export",
+  Batch: "/costing/batch",
+  Products: "/costing/products",
+  "Cost sheet": "/costing/cost-sheet",
+  Comparison: "/costing/comparison",
+  Variance: "/costing/variance",
+  History: "/costing/history",
+  Margins: "/costing/margins",
+  "Product profit": "/costing/product-profit",
+  Customers: "/costing/customers",
+  Analytics: "/costing/analytics",
+};
+
+const maintenanceChildPaths: Record<string, string> = {
+  Overview: "/maintenance",
+  Assets: "/maintenance/assets",
+  "Asset profile": "/maintenance/assets/IM-07",
+  Requests: "/maintenance/requests",
+  "Work orders": "/maintenance/work-orders",
+  Preventive: "/maintenance/preventive",
+  Corrective: "/maintenance/corrective",
+  Breakdowns: "/maintenance/breakdowns",
+  Technicians: "/maintenance/technicians",
+  Schedule: "/maintenance/schedule",
+  "Spare parts": "/maintenance/spare-parts",
+  "Parts issue": "/maintenance/parts-issue",
+  "Cost ledger": "/maintenance/cost-ledger",
+  History: "/maintenance/history",
+  Downtime: "/maintenance/downtime",
+  MTBF: "/maintenance/mtbf",
+  MTTR: "/maintenance/mttr",
+  Analytics: "/maintenance/analytics",
+};
+
+const logisticsChildPaths: Record<string, string> = {
+  Overview: "/logistics",
+  Vehicles: "/logistics/vehicles",
+  "Vehicle profile": "/logistics/vehicles/VH-2026-0042",
+  Drivers: "/logistics/drivers",
+  Assignment: "/logistics/assignment",
+  Schedule: "/logistics/schedule",
+  Routes: "/logistics/routes",
+  Tracking: "/logistics/tracking",
+  Status: "/logistics/status",
+  POD: "/logistics/pod",
+  "Transport cost": "/logistics/transport-cost",
+  "Vehicle expense": "/logistics/vehicle-expense",
+  History: "/logistics/history",
+  Performance: "/logistics/performance",
+  Analytics: "/logistics/analytics",
+};
+
 
 function isImportChildActive(label: string, pathname: string) {
   if (label === "Overview") return pathname === "/imports";
@@ -548,6 +697,69 @@ function isScrapChildActive(label: string, pathname: string) {
   return pathname === scrapChildPaths[label];
 }
 
+function isCrmChildActive(label: string, pathname: string) {
+  if (label === "Overview") return pathname === "/crm";
+  if (label === "Accounts") return pathname === "/crm/accounts";
+  if (label === "Customer 360") return pathname.startsWith("/crm/customers/");
+  return pathname === crmChildPaths[label];
+}
+
+function isSalesChildActive(label: string, pathname: string) {
+  if (label === "Overview") return pathname === "/sales";
+  if (label === "Quotations") return pathname === "/sales/quotations";
+  if (label === "New quotation") return pathname === "/sales/quotations/new";
+  if (label === "Quote approval") return pathname.startsWith("/sales/quotations/") && pathname.endsWith("/approval");
+  if (label === "Quote details") return /^\/sales\/quotations\/[^/]+$/.test(pathname);
+  if (label === "Orders") return pathname === "/sales/orders";
+  if (label === "New order") return pathname === "/sales/orders/new";
+  if (label === "Order approval") return pathname.startsWith("/sales/orders/") && pathname.endsWith("/approval");
+  if (label === "Order details") return /^\/sales\/orders\/[^/]+$/.test(pathname);
+  if (label === "Delivery details") return pathname.startsWith("/sales/deliveries/") || /^\/sales\/challans\/[^/]+$/.test(pathname);
+  if (label === "Invoice details") return /^\/sales\/invoices\/[^/]+$/.test(pathname);
+  if (label === "Return details") return /^\/sales\/returns\/[^/]+$/.test(pathname);
+  if (label === "Receipt details") return /^\/sales\/receipts\/[^/]+$/.test(pathname);
+  return pathname === salesChildPaths[label];
+}
+
+function isExportChildActive(label: string, pathname: string) {
+  if (label === "Overview") return pathname === "/exports";
+  if (label === "Orders") return pathname === "/exports/orders";
+  if (label === "Order details") return /^\/exports\/orders\/[^/]+$/.test(pathname);
+  if (label === "Buyers") return pathname === "/exports/buyers";
+  if (label === "Buyer profile") return /^\/exports\/buyers\/[^/]+$/.test(pathname);
+  if (label === "Letters of credit") return pathname === "/exports/letters-of-credit";
+  if (label === "LC details") return /^\/exports\/letters-of-credit\/[^/]+$/.test(pathname);
+  if (label === "Shipments") return pathname === "/exports/shipments";
+  if (label === "Shipment details") return /^\/exports\/shipments\/[^/]+$/.test(pathname);
+  if (label === "Containers") return pathname === "/exports/containers";
+  if (label === "Container details") return /^\/exports\/containers\/[^/]+$/.test(pathname);
+  if (label === "Freight") return pathname === "/exports/freight";
+  if (label === "Freight details") return /^\/exports\/freight\/[^/]+$/.test(pathname);
+  return pathname === exportChildPaths[label];
+}
+
+function isCostingChildActive(label: string, pathname: string) {
+  if (label === "Overview") return pathname === "/costing";
+  if (label === "Products") return pathname === "/costing/products" || /^\/costing\/products\/[^/]+$/.test(pathname);
+  return pathname === costingChildPaths[label];
+}
+
+function isMaintenanceChildActive(label: string, pathname: string) {
+  if (label === "Overview") return pathname === "/maintenance";
+  if (label === "Assets") return pathname === "/maintenance/assets";
+  if (label === "Asset profile") return /^\/maintenance\/assets\/[^/]+$/.test(pathname);
+  if (label === "Work orders") return pathname === "/maintenance/work-orders" || /^\/maintenance\/work-orders\/[^/]+$/.test(pathname);
+  return pathname === maintenanceChildPaths[label];
+}
+
+function isLogisticsChildActive(label: string, pathname: string) {
+  if (label === "Overview") return pathname === "/logistics";
+  if (label === "Vehicles") return pathname === "/logistics/vehicles";
+  if (label === "Vehicle profile") return /^\/logistics\/vehicles\/[^/]+$/.test(pathname);
+  if (label === "Tracking") return pathname === "/logistics/tracking" || /^\/logistics\/tracking\/[^/]+$/.test(pathname);
+  return pathname === logisticsChildPaths[label];
+}
+
 function isProcurementChildActive(label: string, pathname: string) {
   if (label === "Overview") return pathname === "/procurement";
   if (label === "Suppliers") return pathname.startsWith("/procurement/suppliers");
@@ -620,8 +832,14 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
   const isWarehousePage = section === "warehouse" || pathname === "/warehouse" || pathname.startsWith("/warehouse/");
   const isQualityPage = section === "quality" || pathname === "/quality-control" || pathname.startsWith("/quality-control/");
   const isScrapPage = section === "scrap" || pathname === "/scrap-recycling" || pathname.startsWith("/scrap-recycling/");
+  const isCrmPage = section === "crm" || pathname === "/crm" || pathname.startsWith("/crm/");
+  const isSalesPage = section === "sales" || pathname === "/sales" || pathname.startsWith("/sales/");
+  const isExportPage = section === "exports" || pathname === "/exports" || pathname.startsWith("/exports/");
+  const isCostingPage = section === "costing" || pathname === "/costing" || pathname.startsWith("/costing/");
+  const isMaintenancePage = section === "maintenance" || pathname === "/maintenance" || pathname.startsWith("/maintenance/");
+  const isLogisticsPage = section === "logistics" || pathname === "/logistics" || pathname.startsWith("/logistics/");
   const isOrganizationReferencePage = pathname === "/" || isCompaniesPage || isBranchesPage || isFactoriesPage || isDepartmentsPage || isDesignationsPage || isFiscalYearsPage || isFinancialPeriodsPage || isSystemSettingsPage || isAuditLogPage;
-  const [expandedGroup, setExpandedGroup] = useState<string | null>(isScrapPage ? "Scrap & Recycling" : isQualityPage ? "Quality Control" : isWarehousePage ? "Warehouse & Inventory" : isMoldPage ? "Molds" : isMachinePage ? "Machines" : isPlanningPage ? "Planning & MRP" : isProductionPage ? "Production" : isImportPage ? "Import" : isProcurementPage ? "Procurement" : isBomPage ? "BOM & Recipes" : isRawMaterialPage ? "Raw Materials" : isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(isLogisticsPage ? "Logistics" : isMaintenancePage ? "Maintenance" : isCostingPage ? "Costing" : isExportPage ? "Export" : isSalesPage ? "Sales" : isCrmPage ? "CRM & Customers" : isScrapPage ? "Scrap & Recycling" : isQualityPage ? "Quality Control" : isWarehousePage ? "Warehouse & Inventory" : isMoldPage ? "Molds" : isMachinePage ? "Machines" : isPlanningPage ? "Planning & MRP" : isProductionPage ? "Production" : isImportPage ? "Import" : isProcurementPage ? "Procurement" : isBomPage ? "BOM & Recipes" : isRawMaterialPage ? "Raw Materials" : isProductMasterPage ? "Products & Master Data" : isUserAccessPage ? "Users & Access" : "Organization");
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
   const referenceGroups = [
     "Organization",
@@ -638,6 +856,8 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
     "Warehouse & Inventory",
     "Quality Control",
     "Scrap & Recycling",
+    "CRM & Customers",
+    "Sales",
     "Accounting & Finance",
   ];
   const userAccessGroups = ["Users & Access", "Organization", "Products & Master Data", "Raw Materials", "BOM & Recipes", "Procurement", "Import", "Production", "Planning & MRP", "Warehouse & Inventory", "Accounting & Finance"];
@@ -653,7 +873,43 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
   const warehouseGroups = ["Warehouse & Inventory", "Organization", "Products & Master Data", "Production", "Machines", "Molds", "Quality Control"];
   const qualityGroups = ["Quality Control", "Organization", "Products & Master Data", "Production", "Machines", "Molds", "Warehouse & Inventory"];
   const scrapGroups = ["Scrap & Recycling", "Production", "Quality Control", "Raw Materials", "BOM & Recipes", "Warehouse & Inventory", "Accounting & Finance"];
-  const visibleGroups = isScrapPage
+  const crmGroups = ["CRM & Customers", "Products & Master Data", "Production", "Sales", "Export", "Quality Control", "Accounting & Finance"];
+  const salesGroups = ["Sales", "CRM & Customers", "Products & Master Data", "Production", "Warehouse & Inventory", "Export", "Accounting & Finance"];
+  const exportGroups = ["Export", "CRM & Customers", "Sales", "Products & Master Data", "Production", "Warehouse & Inventory", "Accounting & Finance"];
+  const costingGroups = ["Costing", "Products & Master Data", "Production", "Raw Materials", "Accounting & Finance"];
+  const maintenanceGroups = ["Maintenance", "Machines", "Production", "Warehouse & Inventory", "Costing"];
+  const logisticsGroups = ["Logistics", "Sales", "Warehouse & Inventory", "CRM & Customers", "Accounting & Finance"];
+  const visibleGroups = isLogisticsPage
+    ? logisticsGroups.flatMap((label) => {
+        const group = navigationGroups.find((item) => item.label === label);
+        return group ? [group] : [];
+      })
+    : isMaintenancePage
+    ? maintenanceGroups.flatMap((label) => {
+        const group = navigationGroups.find((item) => item.label === label);
+        return group ? [group] : [];
+      })
+    : isCostingPage
+    ? costingGroups.flatMap((label) => {
+        const group = navigationGroups.find((item) => item.label === label);
+        return group ? [group] : [];
+      })
+    : isExportPage
+    ? exportGroups.flatMap((label) => {
+        const group = navigationGroups.find((item) => item.label === label);
+        return group ? [group] : [];
+      })
+    : isSalesPage
+    ? salesGroups.flatMap((label) => {
+        const group = navigationGroups.find((item) => item.label === label);
+        return group ? [group] : [];
+      })
+    : isCrmPage
+    ? crmGroups.flatMap((label) => {
+        const group = navigationGroups.find((item) => item.label === label);
+        return group ? [group] : [];
+      })
+    : isScrapPage
     ? scrapGroups.flatMap((label) => {
         const group = navigationGroups.find((item) => item.label === label);
         return group ? [group] : [];
@@ -736,6 +992,12 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
     "Warehouse & Inventory": "Warehouse & Inventory",
     "Quality Control": "Quality Control (QA)",
     "Scrap & Recycling": "Scrap & Recycling",
+    "CRM & Customers": "Customer & CRM",
+    Sales: "Sales Management",
+    Export: "Export Management",
+    Costing: "Product Costing",
+    Maintenance: "Maintenance Management",
+    Logistics: "Logistics & Delivery",
   };
   const referenceChildLabels: Record<string, string> = {
     "Fiscal Years": "Fiscal years",
@@ -776,15 +1038,27 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
 
           {visibleGroups.map((group, index) => {
             const isExpanded = expandedGroup === group.label;
-            const isCurrentGroup = isScrapPage ? group.label === "Scrap & Recycling" : isQualityPage ? group.label === "Quality Control" : isWarehousePage ? group.label === "Warehouse & Inventory" : isMoldPage ? group.label === "Molds" : isMachinePage ? group.label === "Machines" : isPlanningPage ? group.label === "Planning & MRP" : isProductionPage ? group.label === "Production" : isImportPage ? group.label === "Import" : isProcurementPage ? group.label === "Procurement" : isBomPage ? group.label === "BOM & Recipes" : isRawMaterialPage ? group.label === "Raw Materials" : isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
+            const isCurrentGroup = isLogisticsPage ? group.label === "Logistics" : isMaintenancePage ? group.label === "Maintenance" : isCostingPage ? group.label === "Costing" : isExportPage ? group.label === "Export" : isSalesPage ? group.label === "Sales" : isCrmPage ? group.label === "CRM & Customers" : isScrapPage ? group.label === "Scrap & Recycling" : isQualityPage ? group.label === "Quality Control" : isWarehousePage ? group.label === "Warehouse & Inventory" : isMoldPage ? group.label === "Molds" : isMachinePage ? group.label === "Machines" : isPlanningPage ? group.label === "Planning & MRP" : isProductionPage ? group.label === "Production" : isImportPage ? group.label === "Import" : isProcurementPage ? group.label === "Procurement" : isBomPage ? group.label === "BOM & Recipes" : isRawMaterialPage ? group.label === "Raw Materials" : isProductMasterPage ? group.label === "Products & Master Data" : isUserAccessPage ? group.label === "Users & Access" : group.label === "Organization";
             const submenuId = `nav-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage || isRawMaterialPage || isBomPage || isProcurementPage || isImportPage || isProductionPage || isPlanningPage || isMachinePage || isMoldPage || isWarehousePage || isQualityPage || isScrapPage;
+            const usesReferenceLabels = isOrganizationReferencePage || isUserAccessPage || isProductMasterPage || isRawMaterialPage || isBomPage || isProcurementPage || isImportPage || isProductionPage || isPlanningPage || isMachinePage || isMoldPage || isWarehousePage || isQualityPage || isScrapPage || isCrmPage || isSalesPage || isExportPage || isCostingPage || isMaintenancePage || isLogisticsPage;
             const groupLabel = isRawMaterialPage && group.label === "Procurement"
               ? "Purchase Management"
               : usesReferenceLabels
                 ? (referenceLabels[group.label] ?? group.label)
                 : group.label;
-            const children = group.label === "Scrap & Recycling"
+            const children = group.label === "Logistics" && isLogisticsPage
+              ? Object.keys(logisticsChildPaths)
+              : group.label === "Maintenance" && isMaintenancePage
+              ? Object.keys(maintenanceChildPaths)
+              : group.label === "Costing" && isCostingPage
+              ? Object.keys(costingChildPaths)
+              : group.label === "Export" && isExportPage
+              ? Object.keys(exportChildPaths)
+              : group.label === "Sales"
+              ? Object.keys(salesChildPaths)
+              : group.label === "CRM & Customers"
+              ? Object.keys(crmChildPaths)
+              : group.label === "Scrap & Recycling"
               ? Object.keys(scrapChildPaths)
               : group.label === "Quality Control"
               ? Object.keys(qualityChildPaths)
@@ -856,6 +1130,12 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                         || (isWarehousePage && group.label === "Warehouse & Inventory" && isWarehouseChildActive(label, pathname))
                         || (isQualityPage && group.label === "Quality Control" && isQualityChildActive(label, pathname))
                         || (isScrapPage && group.label === "Scrap & Recycling" && isScrapChildActive(label, pathname))
+                        || (isCrmPage && group.label === "CRM & Customers" && isCrmChildActive(label, pathname))
+                        || (isSalesPage && group.label === "Sales" && isSalesChildActive(label, pathname))
+                        || (isExportPage && group.label === "Export" && isExportChildActive(label, pathname))
+                        || (isCostingPage && group.label === "Costing" && isCostingChildActive(label, pathname))
+                        || (isMaintenancePage && group.label === "Maintenance" && isMaintenanceChildActive(label, pathname))
+                        || (isLogisticsPage && group.label === "Logistics" && isLogisticsChildActive(label, pathname))
                         || (isProductMasterPage && group.label === "Products & Master Data" && isProductChildActive(label, pathname));
                       const href = group.label === "Users & Access" && label === "Overview"
                         ? "/user-access"
@@ -905,6 +1185,18 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
                                   ? qualityChildPaths[label]
                                 : group.label === "Scrap & Recycling" && scrapChildPaths[label]
                                   ? scrapChildPaths[label]
+                                : group.label === "CRM & Customers" && crmChildPaths[label]
+                                  ? crmChildPaths[label]
+                                : group.label === "Sales" && salesChildPaths[label]
+                                  ? salesChildPaths[label]
+                                : group.label === "Export" && exportChildPaths[label]
+                                  ? exportChildPaths[label]
+                                : group.label === "Costing" && costingChildPaths[label]
+                                  ? costingChildPaths[label]
+                                : group.label === "Maintenance" && maintenanceChildPaths[label]
+                                  ? maintenanceChildPaths[label]
+                                : group.label === "Logistics" && logisticsChildPaths[label]
+                                  ? logisticsChildPaths[label]
                             : null;
 
                       if (href) {
