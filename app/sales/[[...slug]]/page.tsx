@@ -8,6 +8,8 @@ const exact: Record<string, keyof typeof salesPages> = {
 
 export default async function Page({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug = [] } = await params; const path = slug.join("/");
+  const page = exact[path];
+  if (page) return <SalesScreen page={page} />;
   if (/^quotations\/[^/]+\/approval$/.test(path)) return <SalesScreen page="quote-approval" recordId={slug[1]} />;
   if (/^quotations\/[^/]+$/.test(path)) return <SalesScreen page="quote-details" recordId={slug[1]} />;
   if (/^orders\/[^/]+\/approval$/.test(path)) return <SalesScreen page="order-approval" recordId={slug[1]} />;
@@ -16,5 +18,5 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
   if (/^invoices\/[^/]+$/.test(path)) return <SalesScreen page="invoice-details" recordId={slug[1]} />;
   if (/^returns\/[^/]+$/.test(path)) return <SalesScreen page="return-details" recordId={slug[1]} />;
   if (/^receipts\/[^/]+$/.test(path)) return <SalesScreen page="receipt-details" recordId={slug[1]} />;
-  const page = exact[path]; if (!page) notFound(); return <SalesScreen page={page} />;
+  notFound();
 }

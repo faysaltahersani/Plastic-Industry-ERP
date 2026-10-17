@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type ReferenceSection = "crm" | "sales" | "exports" | "costing" | "maintenance" | "logistics";
+export type ReferenceSection = "crm" | "sales" | "exports" | "costing" | "maintenance" | "logistics" | "finance" | "hr" | "documents" | "approvals" | "bi" | "reports";
 export type ReferenceTone = "blue" | "mint" | "violet" | "orange";
 
 export interface ReferenceMetric {
@@ -14,6 +14,22 @@ export interface ReferenceRecord {
   title: string;
   note?: string;
   badge?: string;
+  image?: boolean;
+}
+
+export interface ReferenceProductVisual {
+  name: string;
+  note?: string;
+  value?: string;
+  heading?: string;
+  fields?: Array<[string, string]>;
+}
+
+export interface ReferenceProfileVisual {
+  initials: string;
+  name: string;
+  note?: string;
+  tags?: string[];
 }
 
 export interface ReferenceRow {
@@ -37,6 +53,7 @@ export interface ReferencePageConfig {
   filters?: string[];
   columns?: string[];
   rows?: ReferenceRow[];
+  tableClassName?: string;
   fields?: Array<[string, string]>;
   stages?: string[];
   facts?: Array<[string, string]>;
@@ -47,4 +64,8 @@ export interface ReferencePageConfig {
   activities?: Array<[string, string, string]>;
   chart?: { labels: string[]; values: number[]; display?: Array<string | number> };
   bottom?: Array<[string, string, string]>;
+  primaryProduct?: ReferenceProductVisual;
+  leftProducts?: ReferenceProductVisual[];
+  rightProducts?: ReferenceProductVisual[];
+  profile?: ReferenceProfileVisual;
 }

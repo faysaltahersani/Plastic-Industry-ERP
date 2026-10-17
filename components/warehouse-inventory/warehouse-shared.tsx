@@ -42,6 +42,7 @@ export function productImage(name: string) {
   if (value.includes("bottle cap")) return "/products/bottle-caps.png";
   if (value.includes("resin") || value.includes("polymer")) return "/raw-materials/polymer-sprite.png";
   if (value.includes("stretch film") || value.includes("film trim") || value.includes("printed sleeve") || value.includes("carton")) return "/products/stretch-film.png";
+  if (value.includes("preform")) return "/products/pet-preform.png";
   if (value.includes("pet water bottle") || value.includes("pet bottle") || value.includes("pet clear")) return "/products/pet-bottle.png";
   if (value.includes("jerry") || value.includes("chemical can") || value.includes("hdpe natural")) return "/products/chemical-can.png";
   if (value.includes("food container")) return "/products/food-container.png";

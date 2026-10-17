@@ -202,7 +202,34 @@ export function ScrapCosting() {
 }
 
 export function ScrapAnalytics({ efficiency = false }: { efficiency?: boolean }) {
-  if (efficiency) return <><div className="quality-primary-grid scrap-primary-grid"><ScrapPanel><ScrapTitle title="Recycling output trend" /><p className="scrap-panel-note">Recovered pellets and regrind as share of weighed feed</p><ScrapChart labels={["01", "02", "03", "04", "05", "06", "07"]} values={[74, 78, 76, 82, 81, 88, 92]} displayValues={["93.8", "94.4", "94.1", "94.8", "94.7", "95.1", "95.4"]} /><ScrapInfo items={[["Input", "13.0 t"], ["Output", "12.4 t"], ["Loss", "0.6 t"]]} /></ScrapPanel><ScrapPanel><ScrapTitle title="Recycling line performance" /><div className="scrap-photo-frame wide"><img src="/machines/film-extruder.png" alt="Recycling line" /></div><ScrapBars items={[["RC-01 · PET", "95.2%", 95], ["RC-02 · PP", "94.4%", 94], ["RC-03 · LDPE", "95.9%", 96]]} /><ScrapNotice>Efficiency excludes QC-held output until its release decision.</ScrapNotice></ScrapPanel></div><div className="quality-secondary-grid"><ScrapPanel><ScrapTitle title="Efficiency by stage" /><ScrapTable headers={["STAGE", "INPUT", "OUTPUT", "LOSS", "CONTROL"]} rows={[{ cells: ["Sort and shred", "13.0 t", "12.75 t", "0.25 t", "Contamination"] }, { cells: ["Wash and dry", "12.75 t", "12.55 t", "0.20 t", "Moisture"] }, { cells: ["Extrude and filter", "12.55 t", "12.40 t", "0.15 t", "Melt screen"] }]} /><ScrapNotice>Mass-balance total: 13.0 t input − 0.6 t loss = 12.4 t output.</ScrapNotice></ScrapPanel><ScrapPanel><ScrapTitle title="Improvement queue" /><ScrapActions items={[["PET sorting accuracy", "Clear stream contamination reduced", "Improving"], ["Wash filter change", "Scheduled at 500 operating hours", "Due soon"], ["PP grinder blades", "Inspection completed 06 Oct", "Stable"]]} /></ScrapPanel></div><ScrapBottom items={[["Total input", "13.0 t", "October"], ["Released output", "12.4 t", "After QA"], ["Recovery", "95.4%", "Target ≥ 94%"], ["Process loss", "0.6 t", "Tracked by stage"]]} /></>;
+  if (efficiency) return <>
+    <div className="quality-primary-grid scrap-primary-grid">
+      <ScrapPanel>
+        <ScrapTitle title="Recycling output trend" />
+        <p className="scrap-panel-note">Recovered pellets and regrind as share of weighed feed</p>
+        <ScrapChart labels={["01", "02", "03", "04", "05", "06", "07"]} values={[74, 78, 76, 82, 81, 88, 92]} displayValues={["93.8", "94.4", "94.1", "94.8", "94.7", "95.1", "95.4"]} />
+        <ScrapInfo items={[["Input", "13.0 t"], ["Output", "12.4 t"], ["Loss", "0.6 t"]]} />
+      </ScrapPanel>
+      <ScrapPanel>
+        <ScrapTitle title="Recycling line performance" />
+        <div className="scrap-photo-frame wide scrap-efficiency-photo"><img src="/scrap-recycling/recycling-line.png" alt="Blue PET recycling line processing clear and blue plastic flakes" /></div>
+        <ScrapBars items={[["RC-01 · PET", "95.2%", 95], ["RC-02 · PP", "94.4%", 94], ["RC-03 · LDPE", "95.9%", 96]]} />
+        <ScrapNotice>Efficiency excludes QC-held output until its release decision.</ScrapNotice>
+      </ScrapPanel>
+    </div>
+    <div className="quality-secondary-grid">
+      <ScrapPanel>
+        <ScrapTitle title="Efficiency by stage" />
+        <ScrapTable headers={["STAGE", "INPUT", "OUTPUT", "LOSS", "CONTROL"]} rows={[{ cells: ["Sort and shred", "13.0 t", "12.75 t", "0.25 t", "Contamination"] }, { cells: ["Wash and dry", "12.75 t", "12.55 t", "0.20 t", "Moisture"] }, { cells: ["Extrude and filter", "12.55 t", "12.40 t", "0.15 t", "Melt screen"] }]} />
+        <ScrapNotice>Mass-balance total: 13.0 t input − 0.6 t loss = 12.4 t output.</ScrapNotice>
+      </ScrapPanel>
+      <ScrapPanel>
+        <ScrapTitle title="Improvement queue" />
+        <ScrapActions items={[["PET sorting accuracy", "Clear stream contamination reduced", "Improving"], ["Wash filter change", "Scheduled at 500 operating hours", "Due soon"], ["PP grinder blades", "Inspection completed 06 Oct", "Stable"]]} />
+      </ScrapPanel>
+    </div>
+    <ScrapBottom items={[["Total input", "13.0 t", "October"], ["Released output", "12.4 t", "After QA"], ["Recovery", "95.4%", "Target ≥ 94%"], ["Process loss", "0.6 t", "Tracked by stage"]]} />
+  </>;
 
   const rows: ScrapRow[] = [
     { cells: ["BM-04", product("PET clear bottle rejects", "SC-PET-CLR · BM-04 · Gazipur"), "4.2 t", "2.8%", "Start-up / trim"] },

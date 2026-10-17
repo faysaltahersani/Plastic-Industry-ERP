@@ -62,7 +62,7 @@ function detailSummary(screen: Screen, recordId?: string): ScrapMetric[] | undef
 }
 
 export function ScrapRecyclingScreen({ screen, recordId }: { screen: Screen; recordId?: string }) {
-  return <AppShell section="scrap">{(notify) => <main className="main-content procurement-main production-main warehouse-main quality-main scrap-main" id="main-content">
+  return <AppShell section="scrap">{(notify) => <main className={`main-content procurement-main production-main warehouse-main quality-main scrap-main scrap-screen-${screen}`} id="main-content">
     <ScrapHeader screen={screen} notify={notify} />
     <ScrapSummary screen={screen} items={detailSummary(screen, recordId)} />
     {screen === 1 && <ScrapDashboard notify={notify} />}

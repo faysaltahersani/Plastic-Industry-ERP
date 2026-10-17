@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Icon } from "@/components/icons";
 
 interface TopBarProps {
-  section?: "products" | "materials" | "bom" | "procurement" | "imports" | "production" | "planning" | "machines" | "molds" | "warehouse" | "quality" | "scrap" | "crm" | "sales" | "exports" | "costing" | "maintenance" | "logistics";
+  section?: "products" | "materials" | "bom" | "procurement" | "imports" | "production" | "planning" | "machines" | "molds" | "warehouse" | "quality" | "scrap" | "crm" | "sales" | "exports" | "costing" | "maintenance" | "logistics" | "finance" | "hr" | "documents" | "approvals" | "bi" | "reports";
   onOpenMenu: () => void;
   onAction: (message: string) => void;
 }
@@ -32,6 +32,12 @@ export function TopBar({ section, onOpenMenu, onAction }: TopBarProps) {
   const isCostingPage = section === "costing" || pathname === "/costing" || pathname.startsWith("/costing/");
   const isMaintenancePage = section === "maintenance" || pathname === "/maintenance" || pathname.startsWith("/maintenance/");
   const isLogisticsPage = section === "logistics" || pathname === "/logistics" || pathname.startsWith("/logistics/");
+  const isFinancePage = section === "finance" || pathname === "/finance" || pathname.startsWith("/finance/");
+  const isHrPage = section === "hr" || pathname === "/hr-payroll" || pathname.startsWith("/hr-payroll/");
+  const isDocumentsPage = section === "documents" || pathname === "/documents" || pathname.startsWith("/documents/");
+  const isApprovalsPage = section === "approvals" || pathname === "/approvals" || pathname.startsWith("/approvals/");
+  const isBiPage = section === "bi" || pathname === "/bi" || pathname.startsWith("/bi/");
+  const isReportsPage = section === "reports" || pathname === "/reports" || pathname.startsWith("/reports/");
   const referenceSearch = isCrmPage
     ? { aria: "Search customer, contact, lead, opportunity, or case", placeholder: "Search customer, contact, lead, opportunity or case..." }
     : isSalesPage
@@ -44,6 +50,18 @@ export function TopBar({ section, onOpenMenu, onAction }: TopBarProps) {
             ? { aria: "Search asset, request, work order, or technician", placeholder: "Search asset, request, work order or technician..." }
             : isLogisticsPage
               ? { aria: "Search delivery, vehicle, route, or shipment", placeholder: "Search delivery, vehicle, route or shipment..." }
+              : isFinancePage
+                ? { aria: "Search account, journal, customer, supplier, or transaction", placeholder: "Search account, journal, customer, supplier or transaction..." }
+                : isHrPage
+                  ? { aria: "Search employee, department, attendance, leave, or payroll", placeholder: "Search employee, department, attendance, leave or payroll..." }
+                  : isDocumentsPage
+                    ? { aria: "Search document, category, owner, version, or tag", placeholder: "Search document, category, owner, version or tag..." }
+                    : isApprovalsPage
+                      ? { aria: "Search approval, request, notification, or workflow", placeholder: "Search approval, request, notification or workflow..." }
+                      : isBiPage
+                        ? { aria: "Search KPI, dashboard, business unit, or metric", placeholder: "Search KPI, dashboard, business unit or metric..." }
+                        : isReportsPage
+                          ? { aria: "Search report, module, period, or owner", placeholder: "Search report, module, period or owner..." }
               : null;
   const [openMenu, setOpenMenu] = useState<"company" | "date" | "profile" | "notification" | null>(null);
   const [query, setQuery] = useState("");

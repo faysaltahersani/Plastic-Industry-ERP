@@ -7,12 +7,35 @@ import type { Notify } from "@/components/layout/app-shell";
 import { ProductThumb } from "@/components/warehouse-inventory/warehouse-shared";
 import { scrapHeaders, scrapMetrics, type ScrapMetric, type ScrapScreen } from "./scrap-data";
 
+function exportRecyclingEfficiency(notify: Notify) {
+  const rows = [
+    ["Metric", "Value", "Context"],
+    ["Recovery yield", "95.4%", "13.0 t input"],
+    ["Recovered", "12.4 t", "QC-released"],
+    ["Process loss", "0.6 t", "Shred, wash and filter"],
+    ["Line availability", "91%", "Current week"],
+    ["RC-01 PET", "95.2%", "Recycling line"],
+    ["RC-02 PP", "94.4%", "Recycling line"],
+    ["RC-03 LDPE", "95.9%", "Recycling line"],
+  ];
+  const csv = rows.map((row) => row.map((cell) => `"${cell.replaceAll('"', '""')}"`).join(",")).join("\n");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "recycling-efficiency-2026-10-08.csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  notify("Recycling efficiency report exported");
+}
+
 export function ScrapHeader({ screen, notify }: { screen: ScrapScreen; notify: Notify }) {
   const config = scrapHeaders[screen];
   const action = <><Icon name={config.icon ?? "plus"} size={15} />{config.action}</>;
   return <div className="page-heading-row product-page-heading-row procurement-heading-row production-heading-row quality-heading-row scrap-heading-row">
     <div className="page-heading"><p className="breadcrumb">SCRAP &amp; RECYCLING / {config.section}</p><h1>{config.title}</h1><p>{config.description}</p></div>
-    <div className="company-heading-actions"><div className="page-filters"><button className="filter-button" type="button" onClick={() => notify("Recycling date: 08 Oct 2026")}><Icon name="clock" size={15} />08 Oct 2026</button><select className="filter-button" aria-label="Plant" defaultValue="All Plants" onChange={(event) => notify(`Plant filter: ${event.target.value}`)}><option>All Plants</option><option>Gazipur</option><option>Narayanganj</option><option>Chattogram</option></select></div>{config.href ? <Link href={config.href} className="primary-button procurement-heading-button">{action}</Link> : <button className="primary-button procurement-heading-button" type="button" onClick={() => notify(`${config.action} opened`)}>{action}</button>}</div>
+    <div className="company-heading-actions"><div className="page-filters"><button className="filter-button" type="button" onClick={() => notify("Recycling date: 08 Oct 2026")}><Icon name="clock" size={15} />08 Oct 2026</button><select className="filter-button" aria-label="Plant" defaultValue="All Plants" onChange={(event) => notify(`Plant filter: ${event.target.value}`)}><option>All Plants</option><option>Gazipur</option><option>Narayanganj</option><option>Chattogram</option></select></div>{config.href ? <Link href={config.href} className="primary-button procurement-heading-button">{action}</Link> : <button className="primary-button procurement-heading-button" type="button" onClick={() => screen === 17 ? exportRecyclingEfficiency(notify) : notify(`${config.action} opened`)}>{action}</button>}</div>
   </div>;
 }
 
