@@ -19,10 +19,26 @@ export interface ReferenceRecord {
 
 export interface ReferenceProductVisual {
   name: string;
+  src?: string;
   note?: string;
   value?: string;
   heading?: string;
   fields?: Array<[string, string]>;
+}
+
+export interface ReferenceHeroVisual {
+  src: string;
+  alt: string;
+  eyebrow?: string;
+  title: string;
+  note?: string;
+  tags?: string[];
+}
+
+export interface ReferenceMediaVisual {
+  src: string;
+  alt: string;
+  caption?: string;
 }
 
 export interface ReferenceProfileVisual {
@@ -68,4 +84,6 @@ export interface ReferencePageConfig {
   leftProducts?: ReferenceProductVisual[];
   rightProducts?: ReferenceProductVisual[];
   profile?: ReferenceProfileVisual;
+  hero?: ReferenceHeroVisual;
+  leftImage?: ReferenceMediaVisual;
 }

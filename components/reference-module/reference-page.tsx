@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import type { ReferencePageConfig, ReferenceRecord, ReferenceSection } from "./reference-types";
-import { ReferenceActions, ReferenceBars, ReferenceBottom, ReferenceChart, ReferenceFields, ReferenceHeader, ReferenceInfo, ReferenceNotice, ReferencePanel, ReferenceProductFeature, ReferenceProductGallery, ReferenceProductList, ReferenceProfile, ReferenceStages, ReferenceSummary, ReferenceTable, ReferenceTitle, ReferenceToolbar } from "./reference-ui";
+import { ReferenceActions, ReferenceBars, ReferenceBottom, ReferenceChart, ReferenceFields, ReferenceHeader, ReferenceHero, ReferenceInfo, ReferenceMedia, ReferenceNotice, ReferencePanel, ReferenceProductFeature, ReferenceProductGallery, ReferenceProductList, ReferenceProfile, ReferenceStages, ReferenceSummary, ReferenceTable, ReferenceTitle, ReferenceToolbar } from "./reference-ui";
 
 export function ReferenceModulePage({ config, appSection }: { config: ReferencePageConfig; appSection: ReferenceSection }) {
   const [query, setQuery] = useState("");
@@ -23,6 +23,7 @@ export function ReferenceModulePage({ config, appSection }: { config: ReferenceP
 
   return <AppShell section={appSection}>{(notify) => {
     const primaryContent = <>
+      {config.hero && <ReferenceHero visual={config.hero} />}
       {config.profile && <ReferenceProfile profile={config.profile} />}
       {config.stages && <ReferenceStages labels={config.stages} />}
       {config.fields && <ReferenceFields fields={config.fields} />}
@@ -38,7 +39,7 @@ export function ReferenceModulePage({ config, appSection }: { config: ReferenceP
       {config.primaryProduct ? <div className="reference-primary-product-grid"><div>{primaryContent}</div><ReferenceProductFeature product={config.primaryProduct} /></div> : primaryContent}
     </ReferencePanel>
     <div className="quality-secondary-grid reference-secondary-grid">
-      <ReferencePanel><ReferenceTitle title={config.leftTitle ?? "Performance overview"} />{config.leftProducts ? <ReferenceProductList items={config.leftProducts} /> : config.chart ? <ReferenceChart labels={config.chart.labels} values={config.chart.values} display={config.chart.display} /> : <ReferenceBars items={config.bars ?? [["Current", "84%", 84], ["Target", "72%", 72], ["Pending", "38%", 38], ["Risk", "16%", 16]]} />}{!config.chart && !config.leftProducts && <ReferenceNotice>Figures reflect the selected company, period and operational scope.</ReferenceNotice>}</ReferencePanel>
+      <ReferencePanel><ReferenceTitle title={config.leftTitle ?? "Performance overview"} />{config.leftImage && <ReferenceMedia visual={config.leftImage} />}{config.leftProducts ? <ReferenceProductList items={config.leftProducts} /> : config.chart ? <ReferenceChart labels={config.chart.labels} values={config.chart.values} display={config.chart.display} /> : <ReferenceBars items={config.bars ?? [["Current", "84%", 84], ["Target", "72%", 72], ["Pending", "38%", 38], ["Risk", "16%", 16]]} />}{!config.chart && !config.leftProducts && <ReferenceNotice>Figures reflect the selected company, period and operational scope.</ReferenceNotice>}</ReferencePanel>
       <ReferencePanel><ReferenceTitle title={config.rightTitle ?? "Activity and next actions"} />{config.rightProducts ? <ReferenceProductGallery items={config.rightProducts} /> : <ReferenceActions items={config.activities ?? [["Latest record updated", "Owner and timestamp recorded", "Today"], ["Approval checkpoint", "Assigned reviewer notified", "Open"], ["Related documents", "Supporting records are linked", "Ready"]]} />}</ReferencePanel>
     </div>
     <ReferenceBottom items={config.bottom ?? [["Current view", config.title, config.section], ["Scope", config.scope ?? "All Accounts", "Working selection"], ["Control", "Validated", "Rules applied"], ["Next review", "12 Oct", "Owner assigned"]]} />

@@ -1081,6 +1081,9 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
     "CRM & Customers",
     "Sales",
     "Export",
+    "Costing",
+    "Maintenance",
+    "Logistics",
     "Accounting & Finance",
     "HR & Payroll",
     "Documents",
@@ -1328,11 +1331,11 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
               ? Object.keys(hrChildPaths)
               : group.label === "Accounting & Finance" && isFinancePage
               ? Object.keys(financeChildPaths)
-              : group.label === "Logistics" && isLogisticsPage
+              : group.label === "Logistics"
               ? Object.keys(logisticsChildPaths)
-              : group.label === "Maintenance" && isMaintenancePage
+              : group.label === "Maintenance"
               ? Object.keys(maintenanceChildPaths)
-              : group.label === "Costing" && isCostingPage
+              : group.label === "Costing"
               ? Object.keys(costingChildPaths)
               : group.label === "Export"
               ? Object.keys(exportChildPaths)

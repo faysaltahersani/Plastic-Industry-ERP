@@ -4,6 +4,26 @@ import { ReferenceModulePage } from "@/components/reference-module/reference-pag
 import type { ReferencePageConfig } from "@/components/reference-module/reference-types";
 import { exportPages } from "./export-data";
 
+const recordBuyerNames: Record<string, string> = {
+  "EO-2026-0074": "BlueWave Trading LLC", "EO-2026-0068": "Harbor Retail FZE", "EO-2026-0064": "GulfPack FZE", "EO-2026-0061": "Northstar Foods",
+  "BUY-0042": "BlueWave Trading LLC", "BUY-0028": "Harbor Retail FZE", "BUY-0031": "GulfPack FZE", "BUY-0045": "Eastline Trade LLC",
+  "LC-2026-0348": "BlueWave Trading LLC", "LC-2026-0339": "Harbor Retail FZE", "LC-2026-0328": "GulfPack FZE",
+  "SHP-2026-0074": "BlueWave Trading LLC", "SHP-2026-0068": "Harbor Retail FZE", "SHP-2026-0064": "GulfPack FZE", "SHP-2026-0061": "Northstar Foods",
+  "CAXU-742183-4": "BlueWave Trading LLC", "TGHU-516820-3": "Harbor Retail FZE", "MSCU-428153-6": "GulfPack FZE", "FSCU-391204-1": "Northstar Foods",
+  "BOOK-2026-118": "BlueWave Trading LLC", "BOOK-2026-112": "Harbor Retail FZE", "BOOK-2026-106": "GulfPack FZE",
+};
+
+const recordProducts: Record<string, { name: string; note: string; value: string }> = {
+  "EO-2026-0074": { name: "PET Preform 28 mm", note: "FG-PET-PF28 · 500 cartons", value: "500,000 pcs" },
+  "EO-2026-0068": { name: "PET Bottle 500 ml", note: "FG-PET-500 · clear PET", value: "350,000 pcs" },
+  "EO-2026-0064": { name: "HDPE Chemical Can 5 L", note: "FG-HDPE-5L · natural HDPE", value: "150,000 pcs" },
+  "EO-2026-0061": { name: "Food Container 750 ml", note: "FG-PP-750 · clear PP", value: "240,000 pcs" },
+  "CAXU-742183-4": { name: "PET Preform 28 mm", note: "FG-PET-PF28 · 500 cartons", value: "500 cartons" },
+  "TGHU-516820-3": { name: "Blue Industrial Crate", note: "FG-PP-CRATE · stackable", value: "13,800 kg" },
+  "MSCU-428153-6": { name: "HDPE Chemical Can 5 L", note: "FG-HDPE-5L · natural HDPE", value: "9,600 kg" },
+  "FSCU-391204-1": { name: "Food Container 750 ml", note: "FG-PP-750 · clear PP", value: "12,400 kg" },
+};
+
 interface ExportDetailOverride {
   metricValues: [string, string, string, string];
   metricNotes: [string, string, string, string];
@@ -52,12 +72,19 @@ export function ExportScreen({ page, recordId }: { page: keyof typeof exportPage
   const source = exportPages[page] ?? exportPages.overview;
   const normalizedRecordId = recordId ? decodeURIComponent(recordId) : undefined;
   const detail = normalizedRecordId ? exportDetailRecords[page]?.[normalizedRecordId] : undefined;
+  const buyerName = normalizedRecordId ? recordBuyerNames[normalizedRecordId] : undefined;
+  const product = normalizedRecordId ? recordProducts[normalizedRecordId] : undefined;
+  const initials = buyerName?.split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
   const config: ReferencePageConfig = detail
     ? {
         ...source,
         metrics: source.metrics.map((item, index) => ({ ...item, value: detail.metricValues[index], note: detail.metricNotes[index] })),
         panelTitle: detail.panelTitle,
         facts: detail.facts,
+        profile: source.profile && buyerName ? { ...source.profile, initials: initials ?? source.profile.initials, name: `${normalizedRecordId} · ${buyerName}`, note: `${page.replaceAll("-", " ")} · controlled export record` } : source.profile,
+        leftProducts: page === "order-details" && product ? [product] : source.leftProducts,
+        primaryProduct: page === "container-details" && product && source.primaryProduct ? { ...source.primaryProduct, name: product.name, note: product.note, fields: [["Product", product.name], ["Cargo", product.value], ...(source.primaryProduct.fields?.slice(2) ?? [])] } : source.primaryProduct,
+        hero: page === "shipment-details" && source.hero && buyerName ? { ...source.hero, title: `${normalizedRecordId} · ${buyerName} export route`, note: `${detail.facts[2]?.[1] ?? "Export vessel"} · ${detail.facts[3]?.[1] ?? "voyage"} · ${detail.facts[0]?.[1] ?? "container assigned"}` } : source.hero,
       }
     : normalizedRecordId
       ? { ...source, metrics: source.metrics.map((item, index) => index === 0 ? { ...item, value: normalizedRecordId, note: "Selected export record" } : item), panelTitle: `${normalizedRecordId} · controlled export record` }

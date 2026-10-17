@@ -1,6 +1,7 @@
 import type { ReferenceMetric, ReferencePageConfig, ReferenceRecord, ReferenceRow } from "@/components/reference-module/reference-types";
 
-const rec = (title: string, note: string, badge?: string): ReferenceRecord => ({ title, note, badge });
+const productTerms = ["preform", "bottle", "chemical can", "hdpe can", "food container", "crate", "stretch film"];
+const rec = (title: string, note: string, badge?: string): ReferenceRecord => ({ title, note, badge, image: productTerms.some((term) => title.toLowerCase().includes(term)) || undefined });
 const metrics = (a: [string, string, string], b: [string, string, string], c: [string, string, string], d: [string, string, string]): ReferenceMetric[] => [
   { label: a[0], value: a[1], note: a[2], tone: "blue" },
   { label: b[0], value: b[1], note: b[2], tone: "mint" },
@@ -28,7 +29,7 @@ const base = (section: string, title: string, description: string, action: strin
 const orderRows: ReferenceRow[] = [
   { href: "/exports/orders/EO-2026-0074", cells: ["EO-2026-0074 · BlueWave", rec("PET Preform 28 mm", "FG-PET-PF28", "PF"), "500,000 pcs", "USD 60,000", "18 Oct", "Booked"] },
   { href: "/exports/orders/EO-2026-0068", cells: ["EO-2026-0068 · Harbor Retail", rec("PET Bottle 500 ml", "FG-PET-500", "PB"), "350,000 pcs", "USD 42,000", "12 Oct", "At port"] },
-  { href: "/exports/orders/EO-2026-0064", cells: ["EO-2026-0064 · GulfPack", rec("HDPE Can 5 L", "FG-HDPE-5L", "HC"), "150,000 pcs", "USD 74,500", "08 Oct", "In transit"] },
+  { href: "/exports/orders/EO-2026-0064", cells: ["EO-2026-0064 · GulfPack", rec("HDPE Chemical Can 5 L", "FG-HDPE-5L", "HC"), "150,000 pcs", "USD 74,500", "08 Oct", "In transit"] },
   { href: "/exports/orders/EO-2026-0061", cells: ["EO-2026-0061 · Northstar", rec("Food Container 750 ml", "FG-PP-750", "FC"), "240,000 pcs", "USD 38,200", "02 Oct", "On water"] },
 ];
 
@@ -67,7 +68,7 @@ const freightRows: ReferenceRow[] = [
 
 export const exportPages: Record<string, ReferencePageConfig> = {
   overview: base("Overview", "Export Dashboard", "Monitor overseas orders, shipments, documents and receivables across markets.", "Open export worklist", metrics(["Booked export value", "USD 1.24M", "Open export orders"], ["Active shipments", "14", "Across four carriers"], ["Documents due", "6", "This week"], ["Export receivable", "USD 310k", "Across buyers"]), { panelTitle: "Chattogram export corridor", facts: [["Orders", "39 open"], ["At port", "4 shipments"], ["In transit", "6 shipments"], ["On-time dispatch", "94%"], ["Document completeness", "91%"], ["Planned margin", "23.3%"]], leftTitle: "Product and destination mix", bars: [["UAE", "38%", 100], ["Saudi Arabia", "29%", 76], ["Malaysia", "19%", 50], ["Other", "14%", 37]], rightTitle: "Export worklist" }),
-  inquiries: base("Inquiries", "Export Inquiry", "Capture overseas buyer demand, samples, commercial requirements and next actions.", "Create inquiry", metrics(["Open inquiries", "28", "Current pipeline"], ["Qualified", "17", "Commercial fit"], ["Awaiting samples", "6", "Product validation"], ["New buyer", "BlueWave", "UAE market"]), { panelTitle: "Overseas buyer inquiry register", placeholder: "Search inquiry, buyer or market...", filters: ["All markets", "Open"], columns: ["INQUIRY / BUYER", "MARKET", "PRODUCT", "QUANTITY", "OWNER", "STATUS"], rows: [{ cells: ["INQ-2026-0118 · BlueWave", "UAE", "PET Preform 28 mm", "500,000 pcs", "Farhana Akter", "Qualified"] }, { cells: ["INQ-2026-0112 · Harbor", "UAE", "PET Bottle 500 ml", "350,000 pcs", "R. Chowdhury", "Sample due"] }, { cells: ["INQ-2026-0106 · GulfPack", "KSA", "HDPE Can 5 L", "150,000 pcs", "N. Rahman", "Quoted"] }], leftTitle: "Inquiry funnel", rightTitle: "Buyer follow-ups" }),
+  inquiries: base("Inquiries", "Export Inquiry", "Capture overseas buyer demand, samples, commercial requirements and next actions.", "Create inquiry", metrics(["Open inquiries", "28", "Current pipeline"], ["Qualified", "17", "Commercial fit"], ["Awaiting samples", "6", "Product validation"], ["New buyer", "BlueWave", "UAE market"]), { panelTitle: "Overseas buyer inquiry register", placeholder: "Search inquiry, buyer or market...", filters: ["All markets", "Open"], columns: ["INQUIRY / BUYER", "MARKET", "PRODUCT / PHOTO", "QUANTITY", "OWNER", "STATUS"], rows: [{ cells: ["INQ-2026-0118 · BlueWave", "UAE", rec("PET Preform 28 mm", "FG-PET-PF28"), "500,000 pcs", "Farhana Akter", "Qualified"] }, { cells: ["INQ-2026-0112 · Harbor", "UAE", rec("PET Bottle 500 ml", "FG-PET-500"), "350,000 pcs", "R. Chowdhury", "Sample due"] }, { cells: ["INQ-2026-0106 · GulfPack", "KSA", rec("HDPE Chemical Can 5 L", "FG-HDPE-5L"), "150,000 pcs", "N. Rahman", "Quoted"] }], leftTitle: "Inquiry funnel", rightTitle: "Buyer follow-ups" }),
   quotations: base("Quotations", "Export Quotation", "Prepare foreign-currency offers with approved product, packing and trade terms.", "Submit quotation", metrics(["Export quote", "EQ-2026-0074", "BlueWave Trading"], ["Quoted value", "USD 60,000", "500k preforms"], ["Unit price", "USD 0.12", "Per piece"], ["Validity", "31 Oct", "Buyer response"]), { panelTitle: "Commercial offer", stages: ["Draft", "Cost check", "Approval", "Issue"], fields: [["Quotation", "EQ-2026-0074"], ["Buyer", "BlueWave Trading LLC"], ["Product", "PET Preform 28 mm"], ["Quantity", "500,000 pcs"], ["Incoterm", "FOB Chattogram"], ["Payment", "LC at sight"], ["Destination", "Jebel Ali, UAE"], ["Validity", "31 Oct 2026"]], leftTitle: "Quoted product", rightTitle: "Cost and margin guardrail" }),
   orders: base("Orders", "Export Order", "Track confirmed overseas demand through production, documents and shipment booking.", "Create export order", metrics(["Open export orders", "39", "Current commitments"], ["Open FOB value", "USD 1.24M", "Across markets"], ["Production linked", "27", "Work orders active"], ["Shipment risk", "4", "Needs attention"]), { panelTitle: "Export order register", panelAction: "Open order", panelActionHref: "/exports/orders/EO-2026-0074", placeholder: "Search order, buyer or product...", filters: ["All markets", "Open"], columns: ["ORDER / BUYER", "PRODUCT", "QUANTITY", "FOB VALUE", "ETD", "STATUS"], rows: orderRows, leftTitle: "Order readiness", rightTitle: "Priority orders" }),
   "order-details": base("Order Details", "Export Order Details", "Inspect the confirmed overseas order, contract, production and shipment commitments.", "Download order", metrics(["Order", "EO-2026-0074", "BlueWave Trading"], ["FOB value", "USD 60,000", "500k preforms"], ["Container", "1 × 40’ HC", "Reserved"], ["ETD", "18 Oct", "Chattogram"]), { panelTitle: "EO-2026-0074 · confirmed export commitment", facts: [["Buyer PO", "BW-PO-184"], ["Contract", "SC-2026-0074"], ["Product", "PET Preform 28 mm"], ["Quantity", "500,000 pcs"], ["Incoterm", "FOB Chattogram"], ["Payment", "LC at sight"]], leftTitle: "Production and shipment links", rightTitle: "Order timeline" }),
@@ -102,3 +103,92 @@ export const exportPages: Record<string, ReferencePageConfig> = {
   receipts: base("Buyer Receipts", "Export Payment", "Record inward foreign-currency payments and match them to commercial invoices.", "Download payment", metrics(["Payment", "EPAY-2026-0051", "Northstar Foods"], ["Received", "USD 38,200", "Bank transfer"], ["Invoice matched", "CI-2026-0061", "Full settlement"], ["Value date", "05 Oct", "Bank confirmed"]), { panelTitle: "EPAY-2026-0051 · inward receipt", stages: ["Bank credit", "Verify", "Allocate", "Close"], facts: [["Payment date", "05 Oct 2026"], ["Receiving bank", "Nominated bank"], ["Currency", "USD"], ["Gross receipt", "38,200"], ["Bank reference", "INW-2026-5108"], ["Status", "Matched"]], leftTitle: "Receipt trail", rightTitle: "Invoice allocation" }),
   analytics: base("Analytics", "Export Analytics", "Measure market demand, shipment performance, document readiness and realized margin.", "Export analytics report", metrics(["Export bookings", "USD 1.24M", "Open orders"], ["On-time dispatch", "94%", "Rolling 90 days"], ["Planned margin", "23.3%", "BlueWave case"], ["Overdue AR", "USD 28k", "Two buyers"]), { panelTitle: "Export value trend", chart: { labels: ["APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT"], values: [50, 55, 64, 72, 78, 85, 94], display: [118, 136, 158, 188, 205, 224, 248] }, leftTitle: "Operational scorecard", bars: [["On-time dispatch", "94%", 94], ["Document completeness", "91%", 91], ["Container utilization", "82%", 82], ["Export gross margin", "23.3%", 67]], rightTitle: "Management alerts" }),
 };
+
+const preformProduct = {
+  heading: "Exported product",
+  name: "PET Preform 28 mm",
+  note: "FG-PET-PF28 · Clear PET · carton 1,000",
+  fields: [["SKU", "FG-PET-PF28"], ["Quantity", "500,000 pcs"], ["Cartons", "500"], ["Unit rate", "USD 0.12"], ["FOB value", "USD 60,000"]] as Array<[string, string]>,
+};
+
+const portHero = {
+  src: "/exports/chattogram-port.png",
+  alt: "Container vessel, cranes and export cargo at Chattogram port",
+};
+
+Object.assign(exportPages.overview, {
+  hero: { ...portHero, title: "Plastic products moving to global buyers", note: "From approved production lots to packed containers, customs release and buyer delivery.", tags: ["Shipment linked", "Buyer verified"] },
+  leftProducts: [
+    { name: "PET Preform 28 mm", note: "FG-PET-PF28 · Clear · carton 1,000", value: "USD 420k" },
+    { name: "HDPE Chemical Can 5 L", note: "FG-HDPE-5L · Natural HDPE", value: "USD 315k" },
+    { name: "Blue Industrial Crate", note: "FG-PP-CRATE · Stackable", value: "USD 210k" },
+  ],
+});
+
+Object.assign(exportPages.quotations, {
+  profile: { initials: "BW", name: "EQ-2026-0074 · BlueWave Trading LLC", note: "INQ-2026-0118 · 500,000 PET preforms · buyer-approved sample", tags: ["Source-linked", "Buyer verified"] },
+  primaryProduct: { ...preformProduct, heading: "Quoted product" },
+});
+Object.assign(exportPages["order-details"], {
+  profile: { initials: "BW", name: "EO-2026-0074 · BlueWave Trading LLC", note: "Sales contract SC-2026-0074 · PET Preform 28 mm · Jebel Ali, UAE", tags: ["Source-linked", "Buyer verified"] },
+  leftProducts: [{ name: "PET Preform 28 mm", note: "FG-PET-PF28 · 500 cartons", value: "500,000 pcs" }],
+});
+Object.assign(exportPages["buyer-details"], {
+  profile: { initials: "BW", name: "BUY-0042 · BlueWave Trading LLC", note: "Dubai, UAE · PET packaging distributor · account owner N. Rahman", tags: ["Source-linked", "Buyer verified"] },
+});
+Object.assign(exportPages.contract, {
+  profile: { initials: "BW", name: "SC-2026-0074 · BlueWave Trading LLC", note: "EO-2026-0074 · PET Preform 28 mm · one 40’ HC container", tags: ["Source-linked", "Buyer verified"] },
+  primaryProduct: { ...preformProduct, heading: "Contracted product" },
+});
+Object.assign(exportPages.proforma, { primaryProduct: { ...preformProduct, heading: "PI product and pack" } });
+Object.assign(exportPages["pi-approval"], {
+  profile: { initials: "BW", name: "PI-2026-0074 · BlueWave Trading LLC", note: "SC-2026-0074 and EO-2026-0074 · USD 60,000 FOB", tags: ["Source-linked", "Buyer verified"] },
+});
+Object.assign(exportPages["lc-details"], {
+  profile: { initials: "BW", name: "LC-2026-0348 · BlueWave Trading LLC", note: "EO-2026-0074 · buyer bank advice received 08 Oct 2026", tags: ["Source-linked", "Buyer verified"] },
+});
+Object.assign(exportPages.exp, {
+  profile: { initials: "BW", name: "EXP-2026-0074 · BlueWave Trading LLC", note: "EO-0074 · PI-0074 · PET Preform 28 mm · FOB Chattogram", tags: ["Source-linked", "Buyer verified"] },
+});
+Object.assign(exportPages.invoice, { primaryProduct: { ...preformProduct, heading: "Exported product" } });
+Object.assign(exportPages.packing, {
+  primaryProduct: { heading: "Packing reference photo", name: "Packed export pallets", src: "/warehouse/dispatch.png", note: "500 cartons · 20 pallets · ready for container loading", fields: [["Net cargo", "10,000 kg"], ["Gross cargo", "11,250 kg"], ["Container", "40’ HC"]] },
+});
+Object.assign(exportPages.origin, {
+  profile: { initials: "BW", name: "COO-2026-0074 · BlueWave Trading LLC", note: "EO-0074 · SHP-0074 · PET Preform 28 mm · destination UAE", tags: ["Source-linked", "Buyer verified"] },
+});
+Object.assign(exportPages.shipments, { leftImage: { ...portHero, caption: "Chattogram terminal · BlueWave vessel booking and container route" } });
+Object.assign(exportPages["shipment-details"], {
+  hero: { ...portHero, title: "SHP-2026-0074 · Chattogram to Jebel Ali", note: "Bay Meridian · Voyage 126E · booking BOOK-2026-118", tags: ["Shipment linked", "Buyer verified"] },
+});
+Object.assign(exportPages["container-details"], {
+  profile: { initials: "BW", name: "CAXU 742183-4 · BlueWave shipment", note: "40’ high-cube · booking BOOK-2026-118 · vessel Bay Meridian 126E", tags: ["Source-linked", "Buyer verified"] },
+  primaryProduct: { ...preformProduct, heading: "Cargo and seal plan", fields: [["Cartons", "500"], ["Pallets", "20"], ["Product", "PET preform"], ["Seal", "SEAL-GZ-1810"]] },
+});
+Object.assign(exportPages.bol, {
+  primaryProduct: { heading: "Shipment particulars", name: "Chattogram export shipment", src: portHero.src, note: "Bay Meridian · Container CAXU 742183-4", fields: [["Cartons", "500"], ["Cargo gross", "11,250 kg"], ["Net", "10,000 kg"], ["FOB value", "USD 60,000"], ["ETD", "18 Oct"]] },
+});
+Object.assign(exportPages["freight-details"], {
+  profile: { initials: "BW", name: "BOOK-2026-118 · BlueWave Trading LLC", note: "SHP-0074 · one 40’ HC · Chattogram to Jebel Ali", tags: ["Source-linked", "Buyer verified"] },
+});
+Object.assign(exportPages.clearance, {
+  profile: { initials: "BW", name: "CUS-2026-0074 · BlueWave Trading LLC", note: "EO-0074 · SHP-0074 · CAXU 742183-4 · FOB Chattogram", tags: ["Source-linked", "Buyer verified"] },
+});
+Object.assign(exportPages.port, {
+  hero: { ...portHero, title: "Export cargo through Chattogram", note: "Carrier booking, terminal gate, yard position and vessel loading in one operational view.", tags: ["Shipment linked", "Buyer verified"] },
+});
+Object.assign(exportPages.costing, { primaryProduct: { ...preformProduct, heading: "Costed product and container", fields: [["Unit cost", "USD 0.092"], ["Selling rate", "USD 0.120"], ["Unit profit", "USD 0.028"], ["Output", "500,000 pcs"], ["Container", "40’ HC"], ["FOB port", "Chattogram"]] } });
+Object.assign(exportPages.profitability, {
+  rightProducts: [
+    { name: "PET Preform 28 mm", note: "FG-PET-PF28", value: "23.3%" },
+    { name: "HDPE Chemical Can 5 L", note: "FG-HDPE-5L", value: "20.6%" },
+    { name: "Blue Industrial Crate", note: "FG-PP-CRATE", value: "17.1%" },
+    { name: "Food Container 750 ml", note: "FG-PP-750", value: "18.4%" },
+  ],
+});
+Object.assign(exportPages.tracking, {
+  hero: { ...portHero, title: "Gazipur → Chattogram → Jebel Ali", note: "BlueWave Trading · Bay Meridian 126E · 40’ HC CAXU 742183-4", tags: ["Shipment linked", "Buyer verified"] },
+});
+Object.assign(exportPages.receipts, {
+  profile: { initials: "NF", name: "EPAY-2026-0051 · Northstar Foods", note: "CI-2026-0061 · SHP-2026-0061 · Port Klang, Malaysia", tags: ["Source-linked", "Buyer verified"] },
+});
