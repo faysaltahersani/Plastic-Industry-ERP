@@ -57,11 +57,11 @@ export function TopBar({ section, onOpenMenu, onAction }: TopBarProps) {
                   : isDocumentsPage
                     ? { aria: "Search document, category, owner, version, or tag", placeholder: "Search document, category, owner, version or tag..." }
                     : isApprovalsPage
-                      ? { aria: "Search approval, request, notification, or workflow", placeholder: "Search approval, request, notification or workflow..." }
+                      ? { aria: "Search approval, notification, case, or owner", placeholder: "Search approval, notification, case or owner..." }
                       : isBiPage
-                        ? { aria: "Search KPI, dashboard, business unit, or metric", placeholder: "Search KPI, dashboard, business unit or metric..." }
+                        ? { aria: "Search dashboard, KPI, product, or source record", placeholder: "Search dashboard, KPI, product or source record..." }
                         : isReportsPage
-                          ? { aria: "Search report, module, period, or owner", placeholder: "Search report, module, period or owner..." }
+                          ? { aria: "Search report, metric, product, or document", placeholder: "Search report, metric, product or document..." }
               : null;
   const [openMenu, setOpenMenu] = useState<"company" | "date" | "profile" | "notification" | null>(null);
   const [query, setQuery] = useState("");

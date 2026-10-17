@@ -37,8 +37,8 @@ const mix: Array<[string, string, number]> = [["Current period", "October 2026",
 
 export const reportSpecs: EnterprisePageSpec[] = seeds.map(([key, path, title, description, metricOne, valueOne, metricTwo, valueTwo], index) => ({
   key, path, section: title.replace(" Report", ""), title, description, action: "Export report", kind: "report",
-  metrics: [[metricOne, valueOne, "Selected reporting period"], [metricTwo, valueTwo, "October 2026"], ["Report status", "Current", "Latest posted data"], ["Data quality", "99.8%", "Validated sources"]],
-  panelTitle: index === 0 ? "Report catalogue and recent activity" : `${title.replace(" Report", "")} trend and comparison`,
+  metrics: index === 0 ? [["Reports available", "28", "Cross-module catalogue"], ["Generated today", "46", "PDF + spreadsheet"], ["Scheduled runs", "12", "Next at 18:00"], ["Exceptions", "6", "Owner follow-up"]] : [[metricOne, valueOne, "Selected reporting period"], [metricTwo, valueTwo, "October 2026"], ["Report status", "Current", "Latest posted data"], ["Data quality", "99.8%", "Validated sources"]],
+  panelTitle: index === 0 ? "Reporting activity" : `${title.replace(" Report", "")} trend and comparison`,
   bars: mix,
   chart: { labels: ["APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT"], values: [48 + (index % 4) * 3, 57, 64 + (index % 5), 69, 74, 81, 88 - (index % 3)], display: [48, 57, 64, 69, 74, 81, 88] },
   facts: [["Reporting period", "01–08 Oct 2026"], ["Company", "Delta Polymer Industries"], ["Plant scope", "All plants"], ["Prepared by", "ERP reporting engine"], ["Last refresh", "08 Oct · 10:30"], ["Approval", "Validated"]],

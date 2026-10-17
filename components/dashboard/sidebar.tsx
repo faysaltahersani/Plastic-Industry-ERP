@@ -651,18 +651,18 @@ const documentChildPaths: Record<string, string> = {
 
 const approvalChildPaths: Record<string, string> = {
   Overview: "/approvals",
-  "Pending approvals": "/approvals/pending",
-  "Approval details": "/approvals/details/PI-2026-0074",
-  "Approval history": "/approvals/history",
-  "Notification center": "/approvals/notifications",
-  "Notification details": "/approvals/notifications/NTF-2026-0814",
-  "Alert configuration": "/approvals/alerts",
-  "Workflow configuration": "/approvals/workflows",
+  "Pending inbox": "/approvals/pending",
+  "Approval case": "/approvals/details/PI-2026-0074",
+  Decisions: "/approvals/history",
+  Notifications: "/approvals/notifications",
+  "Notification detail": "/approvals/notifications/NTF-2026-0814",
+  "Alert rules": "/approvals/alerts",
+  Workflows: "/approvals/workflows",
 };
 
 const biChildPaths: Record<string, string> = {
-  Overview: "/bi",
-  "Business overview": "/bi/overview",
+  Executive: "/bi",
+  "Business Overview": "/bi/overview",
   Sales: "/bi/sales",
   Purchase: "/bi/purchase",
   Production: "/bi/production",
@@ -671,44 +671,44 @@ const biChildPaths: Record<string, string> = {
   Export: "/bi/export",
   Finance: "/bi/finance",
   Profitability: "/bi/profitability",
-  "Machine / OEE": "/bi/machine-oee",
+  "Machine/OEE": "/bi/machine-oee",
   QC: "/bi/quality",
   Wastage: "/bi/wastage",
   Recycling: "/bi/recycling",
   Customer: "/bi/customers",
   Supplier: "/bi/suppliers",
-  "Cash flow": "/bi/cash-flow",
-  KPIs: "/bi/kpis",
+  "Cash Flow": "/bi/cash-flow",
+  KPI: "/bi/kpis",
 };
 
 const reportChildPaths: Record<string, string> = {
-  Overview: "/reports",
-  "Production report": "/reports/production",
-  "Production efficiency": "/reports/production/efficiency",
-  "Production wastage": "/reports/production/wastage",
-  "Material consumption": "/reports/materials/consumption",
-  "Material variance": "/reports/materials/variance",
-  "Stock report": "/reports/stock",
-  "Stock valuation": "/reports/stock/valuation",
-  "Inventory aging": "/reports/inventory/aging",
-  "Purchase report": "/reports/purchase",
-  "Supplier performance": "/reports/suppliers/performance",
-  "Sales report": "/reports/sales",
-  "Customer sales": "/reports/sales/customers",
-  "Sales return": "/reports/sales/returns",
-  "Import report": "/reports/import",
-  "Import cost": "/reports/import/cost",
-  "Landed cost": "/reports/landed-cost",
-  "Export report": "/reports/export",
-  "Export shipment": "/reports/export/shipments",
-  "Export profit": "/reports/export/profit",
-  "QC report": "/reports/quality",
-  "Scrap report": "/reports/scrap",
-  "Recycling report": "/reports/recycling",
-  "Machine performance": "/reports/machines/performance",
-  "Maintenance report": "/reports/maintenance",
-  "Costing report": "/reports/costing",
-  "Financial report": "/reports/finance",
+  Report: "/reports",
+  Production: "/reports/production",
+  "Production Efficiency": "/reports/production/efficiency",
+  "Production Wastage": "/reports/production/wastage",
+  "Raw Material Consumption": "/reports/materials/consumption",
+  "Material Variance": "/reports/materials/variance",
+  Stock: "/reports/stock",
+  "Stock Valuation": "/reports/stock/valuation",
+  "Inventory Aging": "/reports/inventory/aging",
+  Purchase: "/reports/purchase",
+  "Supplier Performance": "/reports/suppliers/performance",
+  Sales: "/reports/sales",
+  "Customer Sales": "/reports/sales/customers",
+  "Sales Return": "/reports/sales/returns",
+  Import: "/reports/import",
+  "Import Cost": "/reports/import/cost",
+  "Landed Cost": "/reports/landed-cost",
+  Export: "/reports/export",
+  "Export Shipment": "/reports/export/shipments",
+  "Export Profit": "/reports/export/profit",
+  QC: "/reports/quality",
+  Scrap: "/reports/scrap",
+  Recycling: "/reports/recycling",
+  "Machine Performance": "/reports/machines/performance",
+  Maintenance: "/reports/maintenance",
+  Costing: "/reports/costing",
+  Financial: "/reports/finance",
   "Management MIS": "/reports/management-mis",
 };
 
@@ -917,10 +917,10 @@ function isDocumentChildActive(label: string, pathname: string) {
 
 function isApprovalChildActive(label: string, pathname: string) {
   if (label === "Overview") return pathname === "/approvals";
-  if (label === "Pending approvals") return pathname === "/approvals/pending";
-  if (label === "Approval details") return /^\/approvals\/details\/[^/]+$/.test(pathname);
-  if (label === "Notification center") return pathname === "/approvals/notifications";
-  if (label === "Notification details") return /^\/approvals\/notifications\/[^/]+$/.test(pathname);
+  if (label === "Pending inbox") return pathname === "/approvals/pending";
+  if (label === "Approval case") return /^\/approvals\/details\/[^/]+$/.test(pathname);
+  if (label === "Notifications") return pathname === "/approvals/notifications";
+  if (label === "Notification detail") return /^\/approvals\/notifications\/[^/]+$/.test(pathname);
   return pathname === approvalChildPaths[label];
 }
 

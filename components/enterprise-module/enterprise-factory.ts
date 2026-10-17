@@ -14,6 +14,8 @@ export interface EnterprisePageSpec {
   panelTitle?: string;
   panelAction?: string;
   panelActionHref?: string;
+  leftTitle?: string;
+  rightTitle?: string;
   columns?: string[];
   rows?: ReferenceRow[];
   fields?: Array<[string, string]>;
@@ -75,8 +77,8 @@ export function makeEnterprisePage(module: string, spec: EnterprisePageSpec): Re
     panelAction: spec.panelAction,
     panelActionHref: spec.panelActionHref,
     notice: spec.notice ?? "All records remain linked to their source document, owner, approval trail and reporting period.",
-    leftTitle: spec.kind === "report" || spec.kind === "dashboard" ? "Performance trend" : "Control position",
-    rightTitle: spec.kind === "form" ? "Readiness and approval" : "Activity and exceptions",
+    leftTitle: spec.leftTitle ?? (spec.kind === "report" || spec.kind === "dashboard" ? "Performance trend" : "Control position"),
+    rightTitle: spec.rightTitle ?? (spec.kind === "form" ? "Readiness and approval" : "Activity and exceptions"),
     activities: spec.activities ?? [["Latest update", "Owner and timestamp recorded", "Today"], ["Approval checkpoint", "Assigned reviewer notified", "Open"], ["Supporting records", "Source documents are linked", "Ready"]],
     bottom: spec.bottom,
     primaryProduct: spec.primaryProduct,

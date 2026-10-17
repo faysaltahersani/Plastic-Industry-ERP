@@ -3,7 +3,7 @@ import { makeEnterprisePage, type EnterprisePageSpec } from "@/components/enterp
 type BiSeed = [string, string, string, string, Array<[string, string, string]>, Array<[string, string, number]>];
 
 const seeds: BiSeed[] = [
-  ["executive", "", "Executive Dashboard", "Enterprise performance across revenue, production, cash, service and risk.", [["Revenue MTD", "৳ 186.4M", "+12.8% vs plan"], ["Gross margin", "24.6%", "+1.8 pts"], ["Production output", "8.42M", "96.4% of plan"], ["Cash position", "৳ 64.8M", "18 days cover"]], [["Revenue attainment", "103%", 100], ["Production plan", "96%", 96], ["OTIF delivery", "94%", 94], ["Working capital", "88%", 88]]],
+  ["executive", "", "Executive Dashboard", "Board-level view of sales, margin, plant execution, cash and decisions for 01–08 Oct.", [["Net revenue", "৳ 12.80M", "Oct 01–08 · posted"], ["Gross profit", "৳ 3.20M", "25.0% gross margin"], ["Net profit", "৳ 1.20M", "9.4% net margin"], ["Cash & bank", "৳ 4.60M", "As of 08 Oct"]], [["Production output", "820 t", 100], ["QC process yield", "97.8%", 98], ["Attendance", "398 / 428", 93], ["Pending approvals", "23", 58]]],
   ["overview", "overview", "Business Overview", "A consolidated operating view of demand, supply, people and financial performance.", [["Net sales", "৳ 186.4M", "October MTD"], ["Orders booked", "328", "Domestic and export"], ["Output", "8.42M pcs", "Across factories"], ["EBITDA", "৳ 31.7M", "17.0% margin"]], [["Commercial", "104% of plan", 100], ["Operations", "96% of plan", 96], ["Supply chain", "91% of plan", 91], ["People", "98% of plan", 98]]],
   ["sales", "sales", "Sales Dashboard", "Analyze bookings, invoices, collections, channel mix and customer momentum.", [["Sales MTD", "৳ 86.4M", "+14.2% YoY"], ["Open pipeline", "৳ 42.8M", "Weighted value"], ["Orders", "286", "92% confirmed"], ["Collection", "৳ 68.2M", "79% realized"]], [["Industrial packaging", "৳ 34.8M", 100], ["Consumer packaging", "৳ 26.4M", 76], ["Agriculture", "৳ 15.2M", 44], ["Other", "৳ 10.0M", 29]]],
   ["purchase", "purchase", "Purchase Dashboard", "Monitor purchase demand, sourcing, order value, supplier lead time and savings.", [["PO value MTD", "৳ 72.8M", "126 purchase orders"], ["Open commitments", "৳ 38.6M", "Awaiting delivery"], ["Savings", "৳ 3.4M", "4.5% negotiated"], ["On-time supply", "91.8%", "+2.4 pts"]], [["Raw materials", "৳ 52.8M", 100], ["Packaging", "৳ 10.6M", 48], ["Spares", "৳ 6.2M", 30], ["Services", "৳ 3.2M", 18]]],
@@ -24,8 +24,9 @@ const seeds: BiSeed[] = [
 ];
 
 export const biSpecs: EnterprisePageSpec[] = seeds.map(([key, path, title, description, metrics, bars]) => ({
-  key, path, section: title.replace(" Dashboard", ""), title, description, action: "Export dashboard", kind: "dashboard", metrics,
-  panelTitle: `${title.replace(" Dashboard", "")} performance trend`, bars,
+  key, path, section: title.replace(" Dashboard", ""), title, description, action: key === "executive" ? "Export insights" : "Export dashboard", kind: "dashboard", metrics,
+  panelTitle: key === "executive" ? "Revenue and profit pulse" : `${title.replace(" Dashboard", "")} performance trend`, bars,
+  rightTitle: key === "executive" ? "Operating health" : undefined,
   chart: { labels: ["APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT"], values: [54, 61, 67, 72, 69, 81, 88], display: [54, 61, 67, 72, 69, 81, 88] },
   bottom: [["Data freshness", "Live", "Operational sources connected"], ["Coverage", "100%", "All reporting entities"], ["Open actions", "12", "Assigned to KPI owners"]],
 }));
