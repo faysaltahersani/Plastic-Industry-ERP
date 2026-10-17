@@ -1,17 +1,33 @@
 "use client";
 
+import { useEffect, useMemo, useState } from "react";
 import { AppShell } from "@/components/layout/app-shell";
-import type { ReferencePageConfig, ReferenceSection } from "./reference-types";
+import type { ReferencePageConfig, ReferenceRecord, ReferenceSection } from "./reference-types";
 import { ReferenceActions, ReferenceBars, ReferenceBottom, ReferenceChart, ReferenceFields, ReferenceHeader, ReferenceInfo, ReferenceNotice, ReferencePanel, ReferenceProductFeature, ReferenceProductGallery, ReferenceProductList, ReferenceProfile, ReferenceStages, ReferenceSummary, ReferenceTable, ReferenceTitle, ReferenceToolbar } from "./reference-ui";
 
 export function ReferenceModulePage({ config, appSection }: { config: ReferencePageConfig; appSection: ReferenceSection }) {
+  const [query, setQuery] = useState("");
+  useEffect(() => setQuery(""), [config.section]);
+  const visibleRows = useMemo(() => {
+    const normalized = query.trim().toLocaleLowerCase();
+    if (!normalized || !config.rows) return config.rows;
+    return config.rows.filter((row) => row.cells.some((cell) => {
+      if (typeof cell === "string" || typeof cell === "number") return String(cell).toLocaleLowerCase().includes(normalized);
+      if (cell && typeof cell === "object" && "title" in cell) {
+        const record = cell as ReferenceRecord;
+        return `${record.title} ${record.note ?? ""} ${record.badge ?? ""}`.toLocaleLowerCase().includes(normalized);
+      }
+      return false;
+    }));
+  }, [config.rows, query]);
+
   return <AppShell section={appSection}>{(notify) => {
     const primaryContent = <>
       {config.profile && <ReferenceProfile profile={config.profile} />}
       {config.stages && <ReferenceStages labels={config.stages} />}
       {config.fields && <ReferenceFields fields={config.fields} />}
       {config.facts && <ReferenceInfo items={config.facts} />}
-      {config.columns && config.rows && <><ReferenceToolbar placeholder={config.placeholder ?? `Search ${config.title.toLowerCase()}...`} filters={config.filters} notify={notify} /><ReferenceTable columns={config.columns} rows={config.rows} className={config.tableClassName} /></>}
+      {config.columns && config.rows && <><ReferenceToolbar placeholder={config.placeholder ?? `Search ${config.title.toLowerCase()}...`} filters={config.filters} notify={notify} query={query} onQueryChange={setQuery} columns={config.columns} rows={visibleRows ?? []} fileName={`${appSection}-${config.section}`} /><ReferenceTable columns={config.columns} rows={visibleRows ?? []} className={config.tableClassName} emptyMessage={query ? `No records match “${query}”.` : undefined} /></>}
       {config.notice && <ReferenceNotice>{config.notice}</ReferenceNotice>}
     </>;
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Icon } from "@/components/icons";
 import type { Notify } from "@/components/layout/app-shell";
 import { ProductThumb } from "@/components/warehouse-inventory/warehouse-shared";
@@ -24,14 +24,25 @@ export function ReferenceNotice({ children }: { children: ReactNode }) { return 
 
 function isRecord(value: unknown): value is ReferenceRecord { return Boolean(value && typeof value === "object" && "title" in value); }
 
-export function ReferenceTable({ columns, rows, className = "" }: { columns: string[]; rows: ReferenceRow[]; className?: string }) {
+export function ReferenceTable({ columns, rows, className = "", emptyMessage = "No records available." }: { columns: string[]; rows: ReferenceRow[]; className?: string; emptyMessage?: string }) {
   const renderCell = (cell: ReferenceRow["cells"][number]) => isRecord(cell) ? <span className={`reference-record${cell.image ? " is-product" : ""}`}>{cell.image ? <ProductThumb name={cell.title} /> : <b>{cell.badge ?? cell.title.slice(0, 2).toUpperCase()}</b>}<span><strong>{cell.title}</strong>{cell.note && <small>{cell.note}</small>}</span></span> : cell;
-  return <div className="quality-table-scroll"><table className={`quality-table reference-table ${className}`}><thead><tr>{columns.map((column) => <th key={column}>{column}</th>)}</tr></thead><tbody>{rows.map((row, rowIndex) => <tr key={row.href ?? `row-${rowIndex}`}>{row.cells.map((cell, cellIndex) => <td key={`${rowIndex}-${cellIndex}`}>{row.href && cellIndex === 0 ? <Link className="quality-row-link" href={row.href}>{renderCell(cell)}</Link> : renderCell(cell)}</td>)}</tr>)}</tbody></table></div>;
+  return <div className="quality-table-scroll"><table className={`quality-table reference-table ${className}`}><thead><tr>{columns.map((column) => <th key={column}>{column}</th>)}</tr></thead><tbody>{rows.length ? rows.map((row, rowIndex) => <tr key={row.href ?? `row-${rowIndex}`}>{row.cells.map((cell, cellIndex) => <td key={`${rowIndex}-${cellIndex}`}>{row.href ? <Link className={cellIndex === 0 ? "quality-row-link reference-cell-link" : "reference-cell-link"} href={row.href} aria-label={cellIndex === 0 ? `Open ${typeof cell === "string" ? cell : "record"}` : undefined}>{renderCell(cell)}</Link> : renderCell(cell)}</td>)}</tr>) : <tr><td className="reference-empty-row" colSpan={columns.length}>{emptyMessage}</td></tr>}</tbody></table></div>;
 }
 
-export function ReferenceToolbar({ placeholder, notify, filters = ["All types", "All status"] }: { placeholder: string; notify: Notify; filters?: string[] }) {
-  const [query, setQuery] = useState("");
-  return <div className="quality-toolbar"><label><Icon name="search" size={14} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={placeholder} /></label><div>{filters.map((filter) => <select aria-label={filter} defaultValue={filter} key={filter}><option>{filter}</option><option>Active</option><option>Review</option></select>)}<button type="button" onClick={() => notify("Data exported")}><Icon name="download" size={14} />Export</button></div></div>;
+export function ReferenceToolbar({ placeholder, notify, filters = ["All types", "All status"], query, onQueryChange, columns, rows, fileName }: { placeholder: string; notify: Notify; filters?: string[]; query: string; onQueryChange: (value: string) => void; columns: string[]; rows: ReferenceRow[]; fileName: string }) {
+  const exportCsv = () => {
+    const cellText = (cell: ReferenceRow["cells"][number]) => isRecord(cell) ? [cell.title, cell.note].filter(Boolean).join(" · ") : typeof cell === "string" || typeof cell === "number" ? String(cell) : "";
+    const escapeCsv = (value: string) => `"${value.replaceAll('"', '""')}"`;
+    const csv = [columns, ...rows.map((row) => row.cells.map(cellText))].map((line) => line.map((value) => escapeCsv(String(value))).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" }));
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `${fileName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.csv`;
+    anchor.click();
+    URL.revokeObjectURL(url);
+    notify(`${rows.length} record${rows.length === 1 ? "" : "s"} exported`);
+  };
+  return <div className="quality-toolbar"><label><Icon name="search" size={14} /><input value={query} onChange={(event) => onQueryChange(event.target.value)} placeholder={placeholder} /></label><div>{filters.map((filter) => <select aria-label={filter} defaultValue={filter} key={filter} onChange={(event) => notify(`${filter}: ${event.target.value}`)}><option>{filter}</option><option>Active</option><option>Review</option></select>)}<button type="button" onClick={exportCsv}><Icon name="download" size={14} />Export</button></div></div>;
 }
 
 export function ReferenceBars({ items }: { items: Array<[string, string, number]> }) { return <div className="quality-bars">{items.map(([label, value, width], index) => <article key={`${label}-${index}`}><span>{label}</span><i><b style={{ width: `${width}%` }} /></i><strong>{value}</strong></article>)}</div>; }

@@ -1334,7 +1334,7 @@ export function Sidebar({ section, mobileOpen, onClose, onAction }: SidebarProps
               ? Object.keys(maintenanceChildPaths)
               : group.label === "Costing" && isCostingPage
               ? Object.keys(costingChildPaths)
-              : group.label === "Export" && isExportPage
+              : group.label === "Export"
               ? Object.keys(exportChildPaths)
               : group.label === "Sales"
               ? Object.keys(salesChildPaths)
