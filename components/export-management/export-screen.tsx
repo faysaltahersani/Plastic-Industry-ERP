@@ -2,6 +2,7 @@
 
 import { ReferenceModulePage } from "@/components/reference-module/reference-page";
 import type { ReferencePageConfig } from "@/components/reference-module/reference-types";
+import { safeDecodeURIComponent } from "@/lib/security/uri";
 import { exportPages } from "./export-data";
 
 const recordBuyerNames: Record<string, string> = {
@@ -70,7 +71,7 @@ const exportDetailRecords: Record<string, Record<string, ExportDetailOverride>> 
 
 export function ExportScreen({ page, recordId }: { page: keyof typeof exportPages; recordId?: string }) {
   const source = exportPages[page] ?? exportPages.overview;
-  const normalizedRecordId = recordId ? decodeURIComponent(recordId) : undefined;
+  const normalizedRecordId = recordId ? safeDecodeURIComponent(recordId) : undefined;
   const detail = normalizedRecordId ? exportDetailRecords[page]?.[normalizedRecordId] : undefined;
   const buyerName = normalizedRecordId ? recordBuyerNames[normalizedRecordId] : undefined;
   const product = normalizedRecordId ? recordProducts[normalizedRecordId] : undefined;

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import type { Notify } from "@/components/layout/app-shell";
+import { createCsv } from "@/lib/security/csv";
 import type { Branch } from "./branches-data";
 
 const pageSize = 7;
@@ -45,7 +46,7 @@ export function BranchesTable({ branches, notify, onDeactivate }: { branches: Br
   const exportBranches = () => {
     const headings = ["Branch", "Code", "Company", "Location", "Type", "Staff", "Status"];
     const rows = filteredBranches.map((branch) => [branch.name, branch.code, branch.company, branch.location, branch.type, String(branch.staff), branch.status]);
-    const csv = [headings, ...rows].map((row) => row.map((value) => `"${value.replaceAll('"', '""')}"`).join(",")).join("\n");
+    const csv = createCsv([headings, ...rows]);
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;

@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/icons";
 import type { Notify } from "@/components/layout/app-shell";
-import { addedBranchesKey, type Branch } from "./branches-data";
+import { normalizeRecordCode, validateLocalRecordIdentity } from "@/lib/client-record-validation";
+import { addedBranchesKey, initialBranches, type Branch } from "./branches-data";
 
 interface BranchFormState {
   parentCompany: string;
@@ -88,28 +89,41 @@ export function BranchCreateForm({ notify }: { notify: Notify }) {
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const initials = form.branchName.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+    let saved: Branch[];
+    try {
+      const stored = JSON.parse(window.localStorage.getItem(addedBranchesKey) ?? "[]") as unknown;
+      if (!Array.isArray(stored)) throw new Error("Stored branch list is not an array");
+      saved = stored as Branch[];
+    } catch {
+      notify("Stored branch data is invalid. No records were changed.");
+      return;
+    }
+
+    const validationError = validateLocalRecordIdentity("Branch", form.branchName, form.branchCode, [...initialBranches, ...saved]);
+    if (validationError) {
+      notify(validationError);
+      return;
+    }
+
+    const branchName = form.branchName.trim();
+    const branchCode = normalizeRecordCode(form.branchCode);
+    const initials = branchName.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
     const newBranch: Branch = {
       id: Date.now(),
       initials,
-      name: form.branchName,
+      name: branchName,
       organization: form.parentCompany.replace(/\s+(Ltd\.?|Limited)$/i, ""),
       company: form.parentCompany,
-      code: form.branchCode.toUpperCase(),
+      code: branchCode,
       location: form.district,
       type: form.branchType,
       staff: 0,
       status: "Review",
     };
 
-    try {
-      const saved = JSON.parse(window.localStorage.getItem(addedBranchesKey) ?? "[]") as Branch[];
-      window.localStorage.setItem(addedBranchesKey, JSON.stringify([...(Array.isArray(saved) ? saved : []), newBranch]));
-      window.localStorage.removeItem(branchDraftKey);
-    } catch {
-      window.localStorage.setItem(addedBranchesKey, JSON.stringify([newBranch]));
-    }
-    notify(`${form.branchName} created successfully`);
+    window.localStorage.setItem(addedBranchesKey, JSON.stringify([...saved, newBranch]));
+    window.localStorage.removeItem(branchDraftKey);
+    notify(`${branchName} created successfully`);
     router.push("/branches");
   };
 
@@ -131,8 +145,8 @@ export function BranchCreateForm({ notify }: { notify: Notify }) {
           </header>
           <div className="company-field-grid">
             <label><RequiredLabel field="parentCompany" /><select name="parentCompany" value={form.parentCompany} onChange={updateField} required><option>Delta Polymer Industries Ltd.</option><option>Bengal Flexipack Ltd.</option><option>Prime PET Solutions Ltd.</option><option>GreenCycle Plastics Ltd.</option></select></label>
-            <label><RequiredLabel field="branchName" /><input name="branchName" value={form.branchName} onChange={updateField} placeholder="e.g. Sylhet Sales Office" required /></label>
-            <label><RequiredLabel field="branchCode" /><input name="branchCode" value={form.branchCode} onChange={updateField} required /></label>
+            <label><RequiredLabel field="branchName" /><input name="branchName" value={form.branchName} onChange={updateField} placeholder="e.g. Sylhet Sales Office" maxLength={120} required /></label>
+            <label><RequiredLabel field="branchCode" /><input name="branchCode" value={form.branchCode} onChange={updateField} maxLength={32} pattern="[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*" title="Use letters, numbers, and single hyphens only" required /></label>
             <label><RequiredLabel field="branchType" /><select name="branchType" value={form.branchType} onChange={updateField} required><option>Sales office</option><option>Corporate</option><option>Factory office</option><option>Export office</option><option>Regional office</option></select></label>
             <label><RequiredLabel field="openingDate" /><input name="openingDate" value={form.openingDate} onChange={updateField} placeholder="DD / MM / YYYY" inputMode="numeric" required /></label>
             <label><RequiredLabel field="branchManager" /><select name="branchManager" value={form.branchManager} onChange={updateField} required><option value="" disabled>Select employee</option><option>Shafiqur Rahman</option><option>Mahmud Hasan</option><option>Nusrat Jahan</option></select></label>

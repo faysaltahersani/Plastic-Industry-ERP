@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 import { Icon } from "@/components/icons";
 import type { Notify } from "@/components/layout/app-shell";
 import { ProductThumb } from "@/components/warehouse-inventory/warehouse-shared";
+import { createCsv } from "@/lib/security/csv";
 import { scrapHeaders, scrapMetrics, type ScrapMetric, type ScrapScreen } from "./scrap-data";
 
 function exportRecyclingEfficiency(notify: Notify) {
@@ -18,7 +19,7 @@ function exportRecyclingEfficiency(notify: Notify) {
     ["RC-02 PP", "94.4%", "Recycling line"],
     ["RC-03 LDPE", "95.9%", "Recycling line"],
   ];
-  const csv = rows.map((row) => row.map((cell) => `"${cell.replaceAll('"', '""')}"`).join(",")).join("\n");
+  const csv = createCsv(rows);
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;

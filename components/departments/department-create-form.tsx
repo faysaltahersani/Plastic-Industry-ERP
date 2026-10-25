@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/icons";
 import type { Notify } from "@/components/layout/app-shell";
-import { addedDepartmentsKey, type Department } from "./departments-data";
+import { normalizeRecordCode, validateLocalRecordIdentity } from "@/lib/client-record-validation";
+import { addedDepartmentsKey, initialDepartments, type Department } from "./departments-data";
 
 interface DepartmentFormState {
   departmentName: string;
@@ -82,13 +83,31 @@ export function DepartmentCreateForm({ notify }: { notify: Notify }) {
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const initials = form.departmentName.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+    let saved: Department[];
+    try {
+      const stored = JSON.parse(window.localStorage.getItem(addedDepartmentsKey) ?? "[]") as unknown;
+      if (!Array.isArray(stored)) throw new Error("Stored department list is not an array");
+      saved = stored as Department[];
+    } catch {
+      notify("Stored department data is invalid. No records were changed.");
+      return;
+    }
+
+    const validationError = validateLocalRecordIdentity("Department", form.departmentName, form.departmentCode, [...initialDepartments, ...saved]);
+    if (validationError) {
+      notify(validationError);
+      return;
+    }
+
+    const departmentName = form.departmentName.trim();
+    const departmentCode = normalizeRecordCode(form.departmentCode);
+    const initials = departmentName.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
     const newDepartment: Department = {
       id: Date.now(),
       initials,
-      name: form.departmentName,
+      name: departmentName,
       description: form.description,
-      code: form.departmentCode.toUpperCase(),
+      code: departmentCode,
       functionName: form.category,
       scope: form.locationScope,
       employees: 0,
@@ -98,14 +117,9 @@ export function DepartmentCreateForm({ notify }: { notify: Notify }) {
       company: form.company,
     };
 
-    try {
-      const saved = JSON.parse(window.localStorage.getItem(addedDepartmentsKey) ?? "[]") as Department[];
-      window.localStorage.setItem(addedDepartmentsKey, JSON.stringify([...(Array.isArray(saved) ? saved : []), newDepartment]));
-      window.localStorage.removeItem(departmentDraftKey);
-    } catch {
-      window.localStorage.setItem(addedDepartmentsKey, JSON.stringify([newDepartment]));
-    }
-    notify(`${form.departmentName} created successfully`);
+    window.localStorage.setItem(addedDepartmentsKey, JSON.stringify([...saved, newDepartment]));
+    window.localStorage.removeItem(departmentDraftKey);
+    notify(`${departmentName} created successfully`);
     router.push("/departments");
   };
 
@@ -126,8 +140,8 @@ export function DepartmentCreateForm({ notify }: { notify: Notify }) {
             <div><h2>Department identity</h2><p>How this team appears across the ERP</p></div>
           </header>
           <div className="company-field-grid">
-            <label><RequiredLabel field="departmentName" /><input name="departmentName" value={form.departmentName} onChange={updateField} placeholder="e.g. Research & Development" required /></label>
-            <label><RequiredLabel field="departmentCode" /><input name="departmentCode" value={form.departmentCode} onChange={updateField} required /></label>
+            <label><RequiredLabel field="departmentName" /><input name="departmentName" value={form.departmentName} onChange={updateField} placeholder="e.g. Research & Development" maxLength={120} required /></label>
+            <label><RequiredLabel field="departmentCode" /><input name="departmentCode" value={form.departmentCode} onChange={updateField} maxLength={32} pattern="[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*" title="Use letters, numbers, and single hyphens only" required /></label>
             <label><RequiredLabel field="company" /><select name="company" value={form.company} onChange={updateField} required><option>Delta Polymer Industries Ltd.</option><option>Bengal Flexipack Ltd.</option><option>Prime PET Solutions Ltd.</option><option>GreenCycle Plastics Ltd.</option><option>Nova Household Products</option><option>Mitra Packaging Works</option></select></label>
             <label><RequiredLabel field="locationScope" /><select name="locationScope" value={form.locationScope} onChange={updateField} required><option>All locations</option><option>Head Office</option><option>3 factories</option><option>6 factories</option></select></label>
             <label><RequiredLabel field="category" /><select name="category" value={form.category} onChange={updateField} required><option>Operations</option><option>Quality</option><option>Supply Chain</option><option>Finance</option><option>People</option><option>Technology</option></select></label>

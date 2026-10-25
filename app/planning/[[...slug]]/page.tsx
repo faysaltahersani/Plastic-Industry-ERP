@@ -1,5 +1,6 @@
 import { PlanningScreen } from "@/components/planning-mrp/planning-screen";
 import type { PlanningScreen as PlanningScreenNumber } from "@/components/planning-mrp/planning-data";
+import { safeDecodeURIComponent } from "@/lib/security/uri";
 
 const staticScreens: Record<string, PlanningScreenNumber> = {
   "": 1,
@@ -36,7 +37,7 @@ export default async function PlanningPage({ params }: { params: Promise<{ slug?
   let productCode: string | undefined;
   if (slug[0] === "requirements" && slug[1]) {
     screen = 4;
-    productCode = decodeURIComponent(slug[1]);
+    productCode = safeDecodeURIComponent(slug[1]);
   }
   return <PlanningScreen screen={screen} productCode={productCode} />;
 }

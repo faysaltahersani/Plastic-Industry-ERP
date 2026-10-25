@@ -1,3 +1,5 @@
+import { createCsv } from "@/lib/security/csv";
+
 export type AuditEventStatus = "Success" | "Review" | "Blocked";
 
 export interface AuditEvent {
@@ -50,7 +52,7 @@ export const auditEvents: AuditEvent[] = [
 export function downloadAuditEvents(events: AuditEvent[], filename = "plasticpro-audit-log.csv") {
   const headings = ["Event", "User", "Module", "Record", "Date & time", "IP address", "Status"];
   const rows = events.map((event) => [event.event, event.user, event.module, event.record, event.dateTime, event.ipAddress, event.status]);
-  const csv = [headings, ...rows].map((row) => row.map((value) => `"${value.replaceAll('"', '""')}"`).join(",")).join("\n");
+  const csv = createCsv([headings, ...rows]);
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;

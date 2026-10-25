@@ -12,6 +12,8 @@
 # local tooling output
 *.log
 qa-*.png
+/output/
+/.tmp-production-qa/
 
 # OS and editor files
 .DS_Store

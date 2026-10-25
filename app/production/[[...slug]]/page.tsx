@@ -1,5 +1,6 @@
 import { ProductionScreen } from "@/components/production-management/production-screen";
 import type { ProductionScreen as ProductionScreenNumber } from "@/components/production-management/production-data";
+import { safeDecodeURIComponent } from "@/lib/security/uri";
 
 const staticScreens: Record<string, ProductionScreenNumber> = {
   "": 1,
@@ -43,11 +44,11 @@ export default async function ProductionPage({ params }: { params: Promise<{ slu
   const props: { orderCode?: string; batchCode?: string; wipCode?: string } = {};
 
   if (slug[0] === "orders" && slug[1] && slug[1] !== "new" && slug[1] !== "approval") {
-    props.orderCode = decodeURIComponent(slug[1]);
+    props.orderCode = safeDecodeURIComponent(slug[1]);
     screen = slug[2] === "approval" ? 5 : 4;
   }
-  if (slug[0] === "batches" && slug[1]) { props.batchCode = decodeURIComponent(slug[1]); screen = 13; }
-  if (slug[0] === "wip" && slug[1]) { props.wipCode = decodeURIComponent(slug[1]); screen = 17; }
+  if (slug[0] === "batches" && slug[1]) { props.batchCode = safeDecodeURIComponent(slug[1]); screen = 13; }
+  if (slug[0] === "wip" && slug[1]) { props.wipCode = safeDecodeURIComponent(slug[1]); screen = 17; }
 
   return <ProductionScreen screen={screen} {...props} />;
 }

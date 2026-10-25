@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import type { Notify } from "@/components/layout/app-shell";
+import { createCsv } from "@/lib/security/csv";
 import type { Factory } from "./factories-data";
 
 function FactoryStatus({ status }: { status: Factory["status"] }) {
@@ -52,7 +53,7 @@ export function FactoriesTable({ factories, notify, onDeactivate }: { factories:
   const exportFactories = () => {
     const headings = ["Factory", "Code", "Company", "Process", "Location", "Capacity", "Utilization", "Status"];
     const rows = filteredFactories.map((factory) => [factory.name, factory.code, factory.company, factory.process, factory.location, factory.capacity, `${factory.utilization}%`, factory.status]);
-    const csv = [headings, ...rows].map((row) => row.map((value) => `"${value.replaceAll('"', '""')}"`).join(",")).join("\n");
+    const csv = createCsv([headings, ...rows]);
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;

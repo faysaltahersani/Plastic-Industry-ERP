@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/icons";
 import type { Notify } from "@/components/layout/app-shell";
-import { addedFactoriesKey, type Factory } from "./factories-data";
+import { normalizeRecordCode, validateLocalRecordIdentity } from "@/lib/client-record-validation";
+import { addedFactoriesKey, initialFactories, type Factory } from "./factories-data";
 
 interface FactoryFormState {
   parentCompany: string;
@@ -88,12 +89,30 @@ export function FactoryCreateForm({ notify }: { notify: Notify }) {
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const initials = form.factoryName.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+    let saved: Factory[];
+    try {
+      const stored = JSON.parse(window.localStorage.getItem(addedFactoriesKey) ?? "[]") as unknown;
+      if (!Array.isArray(stored)) throw new Error("Stored factory list is not an array");
+      saved = stored as Factory[];
+    } catch {
+      notify("Stored factory data is invalid. No records were changed.");
+      return;
+    }
+
+    const validationError = validateLocalRecordIdentity("Factory", form.factoryName, form.factoryCode, [...initialFactories, ...saved]);
+    if (validationError) {
+      notify(validationError);
+      return;
+    }
+
+    const factoryName = form.factoryName.trim();
+    const factoryCode = normalizeRecordCode(form.factoryCode);
+    const initials = factoryName.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
     const newFactory: Factory = {
       id: Date.now(),
       initials,
-      name: form.factoryName,
-      code: form.factoryCode.toUpperCase(),
+      name: factoryName,
+      code: factoryCode,
       company: form.parentCompany,
       process: form.primaryProcess,
       location: form.district,
@@ -102,14 +121,9 @@ export function FactoryCreateForm({ notify }: { notify: Notify }) {
       status: "Operational",
     };
 
-    try {
-      const saved = JSON.parse(window.localStorage.getItem(addedFactoriesKey) ?? "[]") as Factory[];
-      window.localStorage.setItem(addedFactoriesKey, JSON.stringify([...(Array.isArray(saved) ? saved : []), newFactory]));
-      window.localStorage.removeItem(factoryDraftKey);
-    } catch {
-      window.localStorage.setItem(addedFactoriesKey, JSON.stringify([newFactory]));
-    }
-    notify(`${form.factoryName} created successfully`);
+    window.localStorage.setItem(addedFactoriesKey, JSON.stringify([...saved, newFactory]));
+    window.localStorage.removeItem(factoryDraftKey);
+    notify(`${factoryName} created successfully`);
     router.push("/factories");
   };
 
@@ -131,8 +145,8 @@ export function FactoryCreateForm({ notify }: { notify: Notify }) {
           </header>
           <div className="company-field-grid">
             <label><RequiredLabel field="parentCompany" /><select name="parentCompany" value={form.parentCompany} onChange={updateField} required><option>Delta Polymer Industries Ltd.</option><option>Bengal Flexipack Ltd.</option><option>Prime PET Solutions Ltd.</option><option>GreenCycle Plastics Ltd.</option><option>Nova Household Products</option><option>Mitra Packaging Works</option></select></label>
-            <label><RequiredLabel field="factoryName" /><input name="factoryName" value={form.factoryName} onChange={updateField} placeholder="e.g. Delta Compounding Plant" required /></label>
-            <label><RequiredLabel field="factoryCode" /><input name="factoryCode" value={form.factoryCode} onChange={updateField} required /></label>
+            <label><RequiredLabel field="factoryName" /><input name="factoryName" value={form.factoryName} onChange={updateField} placeholder="e.g. Delta Compounding Plant" maxLength={120} required /></label>
+            <label><RequiredLabel field="factoryCode" /><input name="factoryCode" value={form.factoryCode} onChange={updateField} maxLength={32} pattern="[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*" title="Use letters, numbers, and single hyphens only" required /></label>
             <label><RequiredLabel field="primaryProcess" /><select name="primaryProcess" value={form.primaryProcess} onChange={updateField} required><option>Injection molding</option><option>Extrusion</option><option>Blow molding</option><option>Film + printing</option><option>PET preforms</option><option>Recycling</option><option>Packaging</option><option>Compounding</option></select></label>
             <label><RequiredLabel field="openingDate" /><input name="openingDate" value={form.openingDate} onChange={updateField} placeholder="DD / MM / YYYY" inputMode="numeric" required /></label>
             <label><RequiredLabel field="siteManager" /><select name="siteManager" value={form.siteManager} onChange={updateField} required><option value="" disabled>Select manager</option><option>Mahmud Hasan</option><option>Nusrat Jahan</option><option>Farhana Islam</option><option>Shafiqur Rahman</option></select></label>

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/icons";
 import type { Notify } from "@/components/layout/app-shell";
+import { createCsv } from "@/lib/security/csv";
 import type { Department } from "./departments-data";
 
 function DepartmentStatus({ status }: { status: Department["status"] }) {
@@ -48,7 +49,7 @@ export function DepartmentsTable({ departments, notify, onDeactivate }: { depart
   const exportDepartments = () => {
     const headings = ["Department", "Code", "Function", "Scope", "Employees", "Head of department", "Status"];
     const rows = filteredDepartments.map((department) => [department.name, department.code, department.functionName, department.scope, String(department.employees), department.head, department.status]);
-    const csv = [headings, ...rows].map((row) => row.map((value) => `"${value.replaceAll('"', '""')}"`).join(",")).join("\n");
+    const csv = createCsv([headings, ...rows]);
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;

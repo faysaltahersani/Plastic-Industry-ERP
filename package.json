@@ -2,14 +2,26 @@
   "name": "plasticpro-organization-dashboard",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=24.22.1 <25"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "security:audit": "npm audit --omit=dev --audit-level=high",
+    "security:api": "node scripts/security-api-audit.mjs",
+    "security:dast": "node scripts/security-dast-audit.mjs",
+    "security:logic": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/security-business-logic-audit.mjs",
+    "security:privacy": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/security-privacy-audit.mjs",
+    "security:injection": "node scripts/security-injection-audit.mjs",
+    "security:supply-chain": "node scripts/security-supply-chain-audit.mjs",
+    "security:regression": "npm run lint && npm run security:audit && npm run security:supply-chain && npm run security:api && npm run security:injection && npm run security:logic && npm run security:privacy && npm run security:dast",
+    "security:deployment-gate": "node scripts/security-deployment-gate.mjs"
   },
   "dependencies": {
-    "next": "^16.4.0",
+    "next": "^16.4.3",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },

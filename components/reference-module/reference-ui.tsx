@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { Icon } from "@/components/icons";
 import type { Notify } from "@/components/layout/app-shell";
 import { ProductThumb } from "@/components/warehouse-inventory/warehouse-shared";
+import { createCsv } from "@/lib/security/csv";
 import type { ReferenceHeroVisual, ReferenceMediaVisual, ReferenceMetric, ReferencePageConfig, ReferenceProductVisual, ReferenceProfileVisual, ReferenceRecord, ReferenceRow } from "./reference-types";
 
 export function ReferenceHeader({ config, notify }: { config: ReferencePageConfig; notify: Notify }) {
@@ -32,8 +33,7 @@ export function ReferenceTable({ columns, rows, className = "", emptyMessage = "
 export function ReferenceToolbar({ placeholder, notify, filters = ["All types", "All status"], query, onQueryChange, columns, rows, fileName }: { placeholder: string; notify: Notify; filters?: string[]; query: string; onQueryChange: (value: string) => void; columns: string[]; rows: ReferenceRow[]; fileName: string }) {
   const exportCsv = () => {
     const cellText = (cell: ReferenceRow["cells"][number]) => isRecord(cell) ? [cell.title, cell.note].filter(Boolean).join(" · ") : typeof cell === "string" || typeof cell === "number" ? String(cell) : "";
-    const escapeCsv = (value: string) => `"${value.replaceAll('"', '""')}"`;
-    const csv = [columns, ...rows.map((row) => row.cells.map(cellText))].map((line) => line.map((value) => escapeCsv(String(value))).join(",")).join("\r\n");
+    const csv = createCsv([columns, ...rows.map((row) => row.cells.map(cellText))]);
     const url = URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" }));
     const anchor = document.createElement("a");
     anchor.href = url;

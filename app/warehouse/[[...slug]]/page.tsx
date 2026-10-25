@@ -1,5 +1,6 @@
 import type { WarehouseScreen as Screen } from "@/components/warehouse-inventory/warehouse-data";
 import { WarehouseScreen } from "@/components/warehouse-inventory/warehouse-screen";
+import { safeDecodeURIComponent } from "@/lib/security/uri";
 
 const pages: Record<string, Screen> = {
   "": 1, list: 2, new: 3, zones: 5, bins: 6, stock: 7,
@@ -15,7 +16,7 @@ export default async function WarehousePage({ params }: { params: Promise<{ slug
   let screen = pages[path] ?? 1;
   let code: string | undefined;
   let edit = false;
-  if (slug.length === 2 && slug[1] === "edit") { screen = 3; code = decodeURIComponent(slug[0]); edit = true; }
-  else if (slug.length === 1 && !pages[path]) { screen = 4; code = decodeURIComponent(slug[0]); }
+  if (slug.length === 2 && slug[1] === "edit") { screen = 3; code = safeDecodeURIComponent(slug[0]); edit = true; }
+  else if (slug.length === 1 && !pages[path]) { screen = 4; code = safeDecodeURIComponent(slug[0]); }
   return <WarehouseScreen screen={screen} code={code} edit={edit} />;
 }

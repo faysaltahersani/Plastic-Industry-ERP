@@ -1,5 +1,6 @@
 import { MoldScreen } from "@/components/mold-management/mold-screen";
 import type { MoldScreen as MoldScreenNumber } from "@/components/mold-management/mold-data";
+import { safeDecodeURIComponent } from "@/lib/security/uri";
 
 const staticScreens: Record<string, MoldScreenNumber> = {
   "": 1,
@@ -27,11 +28,11 @@ export default async function MoldsPage({ params }: { params: Promise<{ slug?: s
 
   if (slug.length === 2 && slug[1] === "edit") {
     screen = 3;
-    recordCode = decodeURIComponent(slug[0]);
+    recordCode = safeDecodeURIComponent(slug[0]);
     edit = true;
   } else if (slug.length === 1 && !staticScreens[path]) {
     screen = 4;
-    recordCode = decodeURIComponent(slug[0]);
+    recordCode = safeDecodeURIComponent(slug[0]);
   }
 
   return <MoldScreen screen={screen} recordCode={recordCode} edit={edit} />;

@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/icons";
 import type { Notify } from "@/components/layout/app-shell";
+import { safeDecodeURIComponent } from "@/lib/security/uri";
 import { containers, getContainer, getLC, getPI, getRequest, getShipment, importMetrics, importRequests, lettersOfCredit, proformaInvoices, shipments } from "./import-data";
 import { Bars, FieldGrid, HorizontalBars, ImportPanel, ImportStatus, ImportSummary, InfoGrid, LinkedDocuments, MaterialCell, MoneySummary, Notice, PanelHeader, RecordHero, SelectFieldGrid, TableFooter, Timeline, Toolbar, TwoColumn, Workflow } from "./import-shared";
 
@@ -107,6 +108,6 @@ export function ContainerList({ notify }: { notify: Notify }) {
 }
 
 export function ContainerDetails({ code }: { code?: string }) {
-  const item = getContainer(code ? decodeURIComponent(code) : undefined);
+  const item = getContainer(code ? safeDecodeURIComponent(code) : undefined);
   return <><RecordHero code={item.code} title={item.size} subtitle={`${item.shipment} · Seal ${item.seal}`} status={item.status} /><div className="import-dashboard-grid"><ImportPanel><PanelHeader title="Container information" /><InfoGrid items={[["Container number", item.code], ["ISO type", "45G1"], ["Seal number", item.seal], ["Gross weight", item.weight], ["Tare weight", "3,860 kg"], ["Cargo weight", "21,620 kg"], ["Current location", item.location], ["Shipment", item.shipment]]} /></ImportPanel><ImportPanel><PanelHeader title="Movement timeline" /><Timeline items={[["Empty released", "Shanghai depot", "08 Oct · 11:20"], ["Stuffing complete", "Supplier warehouse", "09 Oct · 16:45"], ["Gate in", "Shanghai terminal", "10 Oct · 18:42"], ["Loaded on board", "Ever Glory", "12 Oct · 04:30"], ["Port arrival", "Chattogram terminal", "22 Oct · expected"]]} /></ImportPanel></div><ImportPanel><PanelHeader title="Delivery planning" /><div className="import-stat-strip"><article><small>Free time</small><strong>7 days</strong></article><article><small>Delivery location</small><strong>Gazipur Plant</strong></article><article><small>Haulier</small><strong>PortLink Logistics</strong></article><article><small>Gate pass</small><strong>Ready after release</strong></article></div></ImportPanel></>;
 }

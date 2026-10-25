@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/icons";
 import type { Notify } from "@/components/layout/app-shell";
-import type { Company } from "./companies-data";
+import { normalizeRecordCode, validateLocalRecordIdentity } from "@/lib/client-record-validation";
+import { initialCompanies, type Company } from "./companies-data";
 
 interface CompanyFormState {
   legalName: string;
@@ -91,14 +92,32 @@ export function CompanyCreateForm({ notify }: CompanyCreateFormProps) {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const words = form.legalName.split(/\s+/).filter(Boolean);
+    let existing: Company[];
+    try {
+      const stored = JSON.parse(window.localStorage.getItem("plasticpro-added-companies") ?? "[]") as unknown;
+      if (!Array.isArray(stored)) throw new Error("Stored company list is not an array");
+      existing = stored as Company[];
+    } catch {
+      notify("Stored company data is invalid. No records were changed.");
+      return;
+    }
+
+    const validationError = validateLocalRecordIdentity("Company", form.legalName, form.companyCode, [...initialCompanies, ...existing]);
+    if (validationError) {
+      notify(validationError);
+      return;
+    }
+
+    const legalName = form.legalName.trim();
+    const companyCode = normalizeRecordCode(form.companyCode);
+    const words = legalName.split(/\s+/).filter(Boolean);
     const initials = words.slice(0, 2).map((word) => word[0]).join("").toUpperCase();
     const newCompany: Company = {
       id: Date.now(),
       initials,
-      name: form.legalName,
+      name: legalName,
       sector: form.businessType,
-      code: form.companyCode.toUpperCase(),
+      code: companyCode,
       businessType: form.businessType,
       location: form.district,
       factories: 0,
@@ -106,15 +125,10 @@ export function CompanyCreateForm({ notify }: CompanyCreateFormProps) {
       status: "Review",
     };
 
-    try {
-      const existing = JSON.parse(window.localStorage.getItem("plasticpro-added-companies") ?? "[]") as Company[];
-      window.localStorage.setItem("plasticpro-added-companies", JSON.stringify([...existing, newCompany]));
-      window.localStorage.removeItem("plasticpro-company-draft");
-    } catch {
-      window.localStorage.setItem("plasticpro-added-companies", JSON.stringify([newCompany]));
-    }
+    window.localStorage.setItem("plasticpro-added-companies", JSON.stringify([...existing, newCompany]));
+    window.localStorage.removeItem("plasticpro-company-draft");
 
-    notify(`${form.legalName} created successfully`);
+    notify(`${legalName} created successfully`);
     router.push("/companies");
   };
 
@@ -135,8 +149,8 @@ export function CompanyCreateForm({ notify }: CompanyCreateFormProps) {
             <div><h2>Company identity</h2><p>Core details used across transactions and documents</p></div>
           </header>
           <div className="company-field-grid company-identity-fields">
-            <label><RequiredLabel field="legalName" /><input name="legalName" value={form.legalName} onChange={updateField} placeholder="e.g. Delta Polymer Industries Ltd." required /></label>
-            <label><RequiredLabel field="companyCode" /><input name="companyCode" value={form.companyCode} onChange={updateField} placeholder="DPI-009" required /><small>Unique code used in reports</small></label>
+            <label><RequiredLabel field="legalName" /><input name="legalName" value={form.legalName} onChange={updateField} placeholder="e.g. Delta Polymer Industries Ltd." maxLength={120} required /></label>
+            <label><RequiredLabel field="companyCode" /><input name="companyCode" value={form.companyCode} onChange={updateField} placeholder="DPI-009" maxLength={32} pattern="[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*" title="Use letters, numbers, and single hyphens only" required /><small>Unique code used in reports</small></label>
             <label><RequiredLabel field="tradeName" /><input name="tradeName" value={form.tradeName} onChange={updateField} placeholder="e.g. Delta Polymer" required /></label>
             <label><RequiredLabel field="businessType" /><select name="businessType" value={form.businessType} onChange={updateField} required><option>Manufacturing + Export</option><option>Manufacturing</option><option>Flexible packaging</option><option>Import + Distribution</option><option>Recycling + Trading</option></select></label>
             <label><RequiredLabel field="registrationNumber" /><input name="registrationNumber" value={form.registrationNumber} onChange={updateField} placeholder="RJSC registration number" required /></label>

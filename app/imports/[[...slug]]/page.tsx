@@ -1,5 +1,6 @@
 import { ImportScreen } from "@/components/import-management/import-screen";
 import type { ImportScreen as ImportScreenNumber } from "@/components/import-management/import-data";
+import { safeDecodeURIComponent } from "@/lib/security/uri";
 
 const staticScreens: Record<string, ImportScreenNumber> = {
   "": 1,
@@ -49,14 +50,14 @@ export default async function ImportsPage({ params, searchParams }: { params: Pr
     props.piCode = query.detail;
   }
 
-  if (slug[0] === "requests" && slug[1] && slug[1] !== "new") { screen = 3; props.requestCode = decodeURIComponent(slug[1]); }
-  if (slug[0] === "proforma-invoices" && slug[1] && slug[1] !== "new") { screen = 7; props.piCode = decodeURIComponent(slug[1]); }
+  if (slug[0] === "requests" && slug[1] && slug[1] !== "new") { screen = 3; props.requestCode = safeDecodeURIComponent(slug[1]); }
+  if (slug[0] === "proforma-invoices" && slug[1] && slug[1] !== "new") { screen = 7; props.piCode = safeDecodeURIComponent(slug[1]); }
   if (slug[0] === "letters-of-credit" && slug[1] && slug[1] !== "new") {
-    props.lcCode = decodeURIComponent(slug[1]);
+    props.lcCode = safeDecodeURIComponent(slug[1]);
     screen = slug[2] === "amendment" ? 11 : slug[2] === "approval" ? 12 : 10;
   }
-  if (slug[0] === "shipments" && slug[1] && slug[1] !== "new") { screen = 15; props.shipmentCode = decodeURIComponent(slug[1]); }
-  if (slug[0] === "containers" && slug[1]) { screen = 17; props.containerCode = decodeURIComponent(slug[1]); }
+  if (slug[0] === "shipments" && slug[1] && slug[1] !== "new") { screen = 15; props.shipmentCode = safeDecodeURIComponent(slug[1]); }
+  if (slug[0] === "containers" && slug[1]) { screen = 17; props.containerCode = safeDecodeURIComponent(slug[1]); }
 
   return <ImportScreen screen={screen} {...props} />;
 }

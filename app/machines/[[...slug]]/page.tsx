@@ -1,5 +1,6 @@
 import { MachineScreen } from "@/components/machine-management/machine-screen";
 import type { MachineScreen as MachineScreenNumber } from "@/components/machine-management/machine-data";
+import { safeDecodeURIComponent } from "@/lib/security/uri";
 
 const staticScreens: Record<string, MachineScreenNumber> = {
   "": 1,
@@ -30,13 +31,13 @@ export default async function MachinesPage({ params }: { params: Promise<{ slug?
 
   if (slug[0] === "breakdowns" && slug[1]) {
     screen = 13;
-    breakdownCode = decodeURIComponent(slug[1]);
+    breakdownCode = safeDecodeURIComponent(slug[1]);
   } else if (slug.length === 1 && !staticScreens[path]) {
     screen = 4;
-    recordCode = decodeURIComponent(slug[0]);
+    recordCode = safeDecodeURIComponent(slug[0]);
   } else if (slug.length === 2 && slug[1] === "edit") {
     screen = 5;
-    recordCode = decodeURIComponent(slug[0]);
+    recordCode = safeDecodeURIComponent(slug[0]);
   }
 
   return <MachineScreen screen={screen} recordCode={recordCode} breakdownCode={breakdownCode} />;

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import type { Notify } from "@/components/layout/app-shell";
+import { createCsv } from "@/lib/security/csv";
 import type { Company, CompanyStatus } from "./companies-data";
 
 interface CompaniesTableProps {
@@ -52,7 +53,7 @@ export function CompaniesTable({ companies, notify, onArchive }: CompaniesTableP
       String(company.employees),
       company.status,
     ]);
-    const csv = [headings, ...rows].map((row) => row.map((value) => `"${value.replaceAll('"', '""')}"`).join(",")).join("\n");
+    const csv = createCsv([headings, ...rows]);
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;
